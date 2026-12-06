@@ -25,6 +25,7 @@ HREF = {
     "solfound": "https://solana.com/news/solana-is-going-post-quantum",
     "falconsign": "https://falcon-sign.info/",
     "naps": "https://github.com/naps000",
+    "handoff": "https://github.com/naps000/Quantum-Resistant-Token/blob/main/LAUNCHPAD-HANDOFF.md",
 }
 
 
@@ -134,6 +135,9 @@ ZH = {
     "home.109": f"{L('pumpdocs', 'Pump.fun 公开文档')}：本次发行所用的创建者及创建者费用指令。",
     "home.110": f"{L('solfound', 'Solana 基金会')}、Anza 和 Firedancer：Solana 的抗量子路线图以及对 Falcon 的选择。",
     "home.111": f"{L('falconsign', 'Falcon')}：被 NIST 选中进行标准化的签名方案。",
+    "home.112": "面向 Launchpad",
+    "home.113": "想发行自己的抗量子代币？整套手册都是公开的：从源码构建 Vector 程序，注册 Falcon-512 金库，再以金库为创建者在 Pump.fun 上发行。任何人都可以验证结果，创建者费用也只会累积在只有其 Falcon 密钥才能打开的金库里。",
+    "home.114": f"从 {L('handoff', 'Launchpad 交接手册')} 开始：环境准备、构建与部署、发行、再到日常运维，逐步带您走完。",
 }
 
 JA = {
@@ -224,6 +228,9 @@ JA = {
     "home.109": f"{L('pumpdocs', 'Pump.fun 公開ドキュメント')}：このローンチが使う作成者および作成者手数料の命令。",
     "home.110": f"{L('solfound', 'Solana Foundation')}、Anza、Firedancer：Solana の耐量子ロードマップと Falcon の選定。",
     "home.111": f"{L('falconsign', 'Falcon')}：NIST が標準化に選んだ署名方式。",
+    "home.112": "ローンチパッド向け",
+    "home.113": "自前の耐量子コインをローンチしたい方へ。手順書はすべて公開されています：ソースから Vector プログラムをビルドし、Falcon-512 ボールトを登録し、そのボールトをクリエイターとして Pump.fun でローンチします。誰でも結果を検証でき、クリエイター手数料はその Falcon 鍵でしか開けられないボールトに集まります。",
+    "home.114": f"まずは {L('handoff', 'ローンチパッド向け手順書')} から：前提条件、ビルドとデプロイ、ローンチ、その後の運用まで順を追って説明しています。",
 }
 
 KO = {
@@ -314,6 +321,9 @@ KO = {
     "home.109": f"{L('pumpdocs', 'Pump.fun 공개 문서')}: 이 런칭에 쓰인 생성자 및 생성자 수수료 명령.",
     "home.110": f"{L('solfound', 'Solana Foundation')}, Anza, Firedancer: Solana의 양자 내성 로드맵과 Falcon 선택.",
     "home.111": f"{L('falconsign', 'Falcon')}: NIST가 표준화를 위해 선정한 서명 방식.",
+    "home.112": "런치패드용",
+    "home.113": "양자내성 코인을 직접 런치하고 싶으신가요? 전체 절차가 공개되어 있습니다: 소스에서 Vector 프로그램을 빌드하고, Falcon-512 볼트를 등록한 뒤, 그 볼트를 크리에이터로 Pump.fun에서 런치하면 됩니다. 누구나 결과를 검증할 수 있고, 크리에이터 수수료는 해당 Falcon 키로만 열 수 있는 볼트에 쌓입니다.",
+    "home.114": f"{L('handoff', '런치패드 핸드북')}으로 시작하세요: 사전 준비, 빌드와 배포, 런치, 이후 운영까지 단계별로 안내합니다.",
 }
 
 VI = {
@@ -404,6 +414,9 @@ VI = {
     "home.109": f"{L('pumpdocs', 'Tài liệu công khai của Pump.fun')}: các lệnh người tạo và phí người tạo mà màn ra mắt này sử dụng.",
     "home.110": f"{L('solfound', 'Solana Foundation')}, Anza và Firedancer: lộ trình kháng lượng tử của Solana và việc chọn Falcon.",
     "home.111": f"{L('falconsign', 'Falcon')}: cơ chế chữ ký được NIST chọn để chuẩn hóa.",
+    "home.112": "Dành cho launchpad",
+    "home.113": "Muốn ra mắt đồng coin kháng lượng tử của riêng bạn? Toàn bộ quy trình là công khai: build chương trình Vector từ mã nguồn, đăng ký vault Falcon-512, rồi ra mắt trên Pump.fun với vault là người tạo. Ai cũng có thể kiểm chứng kết quả, và phí người tạo sẽ dồn vào một vault mà chỉ chìa khóa Falcon của nó mới có thể mở.",
+    "home.114": f"Bắt đầu từ {L('handoff', 'tài liệu bàn giao cho launchpad')}: điều kiện tiên quyết, build và triển khai, ra mắt, và vận hành hằng ngày — hướng dẫn từng bước.",
 }
 
 ES = {
@@ -494,6 +507,9 @@ ES = {
     "home.109": f"{L('pumpdocs', 'Documentación pública de Pump.fun')}: las instrucciones de creador y comisiones de creador que usa este lanzamiento.",
     "home.110": f"{L('solfound', 'Solana Foundation')}, Anza y Firedancer: la hoja de ruta poscuántica de Solana y la elección de Falcon.",
     "home.111": f"{L('falconsign', 'Falcon')}: el esquema de firma seleccionado por el NIST para su estandarización.",
+    "home.112": "Para launchpads",
+    "home.113": "¿Quieres lanzar tu propia moneda resistente a lo cuántico? El manual completo es público: compila el programa Vector desde el código fuente, registra una bóveda Falcon-512 y lanza en Pump.fun con la bóveda como creador. Cualquiera puede verificar el resultado, y las comisiones de creador se acumulan en una bóveda que solo su clave Falcon puede abrir.",
+    "home.114": f"Empieza por el {L('handoff', 'manual para launchpads')}: prerrequisitos, compilación y despliegue, lanzamiento y operación posterior, paso a paso.",
 }
 
 LANGS = {"zh-Hans": ZH, "ja": JA, "ko": KO, "vi": VI, "es": ES}

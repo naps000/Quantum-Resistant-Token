@@ -163,6 +163,10 @@ flowchart LR
 
 Live at **[qubitsol.io](https://qubitsol.io)**, with the devnet launch of Qubit Test ($QT) at [qubitsol.io/devnet](https://qubitsol.io/devnet). `site/` is the token's homepage, plus `/learn`, an explainer on quantum computing and Falcon keys. It is static (no build step). Fill in `CONFIG` at the top of [`site/app.js`](site/app.js) at launch: ticker, mint, vault, key fingerprint, program ID and links. With a vault set, the homepage reads the vault's SOL balance live from Solana. Deploy it on Vercel with `site` as the root directory.
 
+## Launchpad handoff
+
+Planning to launch a quantum-resistant coin of your own? [LAUNCHPAD-HANDOFF.md](LAUNCHPAD-HANDOFF.md) is a standalone runbook written for third-party launchpads: prerequisites, building and deploying the program from this repository, registering a Falcon-512 vault, launching on Pump.fun with the vault as creator, and day-2 operations. Nothing else in the repository is needed to follow it, and no launchpad-specific credentials appear anywhere in it.
+
 ## Repository layout
 
 ```
