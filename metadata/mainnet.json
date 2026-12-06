@@ -1,9 +1,9 @@
 {
   "name": "Qubit Cat",
   "symbol": "QC",
-  "description": "Qubit Cat ($QC) — the first pump.fun launch whose creator is a FIPS-203 Falcon-512 vault PDA. Mint and freeze authorities are renounced at creation. Proof: the creator address is a program-derived account, not a wallet.",
+  "description": "Qubit Cat ($QC): a pump.fun coin whose creator is a Falcon-512 (NIST FN-DSA) post-quantum vault PDA with no private key. Mint and freeze authority renounced at creation. Verify at qubitsol.io.",
   "showName": true,
   "createdOn": "https://pump.fun",
   "website": "https://qubitsol.io",
-  "image": "LOGO_URL_PLACE_ME"
+  "image": "https://qubitsol.io/assets/qubit-cat-logo.jpg"
 }
