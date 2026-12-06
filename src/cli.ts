@@ -5,6 +5,7 @@
  *   qrt keygen        [--out keys] [--name falcon]
  *   qrt init          --key keys/falcon.pub
  *   qrt launch        --key keys/falcon.pub --coin-name <NAME> --symbol <TICKER> --uri <METADATA_URL> [--yes]
+ *   qrt buy           --mint <MINT> --amount <SOL> [--yes]
  *   qrt collect-fees  --key keys/falcon.pub --mint <MINT>
  *   qrt withdraw-sol  --secret keys/falcon.key --to <WALLET> --amount <SOL> [--valid-slots 300] [--yes]
  *   qrt inspect       --key keys/falcon.pub [--mint <MINT>]
@@ -28,7 +29,7 @@ import { fingerprint, readKeypair, readPublicKey, writeNewKeypair } from "./keys
 import { formatAmount, getMintInfo, getTokenBalance, parseAmount } from "./token.js";
 import { assertProgramDeployed, fetchVault, vaultAddress, vaultTokenAccount } from "./vault.js";
 import { readBondingCurveCreator } from "./pump.js";
-import { claimTokens, collectCreatorFees, depositTokens, initVault, launchCoin, withdrawSol } from "./actions.js";
+import { buy as buyOnCurve, claimTokens, collectCreatorFees, depositTokens, initVault, launchCoin, withdrawSol } from "./actions.js";
 
 const DEFAULT_RPC = process.env.RPC_URL ?? "https://api.devnet.solana.com";
 const DEFAULT_FEE_WALLET = process.env.FEE_WALLET ?? join(homedir(), ".config", "solana", "id.json");
@@ -185,11 +186,27 @@ async function claim() {
   console.log(`Claimed: ${sig}`);
 }
 
+async function buy() {
+  const connection = connect();
+  const mint = new PublicKey(need("mint"));
+  const buyer = await loadKeypairFile(opts["fee-wallet"] as string);
+  const lamports = parseAmount(need("amount"), 9);
+  const balance = await connection.getBalance(buyer.publicKey);
+  if (balance - 20_000n < lamports) {
+    throw new Error(`Buyer balance ${(Number(balance) / 1e9).toFixed(9)} SOL is too low for a ${formatAmount(lamports, 9)} SOL buy plus tx fees`);
+  }
+  console.log(`Buy on Pump.fun from ${buyer.publicKey.toBase58()}: ${formatAmount(lamports, 9)} SOL (fees included) of mint ${mint.toBase58()}.`);
+  await confirm("This is a real trade on this cluster.", "buy");
+  const sig = await buyOnCurve(connection, buyer, mint, lamports);
+  console.log(`Bought:   ${sig}`);
+}
+
 const commands: Record<string, () => Promise<void>> = {
   keygen,
   inspect,
   init,
   launch,
+  buy,
   "collect-fees": collectFees,
   "withdraw-sol": withdraw,
   deposit,

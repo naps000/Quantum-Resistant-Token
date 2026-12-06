@@ -1,7 +1,10 @@
 {
-  "name": "QRT Devnet Simulation",
-  "symbol": "QRTSIM",
-  "description": "Devnet test coin. Its creator is a Falcon-512 post-quantum vault on Solana.",
-  "image": "https://qubitsol.io/favicon.svg",
-  "website": "https://qubitsol.io"
+  "name": "Qubit Cat",
+  "symbol": "QC",
+  "description": "Meet Qubit Cat ($QC), the pioneering quantum-resistant launch on Pump.fun. No mint authority. No freeze authority. No dev bag. The one role left, the coin's creator, belongs to a vault with no private key that only answers to a Falcon-512 signature, the post-quantum scheme Solana's core teams picked for the network's own upgrade. There's no key to steal, phish or crack.",
+  "image": "https://qubitsol.io/qc.png",
+  "showName": true,
+  "createdOn": "https://pump.fun",
+  "website": "https://qubitsol.io/",
+  "twitter": "https://x.com/naps000"
 }
