@@ -17,9 +17,10 @@ is the **final** step, by design: the vault PDA must exist before `create_v2` na
 | Deploy ELF | `vendor/vector/target/sbpfv3-solana-solana/release/vector.so` |
 | ELF size | 589,824 bytes |
 | ELF sha256 | `4F0AE349D926EFF0AB1C615AAB61FBB57842885A3913E48EEDE3DF42B51F7E1E` |
+| **Deploy toolchain (emphasized)** | **Aw4m / EVO web3.js toolchain** — see the §2 callout; the PATH `solana` 1.18.26 CLI **cannot** deploy this sbpf-v3 ELF (fails pre-tx) |
 | Deploy/fee wallet + upgrade authority | `G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ` |
 | Wallet keypair file | `~/.config/solana/evo-deployer.json` |
-| Wallet mainnet balance (checked) | 3.177984321 SOL — **needs ≥ 4.35 SOL (top up ~1.2 SOL)** |
+| Wallet mainnet balance (checked) | 4.9769843210 SOL — topped up; ≥ 4.35 SOL target ✔ met |
 | Program on mainnet | not deployed (address free, slot 478198350) |
 | Devnet twin | `EuyAVcz…` deployed + vault `ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC` |
 | Falcon key (vault credential) | `keys/falcon.key` (SECRET) / `keys/falcon.pub` |
@@ -49,6 +50,23 @@ solana balance G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ --url mainnet-beta  
 creator vault forever — it controls fee collection, deposits/claims, and the coin's creator.
 
 ## 2. Deploy the Vector program
+
+> ## ⚠️ VALIDATOR / TOOLCHAIN TO USE ON MAINNET — READ BEFORE DEPLOYING
+>
+> The devnet twin proves the chain accepts this ELF — but only ONE toolchain here can
+> actually push it. Using the wrong one wastes no SOL (it fails before any transaction),
+> but wastes a run.
+>
+> | Tool on this machine | Version | Verdict for this deploy |
+> |---|---|---|
+> | `solana` CLI (`C:\Users\napol\solana-release\bin`) | **1.18.26** | ❌ **REFUSES this sbpf-v3 ELF locally** (`Error: ELF error: Offset or value is out of bounds`) **before any tx is sent** — fails at pre-submission validation; wallet is untouched, nothing is spent |
+> | Agave suite (`agave-validator`, `agave-install`, `agave-ledger-tool`, `agave-watchtower`, same dir) | **4.1.2** | ❌ These are **node-operator / validator binaries**, NOT a program-deploy CLI — do not reach for them when a "newer validator" is needed for a deploy |
+> | **`Aw4m` toolchain (EVO Node.js + `@solana/web3.js`, `C:\Users\napol\EVO`)** | web3.js scripts | ✅ **THE toolchain that deployed this exact sbpf-v3 ELF on devnet as `EuyAVcz…` and on mainnet as `Aw4m`.** All mainnet deploys go through it (loader-v3 Create/Write/Deploy tx sequences, patterns in `C:\Users\napol\EVO\scripts\initialize-mainnet*.cjs`, `close-mainnet-program.cjs`) |
+>
+> **Rule for the other agent: never attempt this deploy with the 1.18.26 `solana program deploy`
+> command below — it is kept only as documentation of the verified preflight failure.
+> Deploy via the Aw4m/EVO web3.js toolchain. Reads (`balance`, `program show`, keygen)
+> on the 1.18.26 CLI with `--url mainnet-beta` remain fine.**
 
 ```powershell
 cd C:\Users\napol\qrt\Quantum-Resistant-Token
