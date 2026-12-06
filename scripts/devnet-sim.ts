@@ -112,7 +112,7 @@ async function main() {
     const res = await launchCoin(connection, feeWallet, falcon.publicKey, {
       name: "QRT Devnet Simulation",
       symbol: "QRTSIM",
-      uri: "https://quantum-resistant-token.vercel.app/metadata.json",
+      uri: "https://qubitsol.io/metadata.json",
     });
     return { value: res, detail: `mint ${addrLink(res.mint)}, ${txLink(res.signature)}` };
   });

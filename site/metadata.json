@@ -2,6 +2,6 @@
   "name": "QRT Devnet Simulation",
   "symbol": "QRTSIM",
   "description": "Devnet test coin. Its creator is a Falcon-512 post-quantum vault on Solana.",
-  "image": "https://quantum-resistant-token.vercel.app/favicon.svg",
-  "website": "https://quantum-resistant-token.vercel.app"
+  "image": "https://qubitsol.io/favicon.svg",
+  "website": "https://qubitsol.io"
 }
