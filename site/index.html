@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A deployer no quantum computer can hijack</title>
+  <meta name="description" content="No dev bag. This coin's creator is a Falcon-512 post-quantum vault on Solana, so creator rewards and controls can't be hijacked. Verify it on-chain.">
+  <meta property="og:title" content="A deployer no quantum computer can hijack">
+  <meta property="og:description" content="No dev bag. This coin's creator is a Falcon-512 post-quantum vault on Solana, so creator rewards and controls can't be hijacked. Verify it on-chain.">
+  <meta name="theme-color" content="#EEF2F5">
+  <link rel="canonical" href="https://qubitsol.io/">
+  <meta property="og:url" content="https://qubitsol.io/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="wordmark" href="/" data-config="ticker">$TICKER</a>
+    <nav aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#how">How it works</a>
+      <a href="/learn">Learn</a>
+      <a href="#verify">Verify</a>
+      <a href="https://github.com/naps000/Quantum-Resistant-Token" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="lattice" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <h1 id="hero-title">A deployer no quantum computer can hijack.</h1>
+        <p class="lede">No dev bag. This coin's creator is a vault that only answers to a <strong>Falcon-512</strong> signature, the post-quantum scheme Solana's core teams picked for the network's own upgrade. Creator rewards and creator controls can't be stolen, and anyone can check it on-chain.</p>
+        <div class="actions">
+          <a class="button primary" href="#verify">Verify the creator</a>
+          <a class="button" href="https://github.com/naps000/Quantum-Resistant-Token" rel="noopener">Read the code</a>
+        </div>
+        <div class="ca">
+          <span class="ca-label">Contract</span>
+          <code class="ca-value" data-config="mint">Announced at launch</code>
+          <button class="copy" type="button" data-copy="mint" hidden>Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="band" aria-labelledby="why-title">
+      <h2 id="why-title">Why a normal deployer wallet won't survive a quantum computer</h2>
+      <p class="intro">Your Solana address is your public key, so everyone can see it. Today nobody can work backwards from it to your private key. A large quantum computer running Shor's algorithm could.</p>
+
+      <div class="compare">
+        <article class="lane exposed" aria-labelledby="lane-a">
+          <h3 id="lane-a">Normal deployer <span>Ed25519</span></h3>
+          <ol class="chain">
+            <li>The creator is a wallet whose address is its public key</li>
+            <li>A quantum computer runs Shor's algorithm on it</li>
+            <li>It rebuilds the creator's private key</li>
+            <li class="end">The attacker drains the creator wallet and reroutes future fees</li>
+          </ol>
+        </article>
+        <article class="lane protected" aria-labelledby="lane-b">
+          <h3 id="lane-b">Falcon creator vault <span>Falcon-512</span></h3>
+          <ol class="chain">
+            <li>The creator is a PDA: it has no private key at all</li>
+            <li>Only a Falcon-512 signature can act as the creator</li>
+            <li>Falcon is lattice math, with no known quantum shortcut</li>
+            <li class="end">Nobody else can ever act as the creator</li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="why-bag">
+        <h3>No dev bag. So what's protected?</h3>
+        <p>The deployer doesn't hold any tokens. What a deployer keeps is the <strong>creator role</strong>: the creator fees from every trade and the right to set up fee sharing. On a normal launch that role sits in an ordinary wallet, one leaked key or one quantum computer away from being hijacked. Here it sits in a Falcon vault.</p>
+        <p class="note"><a href="/learn">New to this? Read how quantum computers threaten normal tokens.</a></p>
+      </div>
+    </section>
+
+    <section id="how" class="band" aria-labelledby="how-title">
+      <h2 id="how-title">From wallet to launch, step by step</h2>
+      <ol class="steps">
+        <li>
+          <h3>Traditional wallet</h3>
+          <p>A normal Solana wallet pays the launch fees. It holds no tokens and has no creator rights.</p>
+        </li>
+        <li>
+          <h3>Falcon keypair</h3>
+          <p>A post-quantum key is generated offline. The secret half never leaves the deployer's device.</p>
+          <code>qrt keygen</code>
+        </li>
+        <li>
+          <h3>PDA vault</h3>
+          <p>Vector, an open-source Solana program, turns the Falcon public key into a vault address with no private key.</p>
+          <code>qrt init</code>
+        </li>
+        <li>
+          <h3>Pump.fun launch</h3>
+          <p>The coin launches with the vault as its creator. No dev buy, no mint authority, no freeze authority.</p>
+          <code>qrt launch</code>
+        </li>
+        <li>
+          <h3>Creator locked</h3>
+          <p>Creator fees can only ever be paid to the vault. Moving SOL out of it takes a Falcon signature.</p>
+          <code>qrt collect-fees</code>
+        </li>
+      </ol>
+      <p class="aside">Every withdrawal from the vault is signed with Falcon and checked on-chain. The fee wallet can submit it but cannot change the amount or where it goes. The whole flow runs as a public <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/devnet-simulation.yml" rel="noopener">devnet simulation</a>.</p>
+    </section>
+
+    <section id="independent" class="band" aria-labelledby="independent-title">
+      <h2 id="independent-title">Pump.fun gets rekt? The creator vault doesn't care.</h2>
+      <p class="intro">The vault isn't on Pump.fun. It's a PDA on Vector, a separate open-source program, and it only answers to a Falcon-512 signature. Pump.fun's code, keys and servers have zero path into it.</p>
+      <div class="split">
+        <div>
+          <h3 class="tag exposed">If Pump.fun gets pwned, the hacker can</h3>
+          <ul>
+            <li>Hit the bonding curve and the pools</li>
+            <li>Wreck the chart</li>
+            <li>With Pump.fun's own admin keys, reassign who earns creator fees from then on</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="tag protected">What they can't do</h3>
+          <ul>
+            <li>Touch the SOL already in the vault. Not one lamport.</li>
+            <li>Sign as the vault. That needs the Falcon key, which never goes near Pump.fun.</li>
+            <li>Print more supply. Mint authority is gone, so there's no key to steal.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="aside">Quantum computer? Leaked deployer wallet? Pump.fun hack? Same answer: only the Falcon key moves what's in the vault, and anyone can sweep fees into it at any time. It guards the creator's earnings, not the whole market, so if Pump.fun gets drained the chart still bleeds.</p>
+    </section>
+
+    <section id="protected" class="band" aria-labelledby="protected-title">
+      <h2 id="protected-title">What this protects, and what it doesn't</h2>
+      <div class="split">
+        <div>
+          <h3 class="tag protected">Protected</h3>
+          <ul>
+            <li>The creator role: creator fees and fee-sharing controls, behind Falcon</li>
+            <li>The mint itself: mint and freeze authority are revoked, so there is no key to steal</li>
+            <li>The vault program, once it is made immutable</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="tag exposed">Still exposed, until Solana's upgrade</h3>
+          <ul>
+            <li>Holders' own wallets</li>
+            <li>SOL in the deployer's fee wallet</li>
+            <li>The Pump.fun bonding curve and DEX pools</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="upgrade" aria-labelledby="upgrade-title">
+        <h3 id="upgrade-title">Solana is going post-quantum by March 2027</h3>
+        <p>The Solana Foundation is targeting mainnet for post-quantum signatures by March 2027, and they have run on a test cluster since October 2026. That upgrade brings the same kind of protection to every wallet on the list above, holders included, and lets programs like Pump.fun move their own keys over. This coin's creator simply gets there first.</p>
+        <a href="https://solana.com/news/solana-is-going-post-quantum" rel="noopener">Read the Solana Foundation's plan</a>
+      </aside>
+    </section>
+
+    <section id="verify" class="band" aria-labelledby="verify-title">
+      <h2 id="verify-title">Verify it yourself</h2>
+      <p class="intro">Don't take our word for it. Every value below can be checked on a block explorer.</p>
+
+      <dl class="facts">
+        <div>
+          <dt>Token mint</dt>
+          <dd><code data-config="mint">Announced at launch</code> <a data-explorer="mint" hidden>Solscan</a> <button class="copy" type="button" data-copy="mint" hidden>Copy</button></dd>
+        </div>
+        <div>
+          <dt>Creator vault (PDA)</dt>
+          <dd><code data-config="vault">Announced at launch</code> <a data-explorer="vault" hidden>Solscan</a> <button class="copy" type="button" data-copy="vault" hidden>Copy</button></dd>
+        </div>
+        <div>
+          <dt>SOL in the creator vault</dt>
+          <dd><span id="vault-balance">Shown once the vault is live</span></dd>
+        </div>
+        <div>
+          <dt>Falcon public key fingerprint</dt>
+          <dd><code data-config="fingerprint">Announced at launch</code></dd>
+        </div>
+        <div>
+          <dt>Vault program (Vector)</dt>
+          <dd><code data-config="programId">Announced at launch</code> <a data-explorer="programId" hidden>Solscan</a></dd>
+        </div>
+      </dl>
+
+      <h3 class="checks-title">Four checks anyone can run</h3>
+      <ol class="checks">
+        <li><strong>The creator is the vault.</strong> On Pump.fun or Solscan, the coin's creator address matches the creator vault above.</li>
+        <li><strong>The mint has no authorities.</strong> On Solscan, mint authority and freeze authority both read none.</li>
+        <li><strong>The vault matches the key.</strong> Run <code>qrt inspect --key falcon.pub</code> with the published public key. It must print the vault address above.</li>
+        <li><strong>The program can't change.</strong> The Vector program's upgrade authority reads none.</li>
+      </ol>
+      <p class="aside">The Falcon verifier's math is machine-checked: its <a href="https://github.com/blueshift-gg/solana-falcon512/tree/0ee114f669c08bbaa37a607eb596db0214bd762f/formal_verification" rel="noopener">Lean 4 proofs</a> are rebuilt on every push by this project's <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/lean-proofs.yml" rel="noopener">Lean proofs check</a>. <a href="/learn#lean">What the proofs cover</a>.</p>
+    </section>
+
+    <section id="credits" class="band" aria-labelledby="credits-title">
+      <h2 id="credits-title">Built on open source</h2>
+      <ul class="credits">
+        <li><a href="https://github.com/blueshift-gg/vector" rel="noopener">Vector</a> by Blueshift: the Solana program that lets a Falcon key control a vault. Built by Leonardo Donatacci, Dean Little and contributors.</li>
+        <li><a href="https://github.com/blueshift-gg/solana-falcon512" rel="noopener">solana-falcon512</a> by Blueshift: the on-chain Falcon-512 verifier, by Abishek, Dean Little and contributors. Its Lean 4 proofs are by <a href="https://github.com/abishekk92" rel="noopener">Abishek</a>, with fixes by <a href="https://github.com/deanmlittle" rel="noopener">Dean Little</a>.</li>
+        <li><a href="https://lean-lang.org/" rel="noopener">Lean 4</a>: the theorem prover that checks the verifier's math.</li>
+        <li><a href="https://github.com/paulmillr/noble-post-quantum" rel="noopener">noble-post-quantum</a> by Paul Miller: Falcon key generation and signing.</li>
+        <li><a href="https://github.com/pump-fun/pump-public-docs" rel="noopener">Pump.fun public docs</a>: the creator and creator-fee instructions this launch uses.</li>
+        <li><a href="https://solana.com/news/solana-is-going-post-quantum" rel="noopener">Solana Foundation</a>, Anza and Firedancer: Solana's post-quantum roadmap and the choice of Falcon.</li>
+        <li><a href="https://falcon-sign.info/" rel="noopener">Falcon</a>: the signature scheme, selected by NIST for standardization.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="credit">Concept and launch by <a href="https://github.com/naps000" rel="noopener">Naps000</a>.</p>
+    <p>Experimental and unaudited. Nothing here is financial advice. The vault protects the creator role only; the deployer holds no tokens.</p>
+    <p class="links" data-links></p>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

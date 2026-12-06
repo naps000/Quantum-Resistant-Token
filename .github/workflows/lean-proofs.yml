@@ -1,0 +1,50 @@
+name: Lean proofs
+
+# Rebuilds the Lean 4 proofs of the Falcon-512 verifier that runs inside
+# Vector (blueshift-gg/solana-falcon512 0.2.1, the version Vector pins).
+# A green run means every theorem still checks, with no `sorry`.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [solana-falcon-vault, main]
+    paths: [".github/workflows/lean-proofs.yml"]
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FALCON512_COMMIT: 0ee114f669c08bbaa37a607eb596db0214bd762f
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: blueshift-gg/solana-falcon512
+          ref: ${{ env.FALCON512_COMMIT }}
+
+      - name: Install elan (Lean toolchain manager)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build the proofs
+        working-directory: formal_verification
+        run: |
+          cat lean-toolchain
+          lake build
+
+      - name: No unproven steps
+        working-directory: formal_verification
+        run: |
+          if grep -rn --include=*.lean -w "sorry" .; then
+            echo "::error::Found sorry: some theorem is not proven"
+            exit 1
+          fi
+          THEOREMS=$(grep -rhoE --include=*.lean "^(theorem|lemma) [A-Za-z0-9_'.]+" . | wc -l)
+          echo "## Lean proofs: $THEOREMS theorems checked, no sorry" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source: blueshift-gg/solana-falcon512 at \`$FALCON512_COMMIT\` (formal_verification/)" >> "$GITHUB_STEP_SUMMARY"

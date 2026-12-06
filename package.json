@@ -1,0 +1,33 @@
+{
+  "name": "quantum-resistant-token",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Falcon-512 post-quantum vaults for Solana tokens, built on Blueshift's Vector program",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": {
+    "qrt": "./src/cli.ts"
+  },
+  "scripts": {
+    "qrt": "tsx src/cli.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@noble/curves": "^1.8.0",
+    "@noble/hashes": "^1.7.0",
+    "@noble/post-quantum": "^0.6.1",
+    "@solana/web3.js": "^3.2.1",
+    "bs58": "^6.0.0"
+  },
+  "devDependencies": {
+    "@blueshift-gg/solana-winternitz": "^0.3.0",
+    "@blueshift-gg/solana-xmss": "^0.1.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
