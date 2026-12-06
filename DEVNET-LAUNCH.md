@@ -140,7 +140,38 @@ Common flags: `--rpc <URL>` (default devnet), `--fee-wallet <PATH>`
 Losing `keys/falcon.key` = vault and all future creator fees are lost
 forever. There is no recovery: that is the point of a signature-scheme vault.
 
-## 9. Devnet vs mainnet
+## 9. Mint authority — renounced at creation (on-chain proof)
+
+The Qubit Test mint (`GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o`,
+Token-2022) was decoded directly from devnet RPC
+(`getAccountInfo` base64 → spl-token-2022 `unpackMint`):
+
+| Field | Value | Meaning |
+|---|---|---|
+| `mint_authority` | **None** | No account can mint — ever. Pump.fun's `create_v2` set this in the create tx itself. |
+| `freeze_authority` | **None** | No one can freeze token accounts. |
+| `supply` | 1,000,000,000,000 (decimals 6) = **1,000,000,000 QT** | The entire max supply, minted once at creation. Fixed. |
+| Program | `TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb` (Token-2022) | — |
+
+There is no `SetAuthority` revoke transaction to perform: renunciation was
+**baked into the launch transaction**
+`4NEadJttdG2eadTghhFES7DJp3QKtSANZU3y4mXeYwmgPUmw9epfzHgQwqabXa7EzpvoatciFN3ETCdQrPGtq3Ct`.
+Supply cannot grow: minting requires a mint authority, and it is `None`.
+
+Proof reproduction:
+
+```bash
+curl https://api.devnet.solana.com -X POST -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"getAccountInfo","params":["GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o",{"encoding":"base64"}]}'
+# decode data[0] with @solana/spl-token unpackMint(TOKEN_2022_PROGRAM_ID):
+#   mintAuthority: null, freezeAuthority: null, supply: 1000000000000n
+```
+
+Same holds for any future mainnet launch using this codebase: the mint
+authority is `None` from the moment the coin is created — a permanent
+quantum-safe cap on token issuance.
+
+## 10. Devnet vs mainnet
 
 | | devnet (this launch) | mainnet (future) |
 |---|---|---|
@@ -148,7 +179,7 @@ forever. There is no recovery: that is the point of a signature-scheme vault.
 | Cost so far | ~0.011 SOL of devnet gas | real funds; same commands |
 | Risk | none — play money | run a smoke test on `devnet` first, use a fresh fee wallet |
 
-## 10. Implementation pointers (for code readers)
+## 11. Implementation pointers (for code readers)
 
 - `src/pump.ts` — hand-encoded Pump.fun `create_v2`, `buy_exact_quote_in_v3`,
   `sweep_creator_fee`, `collect_creator_fee_v2` tx builders; PDAs
