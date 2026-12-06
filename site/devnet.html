@@ -34,112 +34,112 @@
 </header>
 <main id="main">
 <section aria-labelledby="devnet-title" class="page-head">
-<h1 id="devnet-title">Live on devnet: a token no one can control.</h1>
-<p class="lede">Qubit Test ($QT) was launched on Solana devnet through the real Pump.fun program. No mint authority, no freeze authority, no dev bag, and its creator is a Falcon-512 vault with no private key. A normal wallet paid the gas and holds nothing. Every step links to Solana Explorer so you can check it yourself.</p>
+<h1 data-i18n="devnet.001" id="devnet-title">Live on devnet: a token no one can control.</h1>
+<p class="lede" data-i18n="devnet.002">Qubit Test ($QT) was launched on Solana devnet through the real Pump.fun program. No mint authority, no freeze authority, no dev bag, and its creator is a Falcon-512 vault with no private key. A normal wallet paid the gas and holds nothing. Every step links to Solana Explorer so you can check it yourself.</p>
 </section>
 <section aria-labelledby="flow-title" class="band" id="flow">
-<h2 id="flow-title">How the launch works, step by step</h2>
-<p class="intro">Each step happened on devnet and links to Solana Explorer. The same flow also passes the public <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/devnet-simulation.yml" rel="noopener">devnet simulation</a>, including attacks that try to sign as the vault and fail.</p>
+<h2 data-i18n="devnet.003" id="flow-title">How the launch works, step by step</h2>
+<p class="intro" data-i18n="devnet.004">Each step happened on devnet and links to Solana Explorer. The same flow also passes the public <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/devnet-simulation.yml" rel="noopener">devnet simulation</a>, including attacks that try to sign as the vault and fail.</p>
 <ol class="flow">
 <li class="done">
 <div class="flow-node">
-<h3>Fee wallet pays the gas</h3>
-<p>An ordinary Solana wallet. It signs and pays for transactions, holds no $QT and has no creator rights.</p>
-<p class="addr"><a href="https://explorer.solana.com/address/G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ?cluster=devnet" rel="noopener"><code>G3aWJsdt…t1MJUJ</code></a></p>
+<h3 data-i18n="devnet.005">Fee wallet pays the gas</h3>
+<p data-i18n="devnet.006">An ordinary Solana wallet. It signs and pays for transactions, holds no $QT and has no creator rights.</p>
+<p class="addr" data-i18n="devnet.007"><a href="https://explorer.solana.com/address/G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ?cluster=devnet" rel="noopener"><code>G3aWJsdt…t1MJUJ</code></a></p>
 </div>
-<p class="flow-edge">qrt init</p>
+<p class="flow-edge" data-i18n="devnet.008">qrt init</p>
 </li>
 <li class="done vault">
 <div class="flow-node">
-<h3>Falcon vault is created</h3>
-<p>A PDA on the Vector program that stores the 897-byte Falcon public key. It has no private key: only a Falcon-512 signature can move what it holds.</p>
-<p class="addr"><a href="https://explorer.solana.com/address/ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC?cluster=devnet" rel="noopener"><code>ymzEyPyV…LeY1viC</code></a> · <a href="https://explorer.solana.com/tx/2f3YNPqJm5ZRxA7M9B2ypVn32YTCrYnnvt9dmF9oHkijBNkv2YLVX4GCoaiGBvcTG3nqZq7Am3TVYzW1rbAWrzNe?cluster=devnet" rel="noopener">init transaction</a></p>
+<h3 data-i18n="devnet.009">Falcon vault is created</h3>
+<p data-i18n="devnet.010">A PDA on the Vector program that stores the 897-byte Falcon public key. It has no private key: only a Falcon-512 signature can move what it holds.</p>
+<p class="addr" data-i18n="devnet.011"><a href="https://explorer.solana.com/address/ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC?cluster=devnet" rel="noopener"><code>ymzEyPyV…LeY1viC</code></a> · <a href="https://explorer.solana.com/tx/2f3YNPqJm5ZRxA7M9B2ypVn32YTCrYnnvt9dmF9oHkijBNkv2YLVX4GCoaiGBvcTG3nqZq7Am3TVYzW1rbAWrzNe?cluster=devnet" rel="noopener">init transaction</a></p>
 </div>
-<p class="flow-edge">qrt launch: vault set as creator</p>
+<p class="flow-edge" data-i18n="devnet.012">qrt launch: vault set as creator</p>
 </li>
 <li class="done">
 <div class="flow-node">
-<h3>Coin launched on Pump.fun</h3>
-<p>Pump.fun's <code>create_v2</code> minted $QT as a Token-2022 coin and opened its bonding curve. Creator: the Falcon vault. No dev buy, no mint or freeze authority.</p>
-<p class="addr"><a href="https://explorer.solana.com/address/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener"><code>GqSKRAVi…EQQyH7o</code></a> · <a href="https://explorer.solana.com/tx/4NEadJttdG2eadTghhFES7DJp3QKtSANZU3y4mXeYwmgPUmw9epfzHgQwqabXa7EzpvoatciFN3ETCdQrPGtq3Ct?cluster=devnet" rel="noopener">launch transaction</a></p>
+<h3 data-i18n="devnet.013">Coin launched on Pump.fun</h3>
+<p data-i18n="devnet.014">Pump.fun's <code>create_v2</code> minted $QT as a Token-2022 coin and opened its bonding curve. Creator: the Falcon vault. No dev buy, no mint or freeze authority.</p>
+<p class="addr" data-i18n="devnet.015"><a href="https://explorer.solana.com/address/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener"><code>GqSKRAVi…EQQyH7o</code></a> · <a href="https://explorer.solana.com/tx/4NEadJttdG2eadTghhFES7DJp3QKtSANZU3y4mXeYwmgPUmw9epfzHgQwqabXa7EzpvoatciFN3ETCdQrPGtq3Ct?cluster=devnet" rel="noopener">launch transaction</a></p>
 </div>
-<p class="flow-edge">result</p>
+<p class="flow-edge" data-i18n="devnet.016">result</p>
 </li>
 <li class="done vault">
 <div class="flow-node">
-<h3>Locked: no one controls the token</h3>
-<p>No mint authority, so supply can never grow. No freeze authority, so no holder can be frozen. No dev bag. The creator is the Falcon vault, which has no private key: there's nothing to steal, phish or crack, even with a quantum computer.</p>
-<p class="addr">Check it: open the <a href="https://explorer.solana.com/address/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener">mint on Explorer</a> and look for mint and freeze authority.</p>
+<h3 data-i18n="devnet.017">Locked: no one controls the token</h3>
+<p data-i18n="devnet.018">No mint authority, so supply can never grow. No freeze authority, so no holder can be frozen. No dev bag. The creator is the Falcon vault, which has no private key: there's nothing to steal, phish or crack, even with a quantum computer.</p>
+<p class="addr" data-i18n="devnet.019">Check it: open the <a href="https://explorer.solana.com/address/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener">mint on Explorer</a> and look for mint and freeze authority.</p>
 </div>
 </li>
 </ol>
 </section>
 <section aria-labelledby="solscan-title" class="band" id="solscan">
-<h2 id="solscan-title">Reading it on Solscan: which is which</h2>
-<p class="intro">Here's what each screen on Solscan means for this coin, field by field. The Falcon secret key never appears anywhere on-chain; only the public key does.</p>
-<h3 class="sub">1. The mint: <a href="https://solscan.io/token/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener">GqSKRAVi…EQQyH7o</a></h3>
+<h2 data-i18n="devnet.020" id="solscan-title">Reading it on Solscan: which is which</h2>
+<p class="intro" data-i18n="devnet.021">Here's what each screen on Solscan means for this coin, field by field. The Falcon secret key never appears anywhere on-chain; only the public key does.</p>
+<h3 class="sub" data-i18n="devnet.022">1. The mint: <a href="https://solscan.io/token/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener">GqSKRAVi…EQQyH7o</a></h3>
 <table class="fields">
-<thead><tr><th scope="col">Solscan field</th><th scope="col">What it shows</th><th scope="col">What it means</th></tr></thead>
+<thead><tr><th data-i18n="devnet.023" scope="col">Solscan field</th><th data-i18n="devnet.024" scope="col">What it shows</th><th data-i18n="devnet.025" scope="col">What it means</th></tr></thead>
 <tbody>
-<tr><th scope="row">Token program</th><td>Token-2022</td><td>Pump.fun's newer token standard</td></tr>
-<tr><th scope="row">Mint authority</th><td>None</td><td>No key can ever print more supply</td></tr>
-<tr><th scope="row">Freeze authority</th><td>None</td><td>No key can ever freeze a holder</td></tr>
-<tr><th scope="row">Creator or deployer, if shown</th><td>Possibly the fee wallet</td><td>Explorers may label whoever paid for the launch. That wallet has no rights; the coin's creator on Pump.fun is the vault</td></tr>
+<tr><th data-i18n="devnet.026" scope="row">Token program</th><td data-i18n="devnet.027">Token-2022</td><td data-i18n="devnet.028">Pump.fun's newer token standard</td></tr>
+<tr><th data-i18n="devnet.029" scope="row">Mint authority</th><td data-i18n="devnet.030">None</td><td data-i18n="devnet.031">No key can ever print more supply</td></tr>
+<tr><th data-i18n="devnet.032" scope="row">Freeze authority</th><td data-i18n="devnet.033">None</td><td data-i18n="devnet.034">No key can ever freeze a holder</td></tr>
+<tr><th data-i18n="devnet.035" scope="row">Creator or deployer, if shown</th><td data-i18n="devnet.036">Possibly the fee wallet</td><td data-i18n="devnet.037">Explorers may label whoever paid for the launch. That wallet has no rights; the coin's creator on Pump.fun is the vault</td></tr>
 </tbody>
 </table>
-<h3 class="sub">2. The Falcon vault: <a href="https://solscan.io/account/ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC?cluster=devnet" rel="noopener">ymzEyPyV…LeY1viC</a></h3>
+<h3 class="sub" data-i18n="devnet.038">2. The Falcon vault: <a href="https://solscan.io/account/ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC?cluster=devnet" rel="noopener">ymzEyPyV…LeY1viC</a></h3>
 <table class="fields">
-<thead><tr><th scope="col">Solscan field</th><th scope="col">What it shows</th><th scope="col">What it means</th></tr></thead>
+<thead><tr><th data-i18n="devnet.039" scope="col">Solscan field</th><th data-i18n="devnet.040" scope="col">What it shows</th><th data-i18n="devnet.041" scope="col">What it means</th></tr></thead>
 <tbody>
-<tr><th scope="row">Owner (program)</th><td>The Vector program, <code>EuyAVczc…fj1oz8m</code></td><td>A normal wallet shows System Program here. This account belongs to a program, so it has no private key</td></tr>
-<tr><th scope="row">Executable</th><td>No</td><td>It's a data account, not code</td></tr>
-<tr><th scope="row">Data size</th><td>1,100 bytes</td><td>A 76-byte header plus the Falcon public key</td></tr>
-<tr><th scope="row">Balance</th><td>A small amount of SOL</td><td>Rent that keeps the account alive</td></tr>
+<tr><th data-i18n="devnet.042" scope="row">Owner (program)</th><td data-i18n="devnet.043">The Vector program, <code>EuyAVczc…fj1oz8m</code></td><td data-i18n="devnet.044">A normal wallet shows System Program here. This account belongs to a program, so it has no private key</td></tr>
+<tr><th data-i18n="devnet.045" scope="row">Executable</th><td data-i18n="devnet.111">No</td><td data-i18n="devnet.046">It's a data account, not code</td></tr>
+<tr><th data-i18n="devnet.047" scope="row">Data size</th><td data-i18n="devnet.048">1,100 bytes</td><td data-i18n="devnet.049">A 76-byte header plus the Falcon public key</td></tr>
+<tr><th data-i18n="devnet.050" scope="row">Balance</th><td data-i18n="devnet.051">A small amount of SOL</td><td data-i18n="devnet.052">Rent that keeps the account alive</td></tr>
 </tbody>
 </table>
-<p class="aside">The 1,100 bytes of vault data, byte by byte:</p>
+<p class="aside" data-i18n="devnet.053">The 1,100 bytes of vault data, byte by byte:</p>
 <table class="fields bytes">
-<thead><tr><th scope="col">Bytes</th><th scope="col">Field</th><th scope="col">What it is</th></tr></thead>
+<thead><tr><th data-i18n="devnet.054" scope="col">Bytes</th><th data-i18n="devnet.055" scope="col">Field</th><th data-i18n="devnet.056" scope="col">What it is</th></tr></thead>
 <tbody>
-<tr><th scope="row">0–31</th><td>Nonce</td><td>Changes after every Falcon-signed action, so an old signature can never be replayed</td></tr>
-<tr><th scope="row">32–63</th><td>Seed</td><td>SHA-256 of the Falcon public key. It's what the vault address is derived from</td></tr>
-<tr><th scope="row">64–71</th><td>Created</td><td>The slot the vault was created in</td></tr>
-<tr><th scope="row">72</th><td>Scheme</td><td><code>4</code> = Falcon-512</td></tr>
-<tr><th scope="row">73–75</th><td>Bumps, padding</td><td>Bookkeeping for the address derivation</td></tr>
-<tr class="key"><th scope="row">76–1,099</th><td>Falcon public key</td><td>The 897-byte public key, stored in a 1,024-byte form that's ready for fast on-chain checking</td></tr>
+<tr><th scope="row">0–31</th><td data-i18n="devnet.057">Nonce</td><td data-i18n="devnet.058">Changes after every Falcon-signed action, so an old signature can never be replayed</td></tr>
+<tr><th scope="row">32–63</th><td data-i18n="devnet.059">Seed</td><td data-i18n="devnet.060">SHA-256 of the Falcon public key. It's what the vault address is derived from</td></tr>
+<tr><th scope="row">64–71</th><td data-i18n="devnet.061">Created</td><td data-i18n="devnet.062">The slot the vault was created in</td></tr>
+<tr><th scope="row">72</th><td data-i18n="devnet.063">Scheme</td><td data-i18n="devnet.064"><code>4</code> = Falcon-512</td></tr>
+<tr><th scope="row">73–75</th><td data-i18n="devnet.065">Bumps, padding</td><td data-i18n="devnet.066">Bookkeeping for the address derivation</td></tr>
+<tr class="key"><th scope="row">76–1,099</th><td data-i18n="devnet.067">Falcon public key</td><td data-i18n="devnet.068">The 897-byte public key, stored in a 1,024-byte form that's ready for fast on-chain checking</td></tr>
 </tbody>
 </table>
-<h3 class="sub">3. The init transaction: <a href="https://solscan.io/tx/2f3YNPqJm5ZRxA7M9B2ypVn32YTCrYnnvt9dmF9oHkijBNkv2YLVX4GCoaiGBvcTG3nqZq7Am3TVYzW1rbAWrzNe?cluster=devnet" rel="noopener">2f3YNPqJ…rAWrzNe</a></h3>
+<h3 class="sub" data-i18n="devnet.069">3. The init transaction: <a href="https://solscan.io/tx/2f3YNPqJm5ZRxA7M9B2ypVn32YTCrYnnvt9dmF9oHkijBNkv2YLVX4GCoaiGBvcTG3nqZq7Am3TVYzW1rbAWrzNe?cluster=devnet" rel="noopener">2f3YNPqJ…rAWrzNe</a></h3>
 <table class="fields">
-<thead><tr><th scope="col">Solscan field</th><th scope="col">What it shows</th><th scope="col">What it means</th></tr></thead>
+<thead><tr><th data-i18n="devnet.070" scope="col">Solscan field</th><th data-i18n="devnet.071" scope="col">What it shows</th><th data-i18n="devnet.072" scope="col">What it means</th></tr></thead>
 <tbody>
-<tr><th scope="row">Signer</th><td>The fee wallet</td><td>It only pays rent and gas</td></tr>
-<tr><th scope="row">Program</th><td>Vector, instruction <code>2</code> (Initialize)</td><td>Creates the vault</td></tr>
-<tr><th scope="row">Instruction data</th><td>899 bytes</td><td>1 byte instruction, 1 byte scheme (<code>4</code>), then the raw 897-byte Falcon public key, starting with <code>09</code></td></tr>
+<tr><th data-i18n="devnet.073" scope="row">Signer</th><td data-i18n="devnet.074">The fee wallet</td><td data-i18n="devnet.075">It only pays rent and gas</td></tr>
+<tr><th data-i18n="devnet.076" scope="row">Program</th><td data-i18n="devnet.077">Vector, instruction <code>2</code> (Initialize)</td><td data-i18n="devnet.078">Creates the vault</td></tr>
+<tr><th data-i18n="devnet.079" scope="row">Instruction data</th><td data-i18n="devnet.080">899 bytes</td><td data-i18n="devnet.081">1 byte instruction, 1 byte scheme (<code>4</code>), then the raw 897-byte Falcon public key, starting with <code>09</code></td></tr>
 </tbody>
 </table>
-<h3 class="sub">4. Any Falcon-signed action, once one happens</h3>
+<h3 class="sub" data-i18n="devnet.082">4. Any Falcon-signed action, once one happens</h3>
 <table class="fields">
-<thead><tr><th scope="col">Solscan field</th><th scope="col">What it shows</th><th scope="col">What it means</th></tr></thead>
+<thead><tr><th data-i18n="devnet.083" scope="col">Solscan field</th><th data-i18n="devnet.084" scope="col">What it shows</th><th data-i18n="devnet.085" scope="col">What it means</th></tr></thead>
 <tbody>
-<tr><th scope="row">Signer</th><td>The fee wallet only</td><td>The Falcon signature isn't a Solana signature: it travels inside the instruction data</td></tr>
-<tr><th scope="row">Instruction 1</th><td>Vector, instruction <code>0</code> (Advance), 675 bytes of data</td><td>1 byte instruction, 8 bytes of expiry slot, then the 666-byte Falcon signature. Vector checks it here</td></tr>
-<tr><th scope="row">Instruction 2</th><td>Vector, instruction <code>1</code> (Passthrough)</td><td>Runs the approved action as the vault. Change anything and the signature check fails</td></tr>
-<tr><th scope="row">Vault data after</th><td>New nonce in bytes 0–31</td><td>The same signature can never be used twice</td></tr>
+<tr><th data-i18n="devnet.086" scope="row">Signer</th><td data-i18n="devnet.087">The fee wallet only</td><td data-i18n="devnet.088">The Falcon signature isn't a Solana signature: it travels inside the instruction data</td></tr>
+<tr><th data-i18n="devnet.089" scope="row">Instruction 1</th><td data-i18n="devnet.090">Vector, instruction <code>0</code> (Advance), 675 bytes of data</td><td data-i18n="devnet.091">1 byte instruction, 8 bytes of expiry slot, then the 666-byte Falcon signature. Vector checks it here</td></tr>
+<tr><th data-i18n="devnet.092" scope="row">Instruction 2</th><td data-i18n="devnet.093">Vector, instruction <code>1</code> (Passthrough)</td><td data-i18n="devnet.094">Runs the approved action as the vault. Change anything and the signature check fails</td></tr>
+<tr><th data-i18n="devnet.095" scope="row">Vault data after</th><td data-i18n="devnet.096">New nonce in bytes 0–31</td><td data-i18n="devnet.097">The same signature can never be used twice</td></tr>
 </tbody>
 </table>
 </section>
 <section aria-labelledby="addresses-title" class="band" id="addresses">
-<h2 id="addresses-title">Devnet addresses</h2>
+<h2 data-i18n="devnet.098" id="addresses-title">Devnet addresses</h2>
 <dl class="facts">
-<div><dt>Coin</dt><dd>Qubit Test ($QT)</dd></div>
-<div><dt>Mint (Token-2022)</dt><dd><code>GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o</code> <a href="https://explorer.solana.com/address/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener">Explorer</a></dd></div>
-<div><dt>Falcon vault (coin creator)</dt><dd><code>ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC</code> <a href="https://explorer.solana.com/address/ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC?cluster=devnet" rel="noopener">Explorer</a></dd></div>
-<div><dt>Vector program</dt><dd><code>EuyAVczcqD22LQyUHXjrz4jGehsccHUARTTSWfj1oz8m</code> <a href="https://explorer.solana.com/address/EuyAVczcqD22LQyUHXjrz4jGehsccHUARTTSWfj1oz8m?cluster=devnet" rel="noopener">Explorer</a></dd></div>
-<div><dt>Pump.fun program</dt><dd><code>6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P</code></dd></div>
-<div><dt>Fee wallet (pays gas only)</dt><dd><code>G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ</code> <a href="https://explorer.solana.com/address/G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ?cluster=devnet" rel="noopener">Explorer</a></dd></div>
+<div><dt data-i18n="devnet.099">Coin</dt><dd data-i18n="devnet.100">Qubit Test ($QT)</dd></div>
+<div><dt data-i18n="devnet.101">Mint (Token-2022)</dt><dd data-i18n="devnet.102"><code>GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o</code> <a href="https://explorer.solana.com/address/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener">Explorer</a></dd></div>
+<div><dt data-i18n="devnet.103">Falcon vault (coin creator)</dt><dd data-i18n="devnet.104"><code>ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC</code> <a href="https://explorer.solana.com/address/ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC?cluster=devnet" rel="noopener">Explorer</a></dd></div>
+<div><dt data-i18n="devnet.105">Vector program</dt><dd data-i18n="devnet.106"><code>EuyAVczcqD22LQyUHXjrz4jGehsccHUARTTSWfj1oz8m</code> <a href="https://explorer.solana.com/address/EuyAVczcqD22LQyUHXjrz4jGehsccHUARTTSWfj1oz8m?cluster=devnet" rel="noopener">Explorer</a></dd></div>
+<div><dt data-i18n="devnet.107">Pump.fun program</dt><dd><code>6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P</code></dd></div>
+<div><dt data-i18n="devnet.108">Fee wallet (pays gas only)</dt><dd data-i18n="devnet.109"><code>G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ</code> <a href="https://explorer.solana.com/address/G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ?cluster=devnet" rel="noopener">Explorer</a></dd></div>
 </dl>
-<p class="aside">The program this token was deployed with is quantum-resistant today. Holders' own wallets get the same protection after Solana's post-quantum upgrade, targeted for March 2027. Devnet uses play money, so this proves the mechanics, not a market. Full report: <a href="https://github.com/naps000/Quantum-Resistant-Token/blob/main/DEVNET-LAUNCH.md" rel="noopener">DEVNET-LAUNCH.md</a>.</p>
+<p class="aside" data-i18n="devnet.110">The program this token was deployed with is quantum-resistant today. Holders' own wallets get the same protection after Solana's post-quantum upgrade, targeted for March 2027. Devnet uses play money, so this proves the mechanics, not a market. Full report: <a href="https://github.com/naps000/Quantum-Resistant-Token/blob/main/DEVNET-LAUNCH.md" rel="noopener">DEVNET-LAUNCH.md</a>.</p>
 </section>
 </main>
 <footer class="foot">

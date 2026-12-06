@@ -32,7 +32,8 @@ for (const el of $$("[data-explorer]")) {
   el.hidden = false;
 }
 
-// Copy buttons
+// Copy buttons (labels follow the language picked in i18n.js)
+const t = (s) => (window.qcT ? window.qcT(s) : s);
 for (const btn of $$("[data-copy]")) {
   const value = CONFIG[btn.dataset.copy];
   if (!value) continue;
@@ -41,11 +42,11 @@ for (const btn of $$("[data-copy]")) {
   btn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(value);
-      btn.textContent = "Copied";
+      btn.textContent = t("Copied");
       btn.dataset.done = "";
-      setTimeout(() => { btn.textContent = "Copy"; delete btn.dataset.done; }, 1600);
+      setTimeout(() => { btn.textContent = t("Copy"); delete btn.dataset.done; }, 1600);
     } catch {
-      btn.textContent = "Select and copy";
+      btn.textContent = t("Select and copy");
     }
   });
 }
@@ -66,7 +67,7 @@ for (const [label, href] of Object.entries(CONFIG.links)) {
   const out = document.getElementById("vault-balance");
   if (!out) return;
   if (!CONFIG.vault) { out.dataset.state = "pending"; return; }
-  out.textContent = "Reading from Solana\u2026";
+  out.textContent = t("Reading from Solana\u2026");
   out.dataset.state = "pending";
   try {
     const res = await fetch(CONFIG.rpc, {
@@ -80,7 +81,7 @@ for (const [label, href] of Object.entries(CONFIG.links)) {
     out.textContent = `${sol.toLocaleString("en-US", { maximumFractionDigits: 4 })} SOL`;
     delete out.dataset.state;
   } catch (err) {
-    out.textContent = "Couldn't reach Solana right now. Check the vault address on Solscan instead.";
+    out.textContent = t("Couldn't reach Solana right now. Check the vault address on Solscan instead.");
   }
 })();
 

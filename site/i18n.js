@@ -26,6 +26,11 @@
   function saved() { try { var v = localStorage.getItem(KEY); return LANGS[v] ? v : null; } catch (e) { return null; } }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
+  // UI strings set from app.js (copy buttons).
+  var UI = { "Copy": "ui.copy", "Copied": "ui.copied", "Select and copy": "ui.select" };
+  var current = {};
+  window.qcT = function (en) { var k = UI[en]; return (k && current[k]) || en; };
+
   var originals = null;
   function remember() {
     if (originals) return;
@@ -36,6 +41,7 @@
   }
 
   function paint(dict, code) {
+    current = dict;
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
       var v = dict[k] != null ? dict[k] : originals[k];
