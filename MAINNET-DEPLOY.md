@@ -114,8 +114,8 @@ the `uri` points to (pump.fun IPFS or any CDN; Arweave recommended for permanenc
 
 ```json
 {
-  "name": "<NAME>",
-  "symbol": "<TICKER>",
+  "name": "Qubit Cat",
+  "symbol": "QC",
   "description": "...",
   "image": "https://.../logo.png",
   "showName": true,
@@ -132,7 +132,7 @@ Then upload → get the JSON URL → that URL is the `--uri` argument.
 ```powershell
 npx tsx src/cli.ts launch `
   --key keys/falcon.pub `
-  --coin-name "<NAME>" --symbol "<TICKER>" --uri "<METADATA_URL>" `
+  --coin-name "Qubit Cat" --symbol "QC" --uri "<METADATA_URL>" `
   --rpc https://api.mainnet-beta.solana.com `
   --fee-wallet $HOME\.config\solana\evo-deployer.json --yes
 ```

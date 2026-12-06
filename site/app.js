@@ -1,10 +1,10 @@
 // Fill these in at launch. Empty values show "Announced at launch".
 const CONFIG = {
-  ticker: "$TICKER",
+  ticker: "Qubit Cat ($QC)",
   mint: "",          // token mint (contract address)
-  vault: "",         // the creator vault: Vector Falcon-512 PDA set as the coin's creator
-  fingerprint: "",   // first 16 hex characters of sha256(falcon.pub), from `qrt inspect`
-  programId: "",     // your deployed Vector program ID
+  vault: "ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC",  // the creator vault: Vector Falcon-512 PDA set as the coin's creator
+  fingerprint: "aa938491d944ee80",   // first 16 hex characters of sha256(falcon.pub), from `qrt inspect`
+  programId: "EuyAVczcqD22LQyUHXjrz4jGehsccHUARTTSWfj1oz8m",  // your deployed Vector program ID
   rpc: "https://api.mainnet-beta.solana.com",
   links: {
     "Pump.fun": "",  // https://pump.fun/coin/<mint>

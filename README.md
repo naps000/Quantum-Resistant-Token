@@ -1,6 +1,6 @@
 # Quantum Resistant Token
 
-Created by [Naps000](https://github.com/naps000). Website: [qubitsol.io](https://qubitsol.io). Live on devnet: [Qubit Test ($QT)](https://qubitsol.io/devnet), see [DEVNET-LAUNCH.md](DEVNET-LAUNCH.md).
+Created by [Naps000](https://github.com/naps000). Website: [qubitsol.io](https://qubitsol.io). Live on devnet: [Qubit Test ($QT)](https://qubitsol.io/devnet), see [DEVNET-LAUNCH.md](DEVNET-LAUNCH.md). Mainnet: the Vector program and Falcon vault are live (see [MAINNET-DEPLOY.md](MAINNET-DEPLOY.md)); the coin **Qubit Cat ($QC)** launches on Pump.fun soon.
 
 A Pump.fun launch on Solana whose **creator is a Falcon-512 post-quantum vault**, built on Blueshift's [Vector](https://github.com/blueshift-gg/vector) program.[^vector] No dev bag: the deployer holds no tokens.
 

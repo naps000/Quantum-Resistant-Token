@@ -1,11 +1,9 @@
 {
-  "name": "PLACE_ME_NAME",
-  "symbol": "PLACE_ME",
-  "description": "PLACE_ME — Quantum-Resistant Token: the first pump.fun launch whose creator is a FIPS-203 Falcon-512 vault PDA. Mint and freeze authorities are renounced at creation. Proof: creator address is a program-derived account, not a wallet.",
+  "name": "Qubit Cat",
+  "symbol": "QC",
+  "description": "Qubit Cat ($QC) — the first pump.fun launch whose creator is a FIPS-203 Falcon-512 vault PDA. Mint and freeze authorities are renounced at creation. Proof: the creator address is a program-derived account, not a wallet.",
   "showName": true,
   "createdOn": "https://pump.fun",
-  "twitter": "PLACE_ME_or_delete",
-  "telegram": "PLACE_ME_or_delete",
-  "website": "PLACE_ME_or_delete",
+  "website": "https://qubitsol.io",
   "image": "LOGO_URL_PLACE_ME"
 }
