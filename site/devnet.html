@@ -74,6 +74,66 @@
       </ol>
     </section>
 
+    <section id="solscan" class="band" aria-labelledby="solscan-title">
+      <h2 id="solscan-title">Reading it on Solscan: which is which</h2>
+      <p class="intro">Here's what each screen on Solscan means for this coin, field by field. The Falcon secret key never appears anywhere on-chain; only the public key does.</p>
+
+      <h3 class="sub">1. The mint: <a href="https://solscan.io/token/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener">GqSKRAVi…EQQyH7o</a></h3>
+      <table class="fields">
+        <thead><tr><th scope="col">Solscan field</th><th scope="col">What it shows</th><th scope="col">What it means</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Token program</th><td>Token-2022</td><td>Pump.fun's newer token standard</td></tr>
+          <tr><th scope="row">Mint authority</th><td>None</td><td>No key can ever print more supply</td></tr>
+          <tr><th scope="row">Freeze authority</th><td>None</td><td>No key can ever freeze a holder</td></tr>
+          <tr><th scope="row">Creator or deployer, if shown</th><td>Possibly the fee wallet</td><td>Explorers may label whoever paid for the launch. That wallet has no rights; the coin's creator on Pump.fun is the vault</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub">2. The Falcon vault: <a href="https://solscan.io/account/ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC?cluster=devnet" rel="noopener">ymzEyPyV…LeY1viC</a></h3>
+      <table class="fields">
+        <thead><tr><th scope="col">Solscan field</th><th scope="col">What it shows</th><th scope="col">What it means</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Owner (program)</th><td>The Vector program, <code>EuyAVczc…fj1oz8m</code></td><td>A normal wallet shows System Program here. This account belongs to a program, so it has no private key</td></tr>
+          <tr><th scope="row">Executable</th><td>No</td><td>It's a data account, not code</td></tr>
+          <tr><th scope="row">Data size</th><td>1,100 bytes</td><td>A 76-byte header plus the Falcon public key</td></tr>
+          <tr><th scope="row">Balance</th><td>A small amount of SOL</td><td>Rent that keeps the account alive</td></tr>
+        </tbody>
+      </table>
+      <p class="aside">The 1,100 bytes of vault data, byte by byte:</p>
+      <table class="fields bytes">
+        <thead><tr><th scope="col">Bytes</th><th scope="col">Field</th><th scope="col">What it is</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0–31</th><td>Nonce</td><td>Changes after every Falcon-signed action, so an old signature can never be replayed</td></tr>
+          <tr><th scope="row">32–63</th><td>Seed</td><td>SHA-256 of the Falcon public key. It's what the vault address is derived from</td></tr>
+          <tr><th scope="row">64–71</th><td>Created</td><td>The slot the vault was created in</td></tr>
+          <tr><th scope="row">72</th><td>Scheme</td><td><code>4</code> = Falcon-512</td></tr>
+          <tr><th scope="row">73–75</th><td>Bumps, padding</td><td>Bookkeeping for the address derivation</td></tr>
+          <tr class="key"><th scope="row">76–1,099</th><td>Falcon public key</td><td>The 897-byte public key, stored in a 1,024-byte form that's ready for fast on-chain checking</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub">3. The init transaction: <a href="https://solscan.io/tx/2f3YNPqJm5ZRxA7M9B2ypVn32YTCrYnnvt9dmF9oHkijBNkv2YLVX4GCoaiGBvcTG3nqZq7Am3TVYzW1rbAWrzNe?cluster=devnet" rel="noopener">2f3YNPqJ…rAWrzNe</a></h3>
+      <table class="fields">
+        <thead><tr><th scope="col">Solscan field</th><th scope="col">What it shows</th><th scope="col">What it means</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Signer</th><td>The fee wallet</td><td>It only pays rent and gas</td></tr>
+          <tr><th scope="row">Program</th><td>Vector, instruction <code>2</code> (Initialize)</td><td>Creates the vault</td></tr>
+          <tr><th scope="row">Instruction data</th><td>899 bytes</td><td>1 byte instruction, 1 byte scheme (<code>4</code>), then the raw 897-byte Falcon public key, starting with <code>09</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub">4. Any Falcon-signed action, once one happens</h3>
+      <table class="fields">
+        <thead><tr><th scope="col">Solscan field</th><th scope="col">What it shows</th><th scope="col">What it means</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Signer</th><td>The fee wallet only</td><td>The Falcon signature isn't a Solana signature: it travels inside the instruction data</td></tr>
+          <tr><th scope="row">Instruction 1</th><td>Vector, instruction <code>0</code> (Advance), 675 bytes of data</td><td>1 byte instruction, 8 bytes of expiry slot, then the 666-byte Falcon signature. Vector checks it here</td></tr>
+          <tr><th scope="row">Instruction 2</th><td>Vector, instruction <code>1</code> (Passthrough)</td><td>Runs the approved action as the vault. Change anything and the signature check fails</td></tr>
+          <tr><th scope="row">Vault data after</th><td>New nonce in bytes 0–31</td><td>The same signature can never be used twice</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <section id="addresses" class="band" aria-labelledby="addresses-title">
       <h2 id="addresses-title">Devnet addresses</h2>
       <dl class="facts">

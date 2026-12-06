@@ -428,3 +428,20 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
 .tri-col .bad { color: var(--amber); font-weight: 700; }
 .tri-col .good { color: var(--indigo); font-weight: 700; }
 @media (max-width: 900px) { .tri { grid-template-columns: 1fr; } }
+
+/* Solscan field tables (devnet page) */
+.sub { margin-top: 2.5rem; font-size: 1.25rem; }
+.sub a { font-family: var(--mono); font-size: 0.95rem; font-weight: 500; }
+.fields { margin: 0.9rem 0 0; border-collapse: collapse; width: 100%; max-width: 60rem; font-size: 0.98rem; }
+.fields th, .fields td { text-align: left; vertical-align: top; padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--rule); }
+.fields thead th { color: var(--slate); font-size: 0.9rem; font-weight: 600; }
+.fields tbody th { font-weight: 600; width: 13rem; }
+.fields.bytes tbody th { font-family: var(--mono); font-weight: 500; width: 7rem; }
+.fields .key th, .fields .key td { background: var(--indigo-soft); }
+.fields .key th { padding-left: 0.5rem; }
+@media (max-width: 760px) {
+  .fields thead { display: none; }
+  .fields tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+  .fields th, .fields td { display: block; border: 0; padding: 0.1rem 0; width: auto !important; }
+  .fields .key { background: var(--indigo-soft); padding-left: 0.5rem; }
+}

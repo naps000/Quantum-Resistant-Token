@@ -124,7 +124,7 @@
 
       <div class="why-bag">
         <h3>What a Falcon key is</h3>
-        <p>A Falcon-512 key pair is a post-quantum signing key, built on lattices instead of elliptic curves. The public key (897 bytes) is stored inside the vault. The secret key stays offline on the deployer's device and signs each action; the signature is 666 bytes, and the vault program checks it on-chain before doing anything. Solana's own validator teams chose Falcon for the network's upgrade. <a href="/learn#falcon">More on Falcon keys</a>.</p>
+        <p>A Falcon-512 key pair is a post-quantum signing key, built on lattices instead of elliptic curves. The public key (897 bytes) is stored inside the vault. The secret key stays offline on the deployer's device and signs each action; the signature is 666 bytes, and the vault program checks it on-chain before doing anything. Solana's own validator teams chose Falcon for the network's upgrade. <a href="/learn#falcon">More on Falcon keys</a>, or see <a href="/devnet#solscan">which field is which on Solscan</a>.</p>
         <p class="note">One condition applies to every PDA, this one included: the program guarding it must be immutable. While an upgrade key exists, that key can change the rules. This project's checklist ends with locking the program for good.</p>
       </div>
     </section>
