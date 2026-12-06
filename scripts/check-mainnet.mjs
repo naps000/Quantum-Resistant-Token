@@ -4,8 +4,13 @@ const RPC = process.env.RPC_URL ?? "https://api.mainnet-beta.solana.com";
 const PROGRAM = process.env.PROGRAM_ID ?? "EuyAVczcqD22LQyUHXjrz4jGehsccHUARTTSWfj1oz8m";
 const VAULT = process.env.VAULT ?? "ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC";
 async function rpc(method, params) {
-  const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-  const j = await r.json(); if (j.error) throw new Error(JSON.stringify(j.error)); return j.result;
+  for (let i = 0; ; i++) {
+    const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+    const j = await r.json().catch(() => ({ error: { code: r.status } }));
+    if (!j.error) return j.result;
+    if (i < 6 && (j.error.code === 429 || r.status === 429)) { await new Promise((ok) => setTimeout(ok, 2000 * (i + 1))); continue; }
+    throw new Error(JSON.stringify(j.error));
+  }
 }
 const out = [];
 const prog = (await rpc("getAccountInfo", [PROGRAM, { encoding: "jsonParsed" }])).value;
@@ -50,7 +55,8 @@ else {
   const creator = new PublicKey(d.subarray(49, 81)).toBase58();
   t.push(`Pump.fun bonding curve ${curve.toBase58()}: owner ${c.owner}, complete ${d[48] === 1}, creator ${creator} (${creator === VAULT ? "= Falcon vault ✅" : "NOT the vault ❌"})`);
 }
-const largest = (await rpc("getTokenLargestAccounts", [MINT])).value.slice(0, 8);
+let largest = [];
+try { largest = (await rpc("getTokenLargestAccounts", [MINT])).value.slice(0, 8); } catch (e) { t.push(`Holders: RPC refused (${e.message})`); }
 for (const a of largest) {
   const acc = (await rpc("getAccountInfo", [a.address, { encoding: "jsonParsed" }])).value;
   const owner = acc?.data?.parsed?.info?.owner;
