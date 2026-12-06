@@ -23,6 +23,7 @@
     <a class="wordmark" href="/" data-config="ticker">$TICKER</a>
     <nav aria-label="Sections">
       <a href="#why">Why</a>
+      <a href="#pda">PDA</a>
       <a href="#how">How it works</a>
       <a href="/devnet">Devnet</a>
       <a href="/learn">Learn</a>
@@ -84,6 +85,47 @@
           <div><dt>Dev bag</dt><dd>None. The deployer holds zero tokens.</dd></div>
         </dl>
         <p class="note"><a href="/learn">New to this? Read how quantum computers threaten normal tokens.</a></p>
+      </div>
+    </section>
+
+    <section id="pda" class="band" aria-labelledby="pda-title">
+      <h2 id="pda-title">Not every PDA is quantum-safe. This one is.</h2>
+      <p class="intro">A PDA (program derived address) has no private key, so there's nothing on it to crack. But every PDA is guarded by its program, and most programs open it when an ordinary wallet signs. That wallet's key is the weak point. This vault's program opens it only for a Falcon-512 signature.</p>
+
+      <div class="tri">
+        <article class="tri-col exposed" aria-labelledby="tri-a">
+          <h3 id="tri-a">Normal wallet</h3>
+          <dl>
+            <div><dt>Private key</dt><dd>Yes, Ed25519</dd></div>
+            <div><dt>Who can move funds</dt><dd>Whoever holds the private key</dd></div>
+            <div><dt>What a quantum computer cracks</dt><dd>The wallet's own key, from its public address</dd></div>
+            <div><dt>Result</dt><dd class="bad">Drained</dd></div>
+          </dl>
+        </article>
+        <article class="tri-col exposed" aria-labelledby="tri-b">
+          <h3 id="tri-b">Normal PDA</h3>
+          <dl>
+            <div><dt>Private key</dt><dd>None</dd></div>
+            <div><dt>Who can move funds</dt><dd>Its program, when an owner wallet signs with Ed25519</dd></div>
+            <div><dt>What a quantum computer cracks</dt><dd>The owner wallet's key: the PDA is safe, its gatekeeper isn't</dd></div>
+            <div><dt>Result</dt><dd class="bad">Drained through its owner</dd></div>
+          </dl>
+        </article>
+        <article class="tri-col protected" aria-labelledby="tri-c">
+          <h3 id="tri-c">Falcon vault PDA</h3>
+          <dl>
+            <div><dt>Private key</dt><dd>None</dd></div>
+            <div><dt>Who can move funds</dt><dd>The Vector program, only with a valid Falcon-512 signature checked on-chain</dd></div>
+            <div><dt>What a quantum computer cracks</dt><dd>Nothing usable: Falcon is lattice math with no known quantum shortcut</dd></div>
+            <div><dt>Result</dt><dd class="good">Stays put</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="why-bag">
+        <h3>What a Falcon key is</h3>
+        <p>A Falcon-512 key pair is a post-quantum signing key, built on lattices instead of elliptic curves. The public key (897 bytes) is stored inside the vault. The secret key stays offline on the deployer's device and signs each action; the signature is 666 bytes, and the vault program checks it on-chain before doing anything. Solana's own validator teams chose Falcon for the network's upgrade. <a href="/learn#falcon">More on Falcon keys</a>.</p>
+        <p class="note">One condition applies to every PDA, this one included: the program guarding it must be immutable. While an upgrade key exists, that key can change the rules. This project's checklist ends with locking the program for good.</p>
       </div>
     </section>
 

@@ -257,7 +257,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
   .hero-copy { grid-row: 2; }
   .compare, .split { grid-template-columns: 1fr; }
   .facts div { grid-template-columns: 1fr; }
-  .top nav a[href="#why"], .top nav a[href="#how"] { display: none; }
+  .top nav a[href="#why"], .top nav a[href="#how"], .top nav a[href="#pda"] { display: none; }
 }
 
 /* Learn page */
@@ -413,3 +413,18 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
   background: var(--indigo-soft); font-size: 1.02rem;
 }
 .timeline-note strong { color: #23238F; }
+
+/* PDA comparison */
+.tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); margin-top: 2.25rem; }
+.tri-col { padding: 1.1rem 1.2rem 0.5rem; border: 1.5px solid var(--rule); border-radius: 12px; }
+.tri-col.protected { border: 2px solid var(--indigo); background: var(--indigo-soft); }
+.tri-col h3 { font-size: 1.25rem; }
+.tri-col.protected h3 { color: #23238F; }
+.tri-col dl { margin: 0.75rem 0 0; }
+.tri-col dl div { padding: 0.55rem 0; border-top: 1px solid var(--rule); }
+.tri-col.protected dl div { border-top-color: #B9BAEE; }
+.tri-col dt { font-size: 0.88rem; font-weight: 600; color: var(--slate); }
+.tri-col dd { margin: 0.15rem 0 0; }
+.tri-col .bad { color: var(--amber); font-weight: 700; }
+.tri-col .good { color: var(--indigo); font-weight: 700; }
+@media (max-width: 900px) { .tri { grid-template-columns: 1fr; } }
