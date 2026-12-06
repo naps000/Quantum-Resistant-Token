@@ -1,5 +1,7 @@
 # Quantum Resistant Token
 
+Created by [Naps000](https://github.com/naps000).
+
 A Pump.fun launch on Solana whose **creator is a Falcon-512 post-quantum vault**, built on Blueshift's [Vector](https://github.com/blueshift-gg/vector) program.[^vector] No dev bag: the deployer holds no tokens.
 
 ## TL;DR
@@ -307,7 +309,11 @@ Holders don't need to trust the deployer. With the published `falcon.pub`:
 
 ## Credits
 
-This repository is a thin layer on other people's work. The post-quantum parts are theirs.
+### Naps000: concept and launch
+
+[Naps000](https://github.com/naps000) came up with the project and set its direction: a Pump.fun launch on Solana whose creator is a Falcon-512 vault, with no dev bag, independent of Pump.fun, rehearsed in a public devnet simulation.
+
+The code, docs and site were built with Claude. The post-quantum foundations are the work of the people below.
 
 ### Vector, by Blueshift
 

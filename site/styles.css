@@ -367,3 +367,5 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
   .sizes th, .sizes td { padding-right: 0.5rem; }
   .sizes td:nth-child(2), .sizes th:nth-child(2) { display: none; }
 }
+
+.foot .credit { color: var(--ink); font-weight: 600; }
