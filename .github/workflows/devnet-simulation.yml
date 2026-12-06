@@ -1,0 +1,123 @@
+name: Devnet simulation
+
+# Runs the full launch on Solana devnet: build and deploy Vector, register a
+# Falcon vault, launch a Pump.fun coin with the vault as creator, generate and
+# collect creator fees, withdraw with a Falcon signature, and try two attacks.
+#
+# Optional repository secrets (Settings > Secrets and variables > Actions):
+#   DEVNET_FEE_WALLET       Solana CLI keypair JSON of a devnet wallet with ~5 SOL
+#                           (faucet.solana.com). Without it the run tries airdrops,
+#                           which devnet often rate-limits.
+#   DEVNET_PROGRAM_KEYPAIR  Keypair JSON for the Vector program ID. Reused across
+#                           runs, so the program is deployed once. Without it every
+#                           run deploys a fresh copy.
+# Never use mainnet keys here.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [solana-falcon-vault]
+    paths: [".github/workflows/devnet-simulation.yml", "scripts/devnet-sim.ts", "src/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devnet-simulation
+  cancel-in-progress: false
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      RPC_URL: https://api.devnet.solana.com
+      FEE_WALLET: keys/fee-wallet.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install and run offline tests
+        run: |
+          npm ci
+          npm test
+          npm run typecheck
+
+      - name: Install Solana (Agave) CLI
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/stable/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+
+      - name: Fee wallet and program keypair
+        env:
+          DEVNET_FEE_WALLET: ${{ secrets.DEVNET_FEE_WALLET }}
+          DEVNET_PROGRAM_KEYPAIR: ${{ secrets.DEVNET_PROGRAM_KEYPAIR }}
+        run: |
+          solana --version
+          mkdir -p keys
+          if [ -n "$DEVNET_FEE_WALLET" ]; then
+            printf '%s' "$DEVNET_FEE_WALLET" > keys/fee-wallet.json
+          else
+            solana-keygen new --no-bip39-passphrase --silent -o keys/fee-wallet.json
+          fi
+          if [ -n "$DEVNET_PROGRAM_KEYPAIR" ]; then
+            printf '%s' "$DEVNET_PROGRAM_KEYPAIR" > keys/program-keypair.json
+          else
+            solana-keygen new --no-bip39-passphrase --silent -o keys/program-keypair.json
+          fi
+          solana config set --url "$RPC_URL" --keypair keys/fee-wallet.json
+          echo "Fee wallet: $(solana address)"
+          echo "Program ID: $(solana-keygen pubkey keys/program-keypair.json)"
+
+      - name: Point Vector at the program ID
+        run: scripts/set-program-id.sh keys/program-keypair.json
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/solana
+            ~/.cargo/registry
+            vendor/vector/target
+          key: sbf-${{ runner.os }}-${{ hashFiles('vendor/vector/Cargo.lock') }}
+
+      - name: Build Vector
+        run: scripts/build-program.sh
+
+      - name: Fund the fee wallet if needed
+        run: |
+          SO_BYTES=$(stat -c %s vendor/vector/target/deploy/vector.so)
+          NEED=$(solana rent $((SO_BYTES * 2)) --lamports | awk '/Rent-exempt minimum/ {print $3}')
+          echo "Program size: $SO_BYTES bytes"
+          PROGRAM_ID=$(solana-keygen pubkey keys/program-keypair.json)
+          if solana program show "$PROGRAM_ID" >/dev/null 2>&1; then NEED=0; fi
+          NEED_SOL=$(awk -v n="$NEED" 'BEGIN { printf "%.2f", n / 1e9 + 0.5 }')
+          echo "Needed: about $NEED_SOL SOL"
+          for i in 1 2 3 4 5 6; do
+            BAL=$(solana balance --lamports | awk '{print $1}')
+            awk -v b="$BAL" -v n="$NEED_SOL" 'BEGIN { exit !(b / 1e9 >= n) }' && break
+            echo "Balance $(solana balance); requesting airdrop ($i)"
+            solana airdrop 2 || sleep 15
+          done
+          echo "Balance: $(solana balance)"
+          awk -v b="$(solana balance --lamports | awk '{print $1}')" -v n="$NEED_SOL" 'BEGIN { exit !(b / 1e9 >= n) }' || {
+            echo "::error::The fee wallet needs about $NEED_SOL devnet SOL. Fund $(solana address) at https://faucet.solana.com, or add the DEVNET_FEE_WALLET secret."
+            exit 1
+          }
+
+      - name: Deploy Vector to devnet (skipped if already deployed)
+        run: |
+          PROGRAM_ID=$(solana-keygen pubkey keys/program-keypair.json)
+          if solana program show "$PROGRAM_ID" >/dev/null 2>&1; then
+            echo "Vector already deployed at $PROGRAM_ID"
+          else
+            FEE_WALLET=keys/fee-wallet.json scripts/deploy.sh devnet keys/program-keypair.json
+          fi
+
+      - name: Run the simulation
+        run: npx tsx scripts/devnet-sim.ts

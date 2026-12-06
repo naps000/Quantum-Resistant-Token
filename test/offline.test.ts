@@ -114,3 +114,20 @@ test("cli help prints usage", () => {
   const src = readFileSync(new URL("../src/cli.ts", import.meta.url), "utf8");
   assert.match(src, /qrt claim/);
 });
+
+test("SOL withdrawal from the vault verifies, and a redirected one does not", async () => {
+  const { buildWithdrawSol } = await import("../src/vault.js");
+  const feePayer = (await Keypair.generate()).publicKey;
+  const attacker = (await Keypair.generate()).publicKey;
+  const nonce = new Uint8Array(32).fill(4);
+  const w = buildWithdrawSol({ keypair: KP, nonce, feePayer, to: feePayer, lamports: 1_000_000n, validUntil: 500n });
+  const vectors = [{ scheme: FALCON512, identity: KP.publicKey, nonce }];
+  assert.equal(verifyAdvanceTransaction({ transaction: w.instructions, vectors, feePayer }).ok, true);
+  const [advance, passthrough] = w.instructions;
+  const redirected = new TransactionInstruction({
+    programId: passthrough.programId,
+    data: passthrough.data,
+    keys: passthrough.keys.map((k) => (k.pubkey.equals(feePayer) ? { ...k, pubkey: attacker } : k)),
+  });
+  assert.equal(verifyAdvanceTransaction({ transaction: [advance, redirected], vectors, feePayer }).ok, false);
+});

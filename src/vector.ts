@@ -14,6 +14,7 @@ export {
   falcon512PublicKey,
   createInitializeFalcon512,
   signAdvanceInstructionFalcon512,
+  signDigestFalcon512,
   type Falcon512Keypair,
 } from "../vendor/vector/sdk/ts/src/schemes/falcon512.js";
 export {
@@ -22,6 +23,6 @@ export {
   deserializeVectorAccount,
   type VectorAccount,
 } from "../vendor/vector/sdk/ts/src/scheme.js";
-export { createPassthroughInstruction } from "../vendor/vector/sdk/ts/src/instructions.js";
+export { createAdvanceInstruction, createPassthroughInstruction, createWithdrawSubinstruction } from "../vendor/vector/sdk/ts/src/instructions.js";
 export { advanceVectorDigest } from "../vendor/vector/sdk/ts/src/digest.js";
 export { createV1Transaction } from "../vendor/vector/sdk/ts/src/transaction.js";

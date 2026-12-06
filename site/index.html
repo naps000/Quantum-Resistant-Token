@@ -57,7 +57,7 @@
             <li>The creator is a wallet whose address is its public key</li>
             <li>A quantum computer runs Shor's algorithm on it</li>
             <li>It rebuilds the creator's private key</li>
-            <li class="end">The attacker becomes the creator: claims the fees, reroutes them</li>
+            <li class="end">The attacker drains the creator wallet and reroutes future fees</li>
           </ol>
         </article>
         <article class="lane protected" aria-labelledby="lane-b">
@@ -102,10 +102,11 @@
         </li>
         <li>
           <h3>Creator locked</h3>
-          <p>Creator fees build up for the vault. Collecting them, or changing where they go, takes a Falcon signature.</p>
+          <p>Creator fees can only ever be paid to the vault. Moving SOL out of it takes a Falcon signature.</p>
+          <code>qrt collect-fees</code>
         </li>
       </ol>
-      <p class="aside">Every creator action is signed with Falcon and checked on-chain. The fee wallet can submit it but cannot change the amount or where it goes.</p>
+      <p class="aside">Every withdrawal from the vault is signed with Falcon and checked on-chain. The fee wallet can submit it but cannot change the amount or where it goes. The whole flow runs as a public <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/devnet-simulation.yml" rel="noopener">devnet simulation</a>.</p>
     </section>
 
     <section id="independent" class="band" aria-labelledby="independent-title">
@@ -117,18 +118,19 @@
           <ul>
             <li>Hit the bonding curve and the pools</li>
             <li>Wreck the chart</li>
+            <li>With Pump.fun's own admin keys, reassign who earns creator fees from then on</li>
           </ul>
         </div>
         <div>
           <h3 class="tag protected">What they can't do</h3>
           <ul>
-            <li>Sign as the creator. That needs the Falcon key, which never goes near Pump.fun.</li>
-            <li>Collect or reroute creator fees. Pump.fun only pays them out on the creator's signature.</li>
+            <li>Touch the SOL already in the vault. Not one lamport.</li>
+            <li>Sign as the vault. That needs the Falcon key, which never goes near Pump.fun.</li>
             <li>Print more supply. Mint authority is gone, so there's no key to steal.</li>
           </ul>
         </div>
       </div>
-      <p class="aside">Quantum computer? Leaked deployer wallet? Pump.fun hack? Same answer: only the Falcon key speaks for the creator. It guards the creator role, not the whole market, so if Pump.fun gets drained the chart still bleeds.</p>
+      <p class="aside">Quantum computer? Leaked deployer wallet? Pump.fun hack? Same answer: only the Falcon key moves what's in the vault, and anyone can sweep fees into it at any time. It guards the creator's earnings, not the whole market, so if Pump.fun gets drained the chart still bleeds.</p>
     </section>
 
     <section id="protected" class="band" aria-labelledby="protected-title">

@@ -11,6 +11,7 @@ import {
   deserializeVectorAccount,
   createInitializeFalcon512,
   createPassthroughInstruction,
+  createWithdrawSubinstruction,
   signAdvanceInstructionFalcon512,
   advanceVectorDigest,
   type Falcon512Keypair,
@@ -127,4 +128,25 @@ export async function buildClaim(params: {
   const nextNonce = advanceVectorDigest(FALCON512, nonce, keypair.publicKey, pre, [passthrough], feePayer, validUntil);
 
   return { instructions: [...pre, advance, passthrough], nextNonce };
+}
+
+/**
+ * Withdraw SOL (for example collected creator fees) from the vault to `to`,
+ * authorized by a Falcon-512 signature. Vector refuses to take the vault
+ * below its rent-exempt minimum.
+ */
+export function buildWithdrawSol(params: {
+  keypair: Falcon512Keypair;
+  nonce: Uint8Array;
+  feePayer: PublicKey;
+  to: PublicKey;
+  lamports: bigint;
+  validUntil: bigint;
+}): Claim {
+  const { keypair, nonce, feePayer, to, lamports, validUntil } = params;
+  const withdraw = createWithdrawSubinstruction(FALCON512, keypair.publicKey, to, lamports);
+  const passthrough = createPassthroughInstruction(FALCON512, keypair.publicKey, [withdraw]);
+  const advance = signAdvanceInstructionFalcon512(keypair, nonce, [], [passthrough], feePayer, validUntil);
+  const nextNonce = advanceVectorDigest(FALCON512, nonce, keypair.publicKey, [], [passthrough], feePayer, validUntil);
+  return { instructions: [advance, passthrough], nextNonce };
 }
