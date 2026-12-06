@@ -1,6 +1,6 @@
 # Quantum Resistant Token
 
-Created by [Naps000](https://github.com/naps000). Website: [qubitsol.io](https://qubitsol.io).
+Created by [Naps000](https://github.com/naps000). Website: [qubitsol.io](https://qubitsol.io). Live on devnet: [Qubit Test ($QT)](https://qubitsol.io/devnet), see [DEVNET-LAUNCH.md](DEVNET-LAUNCH.md).
 
 A Pump.fun launch on Solana whose **creator is a Falcon-512 post-quantum vault**, built on Blueshift's [Vector](https://github.com/blueshift-gg/vector) program.[^vector] No dev bag: the deployer holds no tokens.
 
@@ -161,7 +161,7 @@ flowchart LR
 
 ## Website
 
-Live at **[qubitsol.io](https://qubitsol.io)**. `site/` is the token's homepage, plus `/learn`, an explainer on quantum computing and Falcon keys. It is static (no build step). Fill in `CONFIG` at the top of [`site/app.js`](site/app.js) at launch: ticker, mint, vault, key fingerprint, program ID and links. With a vault set, the homepage reads the vault's SOL balance live from Solana. Deploy it on Vercel with `site` as the root directory.
+Live at **[qubitsol.io](https://qubitsol.io)**, with the devnet launch of Qubit Test ($QT) at [qubitsol.io/devnet](https://qubitsol.io/devnet). `site/` is the token's homepage, plus `/learn`, an explainer on quantum computing and Falcon keys. It is static (no build step). Fill in `CONFIG` at the top of [`site/app.js`](site/app.js) at launch: ticker, mint, vault, key fingerprint, program ID and links. With a vault set, the homepage reads the vault's SOL balance live from Solana. Deploy it on Vercel with `site` as the root directory.
 
 ## Repository layout
 

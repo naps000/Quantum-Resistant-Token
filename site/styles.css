@@ -369,3 +369,30 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
 }
 
 .foot .credit { color: var(--ink); font-weight: 600; }
+
+/* Devnet page: launch flow */
+.flow { list-style: none; margin: 2.25rem 0 0; padding: 0; max-width: 44rem; }
+.flow > li { position: relative; padding-left: 2.25rem; }
+.flow > li::before {
+  content: ""; position: absolute; left: 0; top: 0.35rem;
+  width: 1rem; height: 1rem; border-radius: 50%;
+  border: 2px solid var(--slate); background: var(--frost); z-index: 1;
+}
+.flow > li::after {
+  content: ""; position: absolute; left: calc(0.5rem - 1px); top: 1.5rem; bottom: -0.35rem;
+  width: 2px; background: var(--rule);
+}
+.flow > li:last-child::after { display: none; }
+.flow > li.done::before { background: var(--slate); }
+.flow > li.vault::before { border-color: var(--indigo); }
+.flow > li.vault.done::before { background: var(--indigo); }
+.flow-node h3 { font-size: 1.2rem; }
+.flow > li.vault .flow-node h3 { color: #23238F; }
+.flow-node p { margin: 0.35rem 0 0; max-width: 36rem; }
+.flow-node .addr { font-size: 0.95rem; }
+.flow-node .addr a { font-weight: 600; }
+.flow-edge {
+  margin: 0.9rem 0 0; padding: 0.55rem 0 1.4rem;
+  font: 500 0.88rem/1.4 var(--mono); color: var(--slate);
+}
+.flow-edge::before { content: "↓ "; color: var(--indigo); }

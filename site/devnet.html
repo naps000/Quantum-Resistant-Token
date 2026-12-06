@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live on devnet: Qubit Test ($QT), created by a Falcon vault</title>
+  <meta name="description" content="A real Pump.fun coin on Solana devnet whose creator is a Falcon-512 vault. Every address and transaction, linked so you can check it yourself.">
+  <meta property="og:title" content="Live on devnet: Qubit Test ($QT), created by a Falcon vault">
+  <meta property="og:description" content="A real Pump.fun coin on Solana devnet whose creator is a Falcon-512 vault. Every address and transaction, linked so you can check it yourself.">
+  <meta name="theme-color" content="#EEF2F5">
+  <link rel="canonical" href="https://qubitsol.io/devnet">
+  <meta property="og:url" content="https://qubitsol.io/devnet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="learn">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="wordmark" href="/" data-config="ticker">$TICKER</a>
+    <nav aria-label="Pages">
+      <a href="/">Home</a>
+      <a href="/devnet" aria-current="page">Devnet</a>
+      <a href="/learn">Learn</a>
+      <a href="https://github.com/naps000/Quantum-Resistant-Token" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="devnet-title">
+      <h1 id="devnet-title">Live on devnet: a coin whose creator is a Falcon vault.</h1>
+      <p class="lede">Qubit Test ($QT) was launched on Solana devnet through the real Pump.fun program, with a Falcon-512 vault set as its creator. A normal wallet paid the gas and holds nothing. Every step below links to Solana Explorer so you can check it yourself.</p>
+    </section>
+
+    <section id="flow" class="band" aria-labelledby="flow-title">
+      <h2 id="flow-title">How the launch works, step by step</h2>
+      <p class="intro">Filled dots are done on devnet. Hollow dots are what happens once the coin trades: the same code passed these steps in the <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/devnet-simulation.yml" rel="noopener">devnet simulation</a>.</p>
+
+      <ol class="flow">
+        <li class="done">
+          <div class="flow-node">
+            <h3>Fee wallet pays the gas</h3>
+            <p>An ordinary Solana wallet. It signs and pays for transactions, holds no $QT and has no creator rights.</p>
+            <p class="addr"><a href="https://explorer.solana.com/address/G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ?cluster=devnet" rel="noopener"><code>G3aWJsdt…t1MJUJ</code></a></p>
+          </div>
+          <p class="flow-edge">qrt init</p>
+        </li>
+        <li class="done vault">
+          <div class="flow-node">
+            <h3>Falcon vault is created</h3>
+            <p>A PDA on the Vector program that stores the 897-byte Falcon public key. It has no private key: only a Falcon-512 signature can move what it holds.</p>
+            <p class="addr"><a href="https://explorer.solana.com/address/ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC?cluster=devnet" rel="noopener"><code>ymzEyPyV…LeY1viC</code></a> · <a href="https://explorer.solana.com/tx/2f3YNPqJm5ZRxA7M9B2ypVn32YTCrYnnvt9dmF9oHkijBNkv2YLVX4GCoaiGBvcTG3nqZq7Am3TVYzW1rbAWrzNe?cluster=devnet" rel="noopener">init transaction</a></p>
+          </div>
+          <p class="flow-edge">qrt launch: vault set as creator</p>
+        </li>
+        <li class="done">
+          <div class="flow-node">
+            <h3>Coin launched on Pump.fun</h3>
+            <p>Pump.fun's <code>create_v2</code> minted $QT as a Token-2022 coin and opened its bonding curve. Creator: the Falcon vault. No dev buy, no mint or freeze authority.</p>
+            <p class="addr"><a href="https://explorer.solana.com/address/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener"><code>GqSKRAVi…EQQyH7o</code></a> · <a href="https://explorer.solana.com/tx/4NEadJttdG2eadTghhFES7DJp3QKtSANZU3y4mXeYwmgPUmw9epfzHgQwqabXa7EzpvoatciFN3ETCdQrPGtq3Ct?cluster=devnet" rel="noopener">launch transaction</a></p>
+          </div>
+          <p class="flow-edge">every trade</p>
+        </li>
+        <li>
+          <div class="flow-node">
+            <h3>Creator fees build up</h3>
+            <p>Each trade's creator fee goes to Pump.fun's creator vault for this coin, an account derived from the creator address, which is the Falcon vault.</p>
+          </div>
+          <p class="flow-edge">qrt collect-fees: anyone can run it, destination fixed</p>
+        </li>
+        <li class="vault">
+          <div class="flow-node">
+            <h3>Fees land in the Falcon vault</h3>
+            <p>Pump.fun pays creator fees only to the creator. Once here, nothing moves without a Falcon-512 signature, not a leaked wallet, not a Pump.fun breach, not a quantum computer.</p>
+          </div>
+          <p class="flow-edge">qrt withdraw-sol: Falcon-signed</p>
+        </li>
+        <li>
+          <div class="flow-node">
+            <h3>Paid out to a wallet you choose</h3>
+            <p>The signature covers the whole transaction, so the fee wallet can submit it but cannot change the amount or the recipient.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="addresses" class="band" aria-labelledby="addresses-title">
+      <h2 id="addresses-title">Devnet addresses</h2>
+      <dl class="facts">
+        <div><dt>Coin</dt><dd>Qubit Test ($QT)</dd></div>
+        <div><dt>Mint (Token-2022)</dt><dd><code>GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o</code> <a href="https://explorer.solana.com/address/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener">Explorer</a></dd></div>
+        <div><dt>Falcon vault (coin creator)</dt><dd><code>ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC</code> <a href="https://explorer.solana.com/address/ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC?cluster=devnet" rel="noopener">Explorer</a></dd></div>
+        <div><dt>Vector program</dt><dd><code>EuyAVczcqD22LQyUHXjrz4jGehsccHUARTTSWfj1oz8m</code> <a href="https://explorer.solana.com/address/EuyAVczcqD22LQyUHXjrz4jGehsccHUARTTSWfj1oz8m?cluster=devnet" rel="noopener">Explorer</a></dd></div>
+        <div><dt>Pump.fun program</dt><dd><code>6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P</code></dd></div>
+        <div><dt>Fee wallet (pays gas only)</dt><dd><code>G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ</code> <a href="https://explorer.solana.com/address/G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ?cluster=devnet" rel="noopener">Explorer</a></dd></div>
+      </dl>
+      <p class="aside">Devnet uses play money, so this proves the mechanics, not a market. Holders' own wallets are normal Solana wallets until Solana's post-quantum upgrade, targeted for March 2027. Full report: <a href="https://github.com/naps000/Quantum-Resistant-Token/blob/main/DEVNET-LAUNCH.md" rel="noopener">DEVNET-LAUNCH.md</a>.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="credit">Concept and launch by <a href="https://github.com/naps000" rel="noopener">Naps000</a>.</p>
+    <p>Experimental and unaudited. Nothing here is financial advice. The vault protects the creator role only; the deployer holds no tokens.</p>
+    <p class="links" data-links></p>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
