@@ -82,6 +82,7 @@ jobs:
           fi
           solana config set --url "$RPC_URL" --keypair keys/fee-wallet.json
           echo "Fee wallet: $(solana address)"
+          echo "Fee wallet (public address): \`$(solana address)\`" >> "$GITHUB_STEP_SUMMARY"
           echo "Program ID: $(solana-keygen pubkey keys/program-keypair.json)"
 
       - name: Point Vector at the program ID
