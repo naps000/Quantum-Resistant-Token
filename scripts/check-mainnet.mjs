@@ -66,7 +66,7 @@ for (const a of largest) {
 const sigs = await rpc("getSignaturesForAddress", [MINT, { limit: 1000 }]);
 const first = sigs[sigs.length - 1];
 if (first) {
-  const tx = await rpc("getTransaction", [first.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]);
+  const tx = await rpc("getTransaction", [first.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1 }]);
   const signers = tx.transaction.message.accountKeys.filter((k) => k.signer).map((k) => k.pubkey);
   t.push(`Create tx ${first.signature}: signers ${signers.join(", ")}`);
   const pre = tx.meta.preTokenBalances ?? [], post = tx.meta.postTokenBalances ?? [];
