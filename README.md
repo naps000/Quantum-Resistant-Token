@@ -117,7 +117,7 @@ flowchart LR
         S2["The mint, with mint and freeze authority revoked"]
         S3["Vector program, once made immutable"]
     end
-    subgraph exposed["Still Ed25519 and exposed"]
+    subgraph exposed["Still Ed25519, until Solana's post-quantum upgrade (targeted March 2027)"]
         X1["Holders' wallets"]
         X2["SOL in the deployer's fee wallet"]
         X3["Pump.fun bonding curve and DEX pools"]
@@ -132,6 +132,8 @@ flowchart LR
 | Mint with mint and freeze authority revoked | None | Yes, there is no key |
 | Holders' wallets | Ed25519 | No |
 | Vector program while upgradeable | Upgrade authority (Ed25519) | No: make it immutable (see Deploy) |
+
+**Solana closes the rest of the gap.** The Solana Foundation is targeting mainnet for native post-quantum signatures by March 2027; they have run on a test cluster since October 2026.[^solana-pq] That upgrade brings the same kind of protection to everything in the exposed list, holders' wallets included, and lets programs such as Pump.fun move their keys over. The dev vault gets there first.
 
 **Honest wording for launch posts:** "The dev allocation is locked in a Falcon-512 post-quantum vault, verifiable on-chain. No mint or freeze authority." Do not call the token itself quantum-resistant.
 

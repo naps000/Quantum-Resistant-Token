@@ -199,9 +199,18 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 2rem; }
 .split ul { margin: 0.9rem 0 0; padding-left: 1.2rem; }
 .split li { margin-bottom: 0.55rem; max-width: 30rem; }
-.tag { display: inline-block; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 1rem; }
+.tag { display: inline-block; padding: 0.3rem 0.7rem; border-radius: 8px; font-size: 1rem; }
 .tag.protected { background: var(--indigo-soft); color: #23238F; }
 .tag.exposed { background: var(--amber-soft); color: #7A3E07; }
+
+.upgrade {
+  margin-top: 2.5rem; max-width: 46rem;
+  padding: 1.25rem 1.5rem; border-radius: 12px;
+  background: var(--indigo-soft); color: var(--ink);
+}
+.upgrade h3 { font-size: 1.3rem; color: #23238F; }
+.upgrade p { margin: 0.5rem 0 0.75rem; }
+.upgrade a { font-weight: 600; color: #23238F; }
 
 /* Verify */
 .facts { margin: 2.25rem 0 0; max-width: 52rem; }
