@@ -162,7 +162,7 @@ src/
 test/           offline tests (no validator needed)
 site/           token homepage and /learn (static, deploys to Vercel)
 .github/        devnet simulation workflow
-scripts/        set-program-id, build-program, deploy, local-validator, devnet-sim
+scripts/        set-program-id, build-program, deploy, local-validator, devnet-sim, pump-clone-args
 vendor/vector   Blueshift Vector, git submodule pinned to 4b31a5d
 ```
 
@@ -240,6 +240,8 @@ The workflow builds Vector, deploys it to devnet if needed and funds itself from
 - `DEVNET_FEE_WALLET`: a Solana CLI keypair JSON with about 5 devnet SOL from [faucet.solana.com](https://faucet.solana.com).
 - `DEVNET_PROGRAM_KEYPAIR`: a keypair JSON for the Vector program ID, so the program is deployed once and reused.
 
+When the fee wallet is short of devnet SOL, the workflow falls back to a **local fork of devnet**: a `solana-test-validator` that clones Pump.fun's programs and accounts from devnet ([`scripts/pump-clone-args.ts`](scripts/pump-clone-args.ts)) and loads the freshly built Vector program. The steps are identical, and the job summary says which mode ran. The first full run passed 9/9 in fork mode.
+
 Run it locally the same way: `FEE_WALLET=keys/fee-wallet.json npx tsx scripts/devnet-sim.ts`.
 
 ## CLI reference
@@ -297,7 +299,8 @@ Holders don't need to trust the deployer. With the published `falcon.pub`:
 - [x] `qrt launch`: Pump.fun `create_v2` with the vault as creator, paid by the fee wallet
 - [x] `qrt collect-fees` and `qrt withdraw-sol`
 - [x] Devnet simulation in GitHub Actions
-- [ ] A green devnet simulation run, then a mainnet launch
+- [x] Green simulation run: 9/9 on a local fork of devnet
+- [ ] Green run on devnet itself (add the `DEVNET_FEE_WALLET` secret), then a mainnet launch
 - [ ] Offline signing: export an unsigned transaction, sign on an air-gapped device, submit from the fee wallet
 - [ ] Audit
 - [ ] Follow Solana's native post-quantum signatures, targeted for mainnet by March 2027[^solana-pq]

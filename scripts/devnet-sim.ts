@@ -72,7 +72,10 @@ async function mustFail(fn: () => Promise<string>): Promise<{ value: null; detai
   } catch (err) {
     const msg = (err as Error).message;
     if (msg.startsWith("SECURITY FAILURE")) throw err;
-    return { value: null, detail: `rejected as expected: ${msg.split("\n")[0].slice(0, 160)}` };
+    // Show why the program refused, from the simulation logs when present.
+    const logs: string[] = (err as { logs?: string[] }).logs ?? (err as { transactionLogs?: string[] }).transactionLogs ?? [];
+    const why = logs.filter((l) => /failed|error|Error/.test(l)).slice(-2).join(" / ") || msg.split("\n")[0];
+    return { value: null, detail: `rejected as expected: ${why.slice(0, 220)}` };
   }
 }
 
