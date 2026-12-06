@@ -396,3 +396,13 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
   font: 500 0.88rem/1.4 var(--mono); color: var(--slate);
 }
 .flow-edge::before { content: "↓ "; color: var(--indigo); }
+
+/* "No keys" list on the homepage */
+.nokeys { margin: 1rem 0 0; border-top: 1px solid var(--rule); }
+.nokeys div {
+  display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.25rem 1rem;
+  padding: 0.7rem 0; border-bottom: 1px solid var(--rule);
+}
+.nokeys dt { font-weight: 600; }
+.nokeys dd { margin: 0; }
+@media (max-width: 760px) { .nokeys div { grid-template-columns: 1fr; } }

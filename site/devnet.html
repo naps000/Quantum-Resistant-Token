@@ -31,13 +31,13 @@
 
   <main id="main">
     <section class="page-head" aria-labelledby="devnet-title">
-      <h1 id="devnet-title">Live on devnet: a coin whose creator is a Falcon vault.</h1>
-      <p class="lede">Qubit Test ($QT) was launched on Solana devnet through the real Pump.fun program, with a Falcon-512 vault set as its creator. A normal wallet paid the gas and holds nothing. Every step below links to Solana Explorer so you can check it yourself.</p>
+      <h1 id="devnet-title">Live on devnet: a token no one can control.</h1>
+      <p class="lede">Qubit Test ($QT) was launched on Solana devnet through the real Pump.fun program. No mint authority, no freeze authority, no dev bag, and its creator is a Falcon-512 vault with no private key. A normal wallet paid the gas and holds nothing. Every step links to Solana Explorer so you can check it yourself.</p>
     </section>
 
     <section id="flow" class="band" aria-labelledby="flow-title">
       <h2 id="flow-title">How the launch works, step by step</h2>
-      <p class="intro">Filled dots are done on devnet. Hollow dots are what happens once the coin trades: the same code passed these steps in the <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/devnet-simulation.yml" rel="noopener">devnet simulation</a>.</p>
+      <p class="intro">Each step happened on devnet and links to Solana Explorer. The same flow also passes the public <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/devnet-simulation.yml" rel="noopener">devnet simulation</a>, including attacks that try to sign as the vault and fail.</p>
 
       <ol class="flow">
         <li class="done">
@@ -62,26 +62,13 @@
             <p>Pump.fun's <code>create_v2</code> minted $QT as a Token-2022 coin and opened its bonding curve. Creator: the Falcon vault. No dev buy, no mint or freeze authority.</p>
             <p class="addr"><a href="https://explorer.solana.com/address/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener"><code>GqSKRAVi…EQQyH7o</code></a> · <a href="https://explorer.solana.com/tx/4NEadJttdG2eadTghhFES7DJp3QKtSANZU3y4mXeYwmgPUmw9epfzHgQwqabXa7EzpvoatciFN3ETCdQrPGtq3Ct?cluster=devnet" rel="noopener">launch transaction</a></p>
           </div>
-          <p class="flow-edge">every trade</p>
+          <p class="flow-edge">result</p>
         </li>
-        <li>
+        <li class="done vault">
           <div class="flow-node">
-            <h3>Creator fees build up</h3>
-            <p>Each trade's creator fee goes to Pump.fun's creator vault for this coin, an account derived from the creator address, which is the Falcon vault.</p>
-          </div>
-          <p class="flow-edge">qrt collect-fees: anyone can run it, destination fixed</p>
-        </li>
-        <li class="vault">
-          <div class="flow-node">
-            <h3>Fees land in the Falcon vault</h3>
-            <p>Pump.fun pays creator fees only to the creator. Once here, nothing moves without a Falcon-512 signature, not a leaked wallet, not a Pump.fun breach, not a quantum computer.</p>
-          </div>
-          <p class="flow-edge">qrt withdraw-sol: Falcon-signed</p>
-        </li>
-        <li>
-          <div class="flow-node">
-            <h3>Paid out to a wallet you choose</h3>
-            <p>The signature covers the whole transaction, so the fee wallet can submit it but cannot change the amount or the recipient.</p>
+            <h3>Locked: no one controls the token</h3>
+            <p>No mint authority, so supply can never grow. No freeze authority, so no holder can be frozen. No dev bag. The creator is the Falcon vault, which has no private key: there's nothing to steal, phish or crack, even with a quantum computer.</p>
+            <p class="addr">Check it: open the <a href="https://explorer.solana.com/address/GqSKRAViGeQRKsbWp9E3oP537pps6Jm3wG7wsEQQyH7o?cluster=devnet" rel="noopener">mint on Explorer</a> and look for mint and freeze authority.</p>
           </div>
         </li>
       </ol>
@@ -103,7 +90,7 @@
 
   <footer class="foot">
     <p class="credit">Concept and launch by <a href="https://github.com/naps000" rel="noopener">Naps000</a>.</p>
-    <p>Experimental and unaudited. Nothing here is financial advice. The vault protects the creator role only; the deployer holds no tokens.</p>
+    <p>Experimental and unaudited. Nothing here is financial advice. No key controls the token; holders' own wallets are not covered. The deployer holds no tokens.</p>
     <p class="links" data-links></p>
   </footer>
 

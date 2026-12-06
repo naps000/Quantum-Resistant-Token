@@ -21,7 +21,7 @@ for (const el of $$("[data-config]")) {
   const value = CONFIG[el.dataset.config];
   if (value) el.textContent = value;
 }
-if (CONFIG.ticker) document.title = `${CONFIG.ticker}: a deployer no quantum computer can hijack`;
+if (CONFIG.ticker) document.title = `${CONFIG.ticker}: a token no one can control`;
 
 // Explorer links
 for (const el of $$("[data-explorer]")) {
