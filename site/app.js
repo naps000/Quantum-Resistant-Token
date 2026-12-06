@@ -64,6 +64,7 @@ for (const [label, href] of Object.entries(CONFIG.links)) {
 // Live vault balance, read straight from Solana
 (async () => {
   const out = document.getElementById("vault-balance");
+  if (!out) return;
   if (!CONFIG.mint || !CONFIG.vault) { out.dataset.state = "pending"; return; }
   out.textContent = "Reading from Solana…";
   out.dataset.state = "pending";

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantum computers, normal tokens and Falcon keys on Solana</title>
+  <meta name="description" content="How exposed a normal Solana token is, what a quantum computer actually does, and how Falcon-512 keys protect tokens on Solana.">
+  <meta property="og:title" content="Quantum computers, normal tokens and Falcon keys on Solana">
+  <meta property="og:description" content="How exposed a normal Solana token is, what a quantum computer actually does, and how Falcon-512 keys protect tokens on Solana.">
+  <meta name="theme-color" content="#EEF2F5">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="learn">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="wordmark" href="/" data-config="ticker">$TICKER</a>
+    <nav aria-label="Pages">
+      <a href="/">Home</a>
+      <a href="/learn" aria-current="page">Learn</a>
+      <a href="/#verify">Verify</a>
+      <a href="https://github.com/naps000/Quantum-Resistant-Token" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="learn-title">
+      <h1 id="learn-title">Quantum computers vs. your tokens, explained without the hype.</h1>
+      <p class="lede">A normal Solana token is protected by one kind of math. A big enough quantum computer breaks that math. This page explains what's exposed, what a quantum computer actually does, and how Falcon keys fix it.</p>
+      <ol class="toc" aria-label="On this page">
+        <li><a href="#exposed">How exposed a normal token is</a></li>
+        <li><a href="#quantum">What a quantum computer does</a></li>
+        <li><a href="#how-close">How close it is</a></li>
+        <li><a href="#falcon">Falcon keys on Solana</a></li>
+        <li><a href="#roadmap">Solana's upgrade timeline</a></li>
+      </ol>
+    </section>
+
+    <section id="exposed" class="band" aria-labelledby="exposed-title">
+      <h2 id="exposed-title">How exposed a normal token is</h2>
+      <p class="intro">On Solana, <strong>your address is your public key</strong>. On Bitcoin, a public key stays hidden until you spend; on Solana it is public the moment the wallet exists. Every key that controls a normal token is an Ed25519 key, built on elliptic-curve math that Shor's algorithm can break.</p>
+
+      <div class="keymap" role="table" aria-label="Keys behind a typical Solana token">
+        <div class="keymap-row keymap-head" role="row">
+          <span role="columnheader">Key</span>
+          <span role="columnheader">What it controls</span>
+          <span role="columnheader">If a quantum computer cracks it</span>
+        </div>
+        <div class="keymap-row" role="row">
+          <span role="cell"><strong>Holder wallets</strong></span>
+          <span role="cell">Every holder's tokens and SOL</span>
+          <span role="cell"><em class="risk">Drained</em> one wallet at a time, biggest first</span>
+        </div>
+        <div class="keymap-row" role="row">
+          <span role="cell"><strong>Dev wallet</strong></span>
+          <span role="cell">Usually the largest single bag</span>
+          <span role="cell"><em class="risk">Dumped</em> on the market, crashing the price for everyone</span>
+        </div>
+        <div class="keymap-row" role="row">
+          <span role="cell"><strong>Mint authority</strong></span>
+          <span role="cell">Printing new tokens</span>
+          <span role="cell"><em class="risk">Infinite mint</em>, unless the authority was revoked</span>
+        </div>
+        <div class="keymap-row" role="row">
+          <span role="cell"><strong>Freeze authority</strong></span>
+          <span role="cell">Locking any holder's account</span>
+          <span role="cell"><em class="risk">Holders frozen</em>, unless revoked</span>
+        </div>
+        <div class="keymap-row" role="row">
+          <span role="cell"><strong>Metadata authority</strong></span>
+          <span role="cell">Name, ticker, image, links</span>
+          <span role="cell"><em class="risk">Rebranded</em> into a scam page, unless made immutable</span>
+        </div>
+        <div class="keymap-row" role="row">
+          <span role="cell"><strong>Program upgrade keys</strong></span>
+          <span role="cell">The code of launchpads, DEXs and vaults</span>
+          <span role="cell"><em class="risk">Code swapped</em> to drain whatever the program holds</span>
+        </div>
+      </div>
+      <p class="aside">Revoking authorities removes three of these risks for good, which is why Pump.fun coins launch with mint and freeze authority set to none. Wallets can't be revoked: someone has to hold the key.</p>
+    </section>
+
+    <section id="quantum" class="band" aria-labelledby="quantum-title">
+      <h2 id="quantum-title">What a quantum computer does</h2>
+      <div class="prose">
+        <p>A normal computer works with bits, each a 0 or a 1. A quantum computer works with <strong>qubits</strong>, which can hold a blend of 0 and 1 at once and influence each other. For most tasks this is no faster. For a few special problems, it is dramatically faster.</p>
+        <p>One of those problems is the one wallet security rests on. Getting a public key from a private key is easy. Going backwards is so hard that every computer on Earth combined couldn't do it. In 1994, Peter Shor found a quantum algorithm that goes backwards efficiently. On a large enough quantum computer, <strong>Shor's algorithm turns a public key back into its private key</strong>.</p>
+      </div>
+
+      <div class="oneway">
+        <div class="oneway-row">
+          <span class="node">Private key</span>
+          <span class="edge easy">easy, a fraction of a second</span>
+          <span class="node">Public key / address</span>
+        </div>
+        <div class="oneway-row back">
+          <span class="node">Private key</span>
+          <span class="edge hard">impossible today, feasible with Shor's algorithm</span>
+          <span class="node">Public key / address</span>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h3>What quantum computers don't break</h3>
+        <p>Not all cryptography falls. Hash functions like SHA-256 only get a modest speed-up, and lattice problems, the math behind Falcon, have no known quantum shortcut. That's why the fix is new keys built on different math, not bigger versions of the same keys.</p>
+      </div>
+    </section>
+
+    <section id="how-close" class="band" aria-labelledby="close-title">
+      <h2 id="close-title">How close it is</h2>
+      <p class="intro">Quantum hardware is measured in <strong>logical qubits</strong>: error-corrected qubits, each made of many fragile physical ones. Here's the gap, using two published 2026 figures.</p>
+
+      <figure class="gauge" aria-labelledby="gauge-cap">
+        <div class="gauge-row">
+          <span class="gauge-label">Needed to break a 256-bit elliptic-curve key</span>
+          <span class="gauge-track"><span class="gauge-fill need" style="--w: 100%"></span></span>
+          <span class="gauge-value">about 1,200 logical qubits</span>
+        </div>
+        <div class="gauge-row">
+          <span class="gauge-label">One of the largest logical-qubit runs so far</span>
+          <span class="gauge-track"><span class="gauge-fill have" style="--w: 5.8%"></span></span>
+          <span class="gauge-value">70 logical qubits</span>
+        </div>
+        <figcaption id="gauge-cap">Google Quantum AI estimated in March 2026 that Shor's algorithm for 256-bit elliptic curves needs at most about 1,200 logical qubits, or fewer than half a million physical qubits, and could finish in minutes. IBM reported a 70-logical-qubit computation in August 2026. Different hardware, so treat this as a rough gauge, not a countdown.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>The gap is real, and so is the trend: Google's estimate was about 20 times smaller than earlier ones. Nobody can name the day. What matters for tokens is simple: a public key on Solana is public forever, so anything still behind Ed25519 when that day comes is exposed.</p>
+      </div>
+    </section>
+
+    <section id="falcon" class="band" aria-labelledby="falcon-title">
+      <h2 id="falcon-title">Falcon keys on Solana</h2>
+      <div class="prose">
+        <p><strong>Falcon-512</strong> is a signature scheme built on lattices: grids of points in hundreds of dimensions. Its private key is a set of short, tidy directions through the grid; its public key is a long, scrambled description of the same grid. Finding the short directions from the scrambled one is the hard problem, for normal and quantum computers alike. NIST selected Falcon for standardization as FN-DSA.</p>
+        <p>Solana's two main validator client teams, Anza and Firedancer, each studied the options independently and both picked Falcon, mainly because its signatures are the smallest of the NIST choices.</p>
+      </div>
+
+      <table class="sizes">
+        <caption>Key and signature sizes, in bytes</caption>
+        <thead>
+          <tr><th scope="col">Scheme</th><th scope="col">Math</th><th scope="col">Public key</th><th scope="col">Signature</th><th scope="col">Quantum-safe?</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Ed25519 (today's wallets)</th><td>Elliptic curve</td><td>32</td><td>64</td><td class="no">No</td></tr>
+          <tr class="pick"><th scope="row">Falcon-512 (FN-DSA)</th><td>Lattice</td><td>897</td><td>666</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">ML-DSA-44 (Dilithium)</th><td>Lattice</td><td>1,312</td><td>2,420</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">SLH-DSA-128s</th><td>Hash</td><td>32</td><td>7,856</td><td class="yes">Yes</td></tr>
+        </tbody>
+      </table>
+
+      <div class="prose">
+        <h3>How a Falcon key controls tokens today</h3>
+        <p>Solana doesn't accept Falcon signatures natively yet, so a program does the checking. Blueshift's open-source <a href="https://github.com/blueshift-gg/vector" rel="noopener">Vector</a> program gives each Falcon public key a vault address. That address is a PDA, which has no private key at all. The program moves tokens out of it only after verifying a Falcon signature, about 170,000 compute units of work. Solana's larger v1 transactions, live since September 2026, make room for Falcon's 666-byte signatures.</p>
+        <p>This site's dev vault works exactly this way. <a href="/#how">See the five steps</a>.</p>
+      </div>
+    </section>
+
+    <section id="roadmap" class="band" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title">Solana's upgrade timeline</h2>
+      <p class="intro">Solana is bringing post-quantum protection to every wallet, not only vaults. These dates come from the Solana Foundation's December 2026 update.</p>
+      <ol class="timeline">
+        <li class="done"><time datetime="2026-04-08">Apr 8, 2026</time><span>Anza creates Ed25519-PoKoS: a zero-knowledge way to prove you own a wallet even after elliptic curves break</span></li>
+        <li class="done"><time datetime="2026-09-15">Sep 15, 2026</time><span>Transaction v1 raises the maximum size from 1,232 to 4,096 bytes</span></li>
+        <li class="done"><time datetime="2026-10-11">Oct 11, 2026</time><span>First prototype cluster runs post-quantum signatures at 18,500 transactions per second</span></li>
+        <li><time datetime="2027-01">Q1 2027</time><span>Native program for backup post-quantum keys, plus a syscall that halves the cost of post-quantum signatures</span></li>
+        <li class="target"><time datetime="2027-03-31">Mar 31, 2027</time><span>Target: asset holders can secure their assets with post-quantum cryptography on mainnet</span></li>
+        <li><time datetime="2027-12">End of 2027</time><span>Target: post-quantum consensus for validators (Quantumglow)</span></li>
+      </ol>
+      <p class="aside">If you hold tokens in a seed-phrase wallet, you don't need to do anything today: Ed25519-PoKoS lets you prove ownership even after a break. The dev vault on this site simply gets the deployer's bag there first.</p>
+    </section>
+
+    <section id="sources" class="band" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <ul class="credits">
+        <li>Solana Foundation, <a href="https://solana.com/news/solana-is-going-post-quantum" rel="noopener">Solana Is Going Post-Quantum</a> (December 3, 2026): timeline, Ed25519-PoKoS, key and signature sizes</li>
+        <li>Solana Foundation, <a href="https://solana.com/news/quantum-readiness" rel="noopener">Solana's Quantum Readiness</a> (April 27, 2026): Anza and Firedancer choosing Falcon</li>
+        <li>Jump Crypto, <a href="https://jumpcrypto.com/resources/quantum-migration-paths-for-solana" rel="noopener">Quantum Migration Paths for Solana</a>: PDAs have no private key</li>
+        <li>Babbush, Gidney, Neven, Boneh and others, <a href="https://arxiv.org/abs/2603.28846" rel="noopener">Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities</a> (Google Quantum AI, March 2026): about 1,200 logical qubits, under half a million physical qubits</li>
+        <li>IBM via ScienceDaily, <a href="https://sciencedaily.com/releases/2026/08/260829035219.htm" rel="noopener">IBM quantum computer solves classically intractable problem in 15 minutes</a> (August 2026): 70 logical qubits</li>
+        <li>P. W. Shor, <a href="https://arxiv.org/abs/quant-ph/9508027" rel="noopener">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer</a></li>
+        <li><a href="https://falcon-sign.info/" rel="noopener">Falcon specification</a> and NIST's <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" rel="noopener">post-quantum cryptography project</a></li>
+        <li>Blueshift, <a href="https://github.com/blueshift-gg/vector" rel="noopener">Vector</a> and <a href="https://github.com/blueshift-gg/solana-falcon512" rel="noopener">solana-falcon512</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Experimental and unaudited. Nothing here is financial advice. The vault protects the deployer's tokens only.</p>
+    <p class="links" data-links></p>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
