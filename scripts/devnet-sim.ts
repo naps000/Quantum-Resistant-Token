@@ -8,6 +8,9 @@
  * and a fee wallet with about 0.2 SOL. Writes a Markdown report to
  * $GITHUB_STEP_SUMMARY when run in GitHub Actions, and to stdout.
  *
+ * In GitHub Actions it runs on pushes to the solana-falcon-vault and devnet-run
+ * branches; set the DEVNET_FEE_WALLET secret to run on devnet itself.
+ *
  * Steps:
  *  1. Falcon-512 keypair (in memory) and its vault
  *  2. qrt init: register the vault with Vector
