@@ -85,6 +85,47 @@ for (const [label, href] of Object.entries(CONFIG.links)) {
   }
 })();
 
+// Live proof: decode the mint's own account facts straight from Solana
+(async () => {
+  const live = document.getElementById("proof-live");
+  const supply = document.getElementById("proof-supply");
+  if (!live && !supply) return;
+  if (live) live.textContent = t("Reading the mint's facts live from Solana\u2026");
+  const TOKEN_2022 = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
+  let supplyShown = false;
+  try {
+    const res = await fetch(CONFIG.rpc, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getAccountInfo", params: [CONFIG.mint, { encoding: "base64" }] }),
+    });
+    const json = await res.json();
+    if (json.error) throw new Error(json.error.message);
+    const value = json.result && json.result.value;
+    if (!value || !value.data || value.data[0] === "") throw new Error("mint account not found");
+    if (value.owner !== TOKEN_2022) throw new Error("unexpected token program");
+
+    const bytes = Uint8Array.from(atob(value.data[0]), (c) => c.charCodeAt(0));
+    const u32 = (o) => bytes[o] | (bytes[o + 1] << 8) | (bytes[o + 2] << 16) | ((bytes[o + 3] << 24) >>> 0);
+    // Token-2022 mint layout: [0..4) COption mint-authority tag, [36..44) supply, [44] decimals, [46..50) COption freeze-authority tag
+    if (u32(0) !== 0) throw new Error("mint authority still set");
+    if (u32(46) !== 0) throw new Error("freeze authority still set");
+    if (bytes[44] !== 6) throw new Error("unexpected decimals");
+
+    if (supply) {
+      let raw = 0n;
+      for (let i = 43; i >= 36; i--) raw = (raw << 8n) | BigInt(bytes[i]);
+      supply.textContent = (Number(raw) / 1e6).toLocaleString("en-US", { maximumFractionDigits: 6 });
+      delete supply.dataset.pending;
+      supplyShown = true;
+    }
+    if (live) live.textContent = t("Verified live from Solana: mint authority revoked, freeze authority revoked.");
+  } catch (err) {
+    if (supply && !supplyShown) supply.textContent = t("See Solscan");
+    if (live) live.textContent = t("Couldn't reach Solana right now. Check the mint under 'Details' on Solscan instead.");
+  }
+})();
+
 // Hero lattice: one sweep on load, then still
 (() => {
   const canvas = document.querySelector(".lattice");
