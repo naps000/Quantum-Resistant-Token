@@ -1,6 +1,6 @@
 # QRT Mainnet Deployment Runbook
 
-**Status: STAGED — do not run without explicit go from the owner.**
+**Status: STEPS 1–2 COMPLETE ON MAINNET (program deployed + vault initialized, verified). Steps 3–4 (metadata + pump.fun launch) await owner's ticker/name/logo and explicit go.**
 
 Everything below was verified against the devnet launch (`DEVNET-LAUNCH.md`) and live mainnet
 RPC reads. The other agent reading this file should follow steps 1→7 in order. Pump.fun launch
@@ -17,23 +17,23 @@ is the **final** step, by design: the vault PDA must exist before `create_v2` na
 | Deploy ELF | `vendor/vector/target/sbpfv3-solana-solana/release/vector.so` |
 | ELF size | 589,824 bytes |
 | ELF sha256 | `4F0AE349D926EFF0AB1C615AAB61FBB57842885A3913E48EEDE3DF42B51F7E1E` |
-| **Deploy toolchain (emphasized)** | **Aw4m / EVO web3.js toolchain** — see the §2 callout; the PATH `solana` 1.18.26 CLI **cannot** deploy this sbpf-v3 ELF (fails pre-tx) |
+| **Deploy toolchain (emphasized)** | **Agave CLI 4.1.2** (`C:\Users\napol\solana-cli\solana-release\bin\solana.exe`, reports `solana-cli 4.1.2 (src:…, client:Agave)`) — the only binary on this machine that accepted the sbpf-v3 ELF. Used for the mainnet deploy 2026 (slot 478204551) |
 | Deploy/fee wallet + upgrade authority | `G3aWJsdtrRT12HnC9R2BVoyErQbtGXseaM9c2xt1MJUJ` |
 | Wallet keypair file | `~/.config/solana/evo-deployer.json` |
-| Wallet mainnet balance (checked) | 4.9769843210 SOL — topped up; ≥ 4.35 SOL target ✔ met |
-| Program on mainnet | not deployed (address free, slot 478198350) |
+| Wallet mainnet balance | 4.977 SOL pre-deploy → **1.974 SOL** post-deploy (spent ≈ **3.0025 SOL total**) |
+| Program on mainnet | **DEPLOYED & live** — ProgramData `GCkPhK3UvGgGXhgKCZHJtww4nQpVRX6sgVgpzhzUwkvC`, deployed slot 478204551, data length 589,824 B |
+| Vault on mainnet | **INITIALIZED** — `ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC`, nonce set, rent 0.00623824 SOL |
 | Devnet twin | `EuyAVcz…` deployed + vault `ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC` |
 | Falcon key (vault credential) | `keys/falcon.key` (SECRET) / `keys/falcon.pub` |
 | Pump.fun program | `6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P` (mainnet, as coded) |
 | Mayhem/AMM-v2 program | `MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e` (as coded) |
 
-**Cost breakdown (approx.)**
-- Program rent-exempt: `6960 × (128 + 589,824)` ≈ **4.1057 SOL**
-- Program account (36 B) + fees ≈ 0.002 SOL
-- Vault init (1100 B data ≈ 0.0085 SOL rent) + fees ≈ 0.01 SOL
-- `create_v2` (mint + two Token-2022 accounts + metadata) ≈ 0.03 SOL
-
-**Total ≈ 4.13–4.15 SOL.** Wallet has 3.178 → fund to **≥ 4.35 SOL** for headroom.
+**Cost breakdown (actuals from the completed mainnet deploy)**
+- ProgramData rent: `getMinimumBalanceForRentExemption(589,869)` = **2.997184760 SOL** (exactly what `GCkPhK…` holds; ≈ 5,079 λ/B current mainnet rate — the old 6,960 λ/B estimate was dated)
+- Program account (36 B): 833,120 λ ≈ 0.0008 SOL
+- Deploy fees (attempt 1 partial + resumed attempt 2, cu-price 10,000): ≈ 0.0005 SOL
+- Wallet total spent: 4.977 → 1.9745 SOL = **≈ 3.0025 SOL**
+- Vault init rent: 0.0062 SOL · future `create_v2` (mint + 2 Token-2022 ATAs + metadata) ≈ 0.03 SOL
 
 ---
 
@@ -51,41 +51,51 @@ creator vault forever — it controls fee collection, deposits/claims, and the c
 
 ## 2. Deploy the Vector program
 
-> ## ⚠️ VALIDATOR / TOOLCHAIN TO USE ON MAINNET — READ BEFORE DEPLOYING
->
-> The devnet twin proves the chain accepts this ELF — but only ONE toolchain here can
-> actually push it. Using the wrong one wastes no SOL (it fails before any transaction),
-> but wastes a run.
+> ## ⚠️ VALIDATOR / TOOLCHAIN USED ON MAINNET — WHAT ACTUALLY WORKED
 >
 > | Tool on this machine | Version | Verdict for this deploy |
 > |---|---|---|
-> | `solana` CLI (`C:\Users\napol\solana-release\bin`) | **1.18.26** | ❌ **REFUSES this sbpf-v3 ELF locally** (`Error: ELF error: Offset or value is out of bounds`) **before any tx is sent** — fails at pre-submission validation; wallet is untouched, nothing is spent |
-> | Agave suite (`agave-validator`, `agave-install`, `agave-ledger-tool`, `agave-watchtower`, same dir) | **4.1.2** | ❌ These are **node-operator / validator binaries**, NOT a program-deploy CLI — do not reach for them when a "newer validator" is needed for a deploy |
-> | **`Aw4m` toolchain (EVO Node.js + `@solana/web3.js`, `C:\Users\napol\EVO`)** | web3.js scripts | ✅ **THE toolchain that deployed this exact sbpf-v3 ELF on devnet as `EuyAVcz…` and on mainnet as `Aw4m`.** All mainnet deploys go through it (loader-v3 Create/Write/Deploy tx sequences, patterns in `C:\Users\napol\EVO\scripts\initialize-mainnet*.cjs`, `close-mainnet-program.cjs`) |
+> | `solana` CLI on PATH | **1.18.26** | ❌ **REFUSES this sbpf-v3 ELF locally** (`Error: ELF error: Offset or value is out of bounds`) **before any tx is sent** — fails pre-submission, wallet untouched. Reads only. |
+> | **`C:\Users\napol\solana-cli\solana-release\bin\solana.exe`** | **4.1.2, client:Agave** | ✅ **THE deploy CLI.** Reported as `agave-validator`-era suite in an earlier note — wrong: the same directory's `solana.exe` is the (renamed) Agave CLI and it deployed this exact ELF on mainnet (slot 478204551). Use **this binary** for every deploy. |
+> | EVO Node + `@solana/web3.js` (`C:\Users\napol\EVO\scripts\`) | web3.js 1.95.4 | ⚠️ loader-v3 **fallback only** — not needed; kept as documented fallback (`initialize-mainnet*.cjs`, `close-mainnet-program.cjs`). |
 >
-> **Rule for the other agent: never attempt this deploy with the 1.18.26 `solana program deploy`
-> command below — it is kept only as documentation of the verified preflight failure.
-> Deploy via the Aw4m/EVO web3.js toolchain. Reads (`balance`, `program show`, keygen)
-> on the 1.18.26 CLI with `--url mainnet-beta` remain fine.**
+> **Rule for the other agent: NEVER call `solana.exe keygen …` as a compound ("solana.exe
+> keygen" subcommand form is unknown in 4.x) — the keygen binary is `solana-keygen.exe`
+> in the same dir. Always pass `--url mainnet-beta`.**
+
+**Deploy command (exact, verified working):**
 
 ```powershell
-cd C:\Users\napol\qrt\Quantum-Resistant-Token
-solana program deploy vendor/vector/target/sbpfv3-solana-solana/release/vector.so `
+& 'C:\Users\napol\solana-cli\solana-release\bin\solana.exe' program deploy `
+  vendor/vector/target/sbpfv3-solana-solana/release/vector.so `
   --program-id keys/program-keypair.json `
-  --keypair $HOME\.config\solana\evo-deployer.json `
-  --upgrade-authority $HOME\.config\solana\evo-deployer.json `
+  --fee-payer C:\Users\napol\.config\solana\evo-deployer.json `
+  --with-compute-unit-price 10000 `
   --url mainnet-beta
 ```
 
-- Upgradeable, authority = evo-deployer (same as devnet). No `--with-role` needed.
-- Verify: `solana program show EuyAVczcqD22LQyUHXjrz4jGehsccHUARTTSWfj1oz8m --url mainnet-beta`
-  → authority `G3aW…`, data length ≈ 589,860.
-- If deploy fails mid-way: the program account exists but must be funded in a follow-up
-  deploy; retry the same command (balance is only the gap at that point).
+- Upgradeable, authority = evo-deployer (same as devnet). Verified post-deploy:
+  ProgramData `GCkPhK3UvGgGXhgKCZHJtww4nQpVRX6sgVgpzhzUwkvC`, authority `G3aW…`,
+  data length 589,824, slot 478204551, buffer account closed (merged).
 
-## 3. Init the vault (PDA + Falcon-512 key)
+**If the deploy dies with "N write transactions failed" — RESUME, don't restart:**
+Agave prints the ephemeral **buffer keypair's 12-word mnemonic + the buffer address**.
+1. Derive the keypair locally (no TTY needed), Python + PyNaCl:
+   `seed = hashlib.pbkdf2_hmac("sha512", mnemonic.encode(), b"mnemonic"+b"", 2048)` →
+   `ed25519 seed = seed[:32]` → write `[priv(32) + pub(32)]` ints to `buffer-ephemeral.json`.
+   (This mirrors BIP39 with NO passphrase / `--no-bip39-passphrase`.)
+2. Verify: `.\solana-keygen.exe pubkey buffer-ephemeral.json` == printed buffer address.
+3. Re-run the deploy command **plus `--buffer C:\Users\napol\buffer-ephemeral.json`** —
+   it finishes funding, merges the buffer into the program account, closes the buffer.
+4. `solana-keygen recover` in 4.x takes `prompt:`/`ASK`/file args, NOT a raw mnemonic;
+   its old recover flags (`--no-bip39-passphrase --force`) no longer apply — use step 1.
+5. Delete `buffer-ephemeral.json` after success (temp signer, buffer is closed).
+
+## 3. Init the vault (PDA + Falcon-512 key) — ✅ DONE 2026
 
 Reuse the devnet Falcon key → the vault address is the **same string** (`ymzEyPyVjnA6noAQVhjk4GhfSUsdE7mEcqvrLeY1viC`) because PDA seeds = falcon pubkey + `EuyAVcz…`.
+
+**Executed:** init tx `4Y1dGiMiHgsFtwPPRX4hxsJpqUGBJoFUMJgLBigYYFkZj246eUDi35TjNw1ygjAAu1DNUJM3ZJjoc6wNWQkWMsJP`; inspect confirms `Initialized: yes`, nonce `946dd3c6…859a5`, rent 0.00623824 SOL.
 
 ```powershell
 npx tsx src/cli.ts init `
