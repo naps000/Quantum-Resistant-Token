@@ -117,6 +117,19 @@ The technical details:
 2. The deployer signs `"vector:" || digest` with the Falcon key. The digest covers every instruction, the fee payer, the vault's nonce and an expiry slot.[^vector]
 3. The fee wallet submits `[Advance, Passthrough(...)]` as a V1 transaction.[^v1] Vector checks the signature with Blueshift's `solana-falcon512` verifier (about 170K compute units), moves the nonce so the action cannot be replayed, and signs the inner instruction as the vault.[^vector][^falcon512-crate]
 
+## Formal verification (Lean 4)
+
+The Falcon-512 verifier that runs inside Vector, Blueshift's [`solana-falcon512`](https://github.com/blueshift-gg/solana-falcon512) 0.2.1 (the exact version Vector's `Cargo.lock` pins), ships machine-checked proofs written in the [Lean 4](https://lean-lang.org/) theorem prover: [`formal_verification/`](https://github.com/blueshift-gg/solana-falcon512/tree/0ee114f669c08bbaa37a607eb596db0214bd762f/formal_verification), Lean v4.15.0, core only, with no unproven steps (`sorry`).[^falcon512-lean]
+
+| Proven in Lean | Checked by tests instead |
+| --- | --- |
+| Each speed optimisation in the Rust verifier computes the same value mod Q as the textbook formula | That the full 9-level NTT pipeline equals the textbook transform: Rust property tests, plus 1,000,000 PQClean-generated signatures with zero failures |
+| Every intermediate value of the lazy NTT fits its u32 or u64 storage (no overflow) | Vector's own program logic (nonces, Passthrough, withdraw): its Rust test suite and this repo's simulation |
+| Hash-to-point output is uniform mod Q | This repo's CLI and Pump.fun encoding: offline tests and the devnet simulation |
+| Signature decoding is canonical: different coefficients never share bytes | |
+
+The [Lean proofs workflow](.github/workflows/lean-proofs.yml) rebuilds these proofs on every push, so the green check shows they still hold for the exact commit this repo cites.
+
 ## What is and is not protected
 
 ```mermaid
@@ -163,7 +176,7 @@ src/
   vector.ts     what we use from the Vector SDK
 test/           offline tests (no validator needed)
 site/           token homepage and /learn (static, deploys to Vercel)
-.github/        devnet simulation workflow
+.github/        devnet simulation and Lean proofs workflows
 scripts/        set-program-id, build-program, deploy, local-validator, devnet-sim, pump-clone-args
 vendor/vector   Blueshift Vector, git submodule pinned to 4b31a5d
 ```
@@ -304,6 +317,7 @@ Holders don't need to trust the deployer. With the published `falcon.pub`:
 - [x] Green simulation run: 9/9 on a local fork of devnet
 - [ ] Green run on devnet itself (add the `DEVNET_FEE_WALLET` secret), then a mainnet launch
 - [ ] Offline signing: export an unsigned transaction, sign on an air-gapped device, submit from the fee wallet
+- [x] Lean 4 proofs of the Falcon verifier's math rebuilt in CI
 - [ ] Audit
 - [ ] Follow Solana's native post-quantum signatures, targeted for mainnet by March 2027[^solana-pq]
 
@@ -338,6 +352,8 @@ The files this repo relies on:
 
 [blueshift-gg/solana-falcon512](https://github.com/blueshift-gg/solana-falcon512) is the verify-only Falcon-512 implementation that runs on-chain inside Vector ([`src/`](https://github.com/blueshift-gg/solana-falcon512/tree/0ee114f669c08bbaa37a607eb596db0214bd762f/src): `codec.rs`, `ntt.rs`, `lib.rs`, with [`formal_verification/`](https://github.com/blueshift-gg/solana-falcon512/tree/0ee114f669c08bbaa37a607eb596db0214bd762f/formal_verification)). Contributors: [Abishek (abishekk92)](https://github.com/abishekk92), [Dean Little (deanmlittle)](https://github.com/deanmlittle), [0X-SquidSol](https://github.com/0X-SquidSol) and [Leonardo Donatacci (L0STE)](https://github.com/L0STE). It is checked against [PQClean](https://github.com/PQClean/PQClean)'s `falcon-512` reference.[^vector]
 
+Its Lean 4 formal verification was written by [Abishek (abishekk92)](https://github.com/abishekk92), with the end-to-end lazy-bound proof and the move to Mathlib-free proofs by [Dean Little (deanmlittle)](https://github.com/deanmlittle). See [Formal verification](#formal-verification-lean-4).
+
 ### noble-post-quantum, by Paul Miller
 
 [paulmillr/noble-post-quantum](https://github.com/paulmillr/noble-post-quantum) generates Falcon-512 keys and signs claims off-chain ([`src/falcon.ts`](https://github.com/paulmillr/noble-post-quantum/blob/48e493397e69fa3e377bd454ff5261b1a7e22651/src/falcon.ts)). Main author: [Paul Miller (paulmillr)](https://github.com/paulmillr), with Leon Acosta among other contributors.
@@ -348,6 +364,7 @@ The files this repo relies on:
 
 ### Research
 
+- The [Lean 4](https://lean-lang.org/) theorem prover and its community, for the tooling behind the verifier's proofs.
 - [Solana Foundation](https://solana.com/news/solana-is-going-post-quantum), [Anza](https://github.com/anza-xyz) and [Firedancer (Jump Crypto)](https://github.com/firedancer-io/firedancer) for Solana's post-quantum roadmap and the choice of Falcon.[^solana-readiness][^jump]
 - The Falcon team for the [Falcon specification](https://falcon-sign.info/).[^falcon]
 
@@ -359,6 +376,7 @@ This repository has no license yet; add one before accepting contributions. Vect
 
 [^vector]: Blueshift, [Vector](https://github.com/blueshift-gg/vector): Solana accounts controlled by Ed25519, secp256k1, Falcon-512, ML-DSA-44, Winternitz or XMSS keys. Pinned commit `4b31a5d`.
 [^falcon512-crate]: Blueshift, [solana-falcon512](https://github.com/blueshift-gg/solana-falcon512): the on-chain Falcon-512 verifier Vector uses.
+[^falcon512-lean]: Blueshift, [solana-falcon512 `formal_verification/Falcon512.lean`](https://github.com/blueshift-gg/solana-falcon512/blob/0ee114f669c08bbaa37a607eb596db0214bd762f/formal_verification/Falcon512.lean): scope of the Lean proofs and what is left to tests.
 [^nist]: NIST, [Post-Quantum Cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography): Falcon was selected for standardization as FN-DSA.
 [^falcon]: [Falcon: Fast-Fourier Lattice-based Compact Signatures over NTRU](https://falcon-sign.info/), specification and reference implementation.
 [^shor]: P. W. Shor, [Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer](https://arxiv.org/abs/quant-ph/9508027), SIAM J. Computing, 1997.

@@ -194,13 +194,15 @@
         <li><strong>The vault matches the key.</strong> Run <code>qrt inspect --key falcon.pub</code> with the published public key. It must print the vault address above.</li>
         <li><strong>The program can't change.</strong> The Vector program's upgrade authority reads none.</li>
       </ol>
+      <p class="aside">The Falcon verifier's math is machine-checked: its <a href="https://github.com/blueshift-gg/solana-falcon512/tree/0ee114f669c08bbaa37a607eb596db0214bd762f/formal_verification" rel="noopener">Lean 4 proofs</a> are rebuilt on every push by this project's <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/lean-proofs.yml" rel="noopener">Lean proofs check</a>. <a href="/learn#lean">What the proofs cover</a>.</p>
     </section>
 
     <section id="credits" class="band" aria-labelledby="credits-title">
       <h2 id="credits-title">Built on open source</h2>
       <ul class="credits">
         <li><a href="https://github.com/blueshift-gg/vector" rel="noopener">Vector</a> by Blueshift: the Solana program that lets a Falcon key control a vault. Built by Leonardo Donatacci, Dean Little and contributors.</li>
-        <li><a href="https://github.com/blueshift-gg/solana-falcon512" rel="noopener">solana-falcon512</a> by Blueshift: the on-chain Falcon-512 verifier, by Abishek, Dean Little and contributors.</li>
+        <li><a href="https://github.com/blueshift-gg/solana-falcon512" rel="noopener">solana-falcon512</a> by Blueshift: the on-chain Falcon-512 verifier, by Abishek, Dean Little and contributors. Its Lean 4 proofs are by <a href="https://github.com/abishekk92" rel="noopener">Abishek</a>, with fixes by <a href="https://github.com/deanmlittle" rel="noopener">Dean Little</a>.</li>
+        <li><a href="https://lean-lang.org/" rel="noopener">Lean 4</a>: the theorem prover that checks the verifier's math.</li>
         <li><a href="https://github.com/paulmillr/noble-post-quantum" rel="noopener">noble-post-quantum</a> by Paul Miller: Falcon key generation and signing.</li>
         <li><a href="https://github.com/pump-fun/pump-public-docs" rel="noopener">Pump.fun public docs</a>: the creator and creator-fee instructions this launch uses.</li>
         <li><a href="https://solana.com/news/solana-is-going-post-quantum" rel="noopener">Solana Foundation</a>, Anza and Firedancer: Solana's post-quantum roadmap and the choice of Falcon.</li>

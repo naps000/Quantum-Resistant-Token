@@ -36,6 +36,7 @@
         <li><a href="#quantum">What a quantum computer does</a></li>
         <li><a href="#how-close">How close it is</a></li>
         <li><a href="#falcon">Falcon keys on Solana</a></li>
+        <li><a href="#lean">Machine-checked math, in Lean</a></li>
         <li><a href="#roadmap">Solana's upgrade timeline</a></li>
       </ol>
     </section>
@@ -157,6 +158,10 @@
         <h3>How a Falcon key controls tokens today</h3>
         <p>Solana doesn't accept Falcon signatures natively yet, so a program does the checking. Blueshift's open-source <a href="https://github.com/blueshift-gg/vector" rel="noopener">Vector</a> program gives each Falcon public key a vault address. That address is a PDA, which has no private key at all. The program moves tokens out of it only after verifying a Falcon signature, about 170,000 compute units of work. Solana's larger v1 transactions, live since September 2026, make room for Falcon's 666-byte signatures.</p>
         <p>This coin's creator vault works exactly this way. <a href="/#how">See the five steps</a>.</p>
+
+        <h3 id="lean">Machine-checked math, in Lean</h3>
+        <p>Fast Falcon code uses shortcuts, and a shortcut with a subtle bug could accept a bad signature. So the verifier's authors proved its math in <a href="https://lean-lang.org/" rel="noopener">Lean 4</a>, a theorem prover that checks every step of a proof mechanically. The proofs show that each shortcut gives the same answer as the textbook formula, that no number ever overflows its storage, that one hashing step is evenly spread, and that two different signatures can never decode to the same bytes. None of the steps is skipped.</p>
+        <p>Lean doesn't cover everything. The full transform pipeline is checked by tests against a million reference signatures, and Vector's own program logic by its test suite and this project's simulation. The proofs are by <a href="https://github.com/abishekk92" rel="noopener">Abishek</a> and <a href="https://github.com/deanmlittle" rel="noopener">Dean Little</a>, in <a href="https://github.com/blueshift-gg/solana-falcon512/tree/0ee114f669c08bbaa37a607eb596db0214bd762f/formal_verification" rel="noopener">solana-falcon512</a>, and this project rebuilds them on every push.</p>
       </div>
     </section>
 
@@ -185,6 +190,7 @@
         <li>P. W. Shor, <a href="https://arxiv.org/abs/quant-ph/9508027" rel="noopener">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer</a></li>
         <li><a href="https://falcon-sign.info/" rel="noopener">Falcon specification</a> and NIST's <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" rel="noopener">post-quantum cryptography project</a></li>
         <li>Blueshift, <a href="https://github.com/blueshift-gg/vector" rel="noopener">Vector</a> and <a href="https://github.com/blueshift-gg/solana-falcon512" rel="noopener">solana-falcon512</a></li>
+        <li>Abishek and Dean Little, <a href="https://github.com/blueshift-gg/solana-falcon512/blob/0ee114f669c08bbaa37a607eb596db0214bd762f/formal_verification/Falcon512.lean" rel="noopener">Falcon-512 formal verification in Lean 4</a>: what is proven and what is left to tests</li>
       </ul>
     </section>
   </main>
