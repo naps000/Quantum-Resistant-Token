@@ -5,7 +5,8 @@ name: Devnet simulation
 # collect creator fees, withdraw with a Falcon signature, and try two attacks.
 #
 # Optional repository secrets (Settings > Secrets and variables > Actions):
-#   DEVNET_FEE_WALLET       Solana CLI keypair JSON of a devnet wallet with ~5 SOL
+#   DEVNET_FEE_WALLET       Devnet wallet secret key, as a Solana CLI keypair JSON array
+#                           or as a base58 string (Phantom's export format), ~9 SOL
 #                           (faucet.solana.com). Without it the run tries airdrops,
 #                           which devnet often rate-limits.
 #   DEVNET_PROGRAM_KEYPAIR  Keypair JSON for the Vector program ID. Reused across
@@ -16,7 +17,7 @@ name: Devnet simulation
 on:
   workflow_dispatch:
   push:
-    branches: [solana-falcon-vault]
+    branches: [solana-falcon-vault, devnet-run]
     paths: [".github/workflows/devnet-simulation.yml", "scripts/devnet-sim.ts", "src/**"]
 
 permissions:
@@ -61,8 +62,16 @@ jobs:
         run: |
           solana --version
           mkdir -p keys
+          umask 077
           if [ -n "$DEVNET_FEE_WALLET" ]; then
-            printf '%s' "$DEVNET_FEE_WALLET" > keys/fee-wallet.json
+            # Accept a keypair JSON array or a base58 secret key; never echo it.
+            printf '%s' "$DEVNET_FEE_WALLET" | node -e '
+              const bs58 = require("bs58").default ?? require("bs58");
+              const raw = require("fs").readFileSync(0, "utf8").trim();
+              const bytes = raw.startsWith("[") ? JSON.parse(raw) : [...bs58.decode(raw)];
+              if (bytes.length !== 64) { console.error("DEVNET_FEE_WALLET must be a 64-byte secret key"); process.exit(1); }
+              require("fs").writeFileSync("keys/fee-wallet.json", JSON.stringify(bytes), { mode: 0o600 });
+            '
           else
             solana-keygen new --no-bip39-passphrase --silent -o keys/fee-wallet.json
           fi
