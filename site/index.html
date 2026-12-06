@@ -109,6 +109,29 @@
       <p class="aside">Every withdrawal from the vault is signed with Falcon and checked on-chain. The fee wallet can submit it but cannot change the amount or where it goes.</p>
     </section>
 
+    <section id="independent" class="band" aria-labelledby="independent-title">
+      <h2 id="independent-title">Pump.fun gets rekt? The dev bag doesn't care.</h2>
+      <p class="intro">The vault isn't on Pump.fun. It's a PDA on Vector, a separate open-source program, and it only opens for a Falcon-512 signature. Pump.fun's code, keys and servers have zero path into it.</p>
+      <div class="split">
+        <div>
+          <h3 class="tag exposed">If Pump.fun gets pwned, the hacker can</h3>
+          <ul>
+            <li>Hit the bonding curve and the pools</li>
+            <li>Wreck the chart</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="tag protected">What they can't do</h3>
+          <ul>
+            <li>Touch the dev bag. Not one token.</li>
+            <li>Print more supply. Mint authority is gone, so there's no key to steal.</li>
+            <li>Fake the vault's signature. That needs the Falcon key, which never goes near Pump.fun.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="aside">Quantum computer? Leaked fee wallet? Pump.fun hack? Same answer: the dev bag stays locked. It guards the deployer's bag, not the whole market, so if Pump.fun gets drained the chart still bleeds.</p>
+    </section>
+
     <section id="protected" class="band" aria-labelledby="protected-title">
       <h2 id="protected-title">What this protects, and what it doesn't</h2>
       <div class="split">

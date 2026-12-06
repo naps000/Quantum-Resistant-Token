@@ -50,6 +50,19 @@ flowchart TD
 
 This is a commitment the deployer makes, not a feature of the token. Holders' own wallets stay exposed exactly as they are today. Solana plans native post-quantum signatures for everyone, targeted for mainnet by March 2027.[^solana-pq]
 
+## Independent of Pump.fun
+
+The vault does not run on Pump.fun. It is a PDA of the Vector program and opens only for a Falcon-512 signature, so a compromise of Pump.fun's programs, keys or servers gives an attacker no way into it.
+
+```mermaid
+flowchart LR
+    H["Attacker takes over Pump.fun"] --> C["Bonding curve and pools:<br/>reachable, price and liquidity hurt"]
+    H -.->|"no path"| V["Dev vault:<br/>Vector PDA, Falcon-512 only"]
+    H -.->|"no path"| M["Mint:<br/>mint authority is none"]
+```
+
+This protects the deployer's bag, not the market. A Pump.fun breach would still affect liquidity and price for every holder.
+
 ## From the deployer's wallet to Pump.fun: the whole flow
 
 ```mermaid
