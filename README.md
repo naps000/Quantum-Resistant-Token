@@ -135,6 +135,10 @@ flowchart LR
 
 **Honest wording for launch posts:** "The dev allocation is locked in a Falcon-512 post-quantum vault, verifiable on-chain. No mint or freeze authority." Do not call the token itself quantum-resistant.
 
+## Website
+
+`site/` is the token's homepage: a static page (no build step) that explains the vault and lists the values anyone can verify. Fill in `CONFIG` at the top of [`site/app.js`](site/app.js) at launch: ticker, mint, vault, key fingerprint, program ID and links. With a mint and vault set, the page reads the vault's balance live from Solana. Deploy it on Vercel with `site` as the root directory.
+
 ## Repository layout
 
 ```
@@ -145,6 +149,7 @@ src/
   token.ts      SPL Token / Token-2022 helpers (TransferChecked, ATA)
   vector.ts     what we use from the Vector SDK
 test/           offline tests (no validator needed)
+site/           token homepage (static, deploys to Vercel)
 scripts/        set-program-id, build-program, deploy, local-validator
 vendor/vector   Blueshift Vector, git submodule pinned to 4b31a5d
 ```

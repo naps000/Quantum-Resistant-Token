@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A dev bag no quantum computer can steal</title>
+  <meta name="description" content="The deployer's tokens are locked in a Falcon-512 post-quantum vault on Solana. Verify it on-chain yourself.">
+  <meta property="og:title" content="A dev bag no quantum computer can steal">
+  <meta property="og:description" content="The deployer's tokens are locked in a Falcon-512 post-quantum vault on Solana. Verify it on-chain yourself.">
+  <meta name="theme-color" content="#EEF2F5">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="wordmark" href="/" data-config="ticker">$TICKER</a>
+    <nav aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#how">How it works</a>
+      <a href="#verify">Verify</a>
+      <a href="https://github.com/naps000/Quantum-Resistant-Token" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="lattice" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <h1 id="hero-title">A dev bag no quantum computer can steal.</h1>
+        <p class="lede">The deployer's tokens sit in a vault that only opens with a <strong>Falcon-512</strong> signature, the post-quantum scheme Solana's core teams picked for the network's own upgrade. Anyone can check it on-chain.</p>
+        <div class="actions">
+          <a class="button primary" href="#verify">Verify the vault</a>
+          <a class="button" href="https://github.com/naps000/Quantum-Resistant-Token" rel="noopener">Read the code</a>
+        </div>
+        <div class="ca">
+          <span class="ca-label">Contract</span>
+          <code class="ca-value" data-config="mint">Announced at launch</code>
+          <button class="copy" type="button" data-copy="mint" hidden>Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="band" aria-labelledby="why-title">
+      <h2 id="why-title">Why a normal wallet won't survive a quantum computer</h2>
+      <p class="intro">Your Solana address is your public key, so everyone can see it. Today nobody can work backwards from it to your private key. A large quantum computer running Shor's algorithm could.</p>
+
+      <div class="compare">
+        <article class="lane exposed" aria-labelledby="lane-a">
+          <h3 id="lane-a">Normal wallet <span>Ed25519</span></h3>
+          <ol class="chain">
+            <li>Your address is your public key, visible to everyone</li>
+            <li>A quantum computer runs Shor's algorithm on it</li>
+            <li>It rebuilds your private key</li>
+            <li class="end">The wallet is drained</li>
+          </ol>
+        </article>
+        <article class="lane protected" aria-labelledby="lane-b">
+          <h3 id="lane-b">Dev vault <span>Falcon-512</span></h3>
+          <ol class="chain">
+            <li>The vault address is a PDA: it has no private key at all</li>
+            <li>Only a Falcon-512 signature can move its tokens</li>
+            <li>Falcon is lattice math, with no known quantum shortcut</li>
+            <li class="end">The tokens stay put</li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="why-bag">
+        <h3>Why lock the dev bag?</h3>
+        <p>The deployer's wallet is usually the biggest single bag. If an attacker cracks it, they can dump it on everyone. Locking it behind Falcon takes that risk off the table, and the vault's balance and every withdrawal are public.</p>
+        <p class="note">This protects the deployer's tokens. Your own wallet works exactly as it does today; Solana plans native post-quantum signatures for everyone, targeted for March 2027.</p>
+      </div>
+    </section>
+
+    <section id="how" class="band" aria-labelledby="how-title">
+      <h2 id="how-title">From wallet to launch, step by step</h2>
+      <ol class="steps">
+        <li>
+          <h3>Traditional wallet</h3>
+          <p>A normal Solana wallet pays every fee. It holds SOL for fees, nothing more.</p>
+        </li>
+        <li>
+          <h3>Falcon keypair</h3>
+          <p>A post-quantum key is generated offline. The secret half never leaves the deployer's device.</p>
+          <code>qrt keygen</code>
+        </li>
+        <li>
+          <h3>PDA vault</h3>
+          <p>Vector, an open-source Solana program, turns the Falcon public key into a vault address with no private key.</p>
+          <code>qrt init</code>
+        </li>
+        <li>
+          <h3>Pump.fun launch</h3>
+          <p>The coin launches on Pump.fun with no mint or freeze authority, so nobody can print or freeze tokens.</p>
+        </li>
+        <li>
+          <h3>Dev bag locked</h3>
+          <p>The deployer's tokens move into the vault. From here, only a Falcon signature can move them.</p>
+          <code>qrt deposit</code>
+        </li>
+      </ol>
+      <p class="aside">Every withdrawal from the vault is signed with Falcon and checked on-chain. The fee wallet can submit it but cannot change the amount or where it goes.</p>
+    </section>
+
+    <section id="protected" class="band" aria-labelledby="protected-title">
+      <h2 id="protected-title">What this protects, and what it doesn't</h2>
+      <div class="split">
+        <div>
+          <h3 class="tag protected">Protected</h3>
+          <ul>
+            <li>The deployer's tokens inside the Falcon vault</li>
+            <li>The mint itself: mint and freeze authority are revoked, so there is no key to steal</li>
+            <li>The vault program, once it is made immutable</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="tag exposed">Still exposed</h3>
+          <ul>
+            <li>Holders' own wallets</li>
+            <li>SOL in the deployer's fee wallet</li>
+            <li>The Pump.fun bonding curve and DEX pools</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="verify" class="band" aria-labelledby="verify-title">
+      <h2 id="verify-title">Verify it yourself</h2>
+      <p class="intro">Don't take our word for it. Every value below can be checked on a block explorer.</p>
+
+      <dl class="facts">
+        <div>
+          <dt>Token mint</dt>
+          <dd><code data-config="mint">Announced at launch</code> <a data-explorer="mint" hidden>Solscan</a> <button class="copy" type="button" data-copy="mint" hidden>Copy</button></dd>
+        </div>
+        <div>
+          <dt>Dev vault (PDA)</dt>
+          <dd><code data-config="vault">Announced at launch</code> <a data-explorer="vault" hidden>Solscan</a> <button class="copy" type="button" data-copy="vault" hidden>Copy</button></dd>
+        </div>
+        <div>
+          <dt>Tokens in the vault</dt>
+          <dd><span id="vault-balance">Shown once the vault is live</span></dd>
+        </div>
+        <div>
+          <dt>Falcon public key fingerprint</dt>
+          <dd><code data-config="fingerprint">Announced at launch</code></dd>
+        </div>
+        <div>
+          <dt>Vault program (Vector)</dt>
+          <dd><code data-config="programId">Announced at launch</code> <a data-explorer="programId" hidden>Solscan</a></dd>
+        </div>
+      </dl>
+
+      <h3 class="checks-title">Four checks anyone can run</h3>
+      <ol class="checks">
+        <li><strong>The mint has no authorities.</strong> On Solscan, mint authority and freeze authority both read none.</li>
+        <li><strong>The program can't change.</strong> The Vector program's upgrade authority reads none.</li>
+        <li><strong>The vault matches the key.</strong> Run <code>qrt inspect --key falcon.pub</code> with the published public key. It must print the vault address above.</li>
+        <li><strong>The bag is in the vault.</strong> The dev tokens sit in a token account owned by that vault address, and every withdrawal shows in its history.</li>
+      </ol>
+    </section>
+
+    <section id="credits" class="band" aria-labelledby="credits-title">
+      <h2 id="credits-title">Built on open source</h2>
+      <ul class="credits">
+        <li><a href="https://github.com/blueshift-gg/vector" rel="noopener">Vector</a> by Blueshift: the Solana program that lets a Falcon key control a vault. Built by Leonardo Donatacci, Dean Little and contributors.</li>
+        <li><a href="https://github.com/blueshift-gg/solana-falcon512" rel="noopener">solana-falcon512</a> by Blueshift: the on-chain Falcon-512 verifier, by Abishek, Dean Little and contributors.</li>
+        <li><a href="https://github.com/paulmillr/noble-post-quantum" rel="noopener">noble-post-quantum</a> by Paul Miller: Falcon key generation and signing.</li>
+        <li><a href="https://solana.com/news/solana-is-going-post-quantum" rel="noopener">Solana Foundation</a>, Anza and Firedancer: Solana's post-quantum roadmap and the choice of Falcon.</li>
+        <li><a href="https://falcon-sign.info/" rel="noopener">Falcon</a>: the signature scheme, selected by NIST for standardization.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Experimental and unaudited. Nothing here is financial advice. The vault protects the deployer's tokens only.</p>
+    <p class="links" data-links></p>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
