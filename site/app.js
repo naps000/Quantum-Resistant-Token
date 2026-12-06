@@ -121,7 +121,16 @@ for (const [label, href] of Object.entries(CONFIG.links)) {
     }
     if (live) live.textContent = t("Verified live from Solana: mint authority revoked, freeze authority revoked.");
   } catch (err) {
-    if (supply && !supplyShown) supply.textContent = t("See Solscan");
+    if (supply && !supplyShown) {
+      const a = document.createElement("a");
+      a.href = "https://solscan.io/account/" + CONFIG.mint;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = t("See Solscan");
+      supply.textContent = "";
+      supply.appendChild(a);
+      delete supply.dataset.pending;
+    }
     if (live) live.textContent = t("Couldn't reach Solana right now. Check the mint under 'Details' on Solscan instead.");
   }
 })();
