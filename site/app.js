@@ -2,7 +2,7 @@
 const CONFIG = {
   ticker: "$TICKER",
   mint: "",          // token mint (contract address)
-  vault: "",         // the deployer's Vector Falcon-512 vault PDA
+  vault: "",         // the creator vault: Vector Falcon-512 PDA set as the coin's creator
   fingerprint: "",   // first 16 hex characters of sha256(falcon.pub), from `qrt inspect`
   programId: "",     // your deployed Vector program ID
   rpc: "https://api.mainnet-beta.solana.com",
@@ -21,7 +21,7 @@ for (const el of $$("[data-config]")) {
   const value = CONFIG[el.dataset.config];
   if (value) el.textContent = value;
 }
-if (CONFIG.ticker) document.title = `${CONFIG.ticker}: a dev bag no quantum computer can steal`;
+if (CONFIG.ticker) document.title = `${CONFIG.ticker}: a deployer no quantum computer can hijack`;
 
 // Explorer links
 for (const el of $$("[data-explorer]")) {
@@ -61,28 +61,23 @@ for (const [label, href] of Object.entries(CONFIG.links)) {
   linkRow.append(a);
 }
 
-// Live vault balance, read straight from Solana
+// Live SOL balance of the creator vault, read straight from Solana
 (async () => {
   const out = document.getElementById("vault-balance");
   if (!out) return;
-  if (!CONFIG.mint || !CONFIG.vault) { out.dataset.state = "pending"; return; }
-  out.textContent = "Reading from Solana…";
+  if (!CONFIG.vault) { out.dataset.state = "pending"; return; }
+  out.textContent = "Reading from Solana\u2026";
   out.dataset.state = "pending";
   try {
     const res = await fetch(CONFIG.rpc, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        jsonrpc: "2.0", id: 1, method: "getTokenAccountsByOwner",
-        params: [CONFIG.vault, { mint: CONFIG.mint }, { encoding: "jsonParsed" }],
-      }),
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getBalance", params: [CONFIG.vault] }),
     });
     const json = await res.json();
     if (json.error) throw new Error(json.error.message);
-    const accounts = json.result.value;
-    let total = 0;
-    for (const acc of accounts) total += Number(acc.account.data.parsed.info.tokenAmount.uiAmount ?? 0);
-    out.textContent = accounts.length ? `${total.toLocaleString("en-US")} tokens` : "0 tokens (vault not funded yet)";
+    const sol = json.result.value / 1e9;
+    out.textContent = `${sol.toLocaleString("en-US", { maximumFractionDigits: 4 })} SOL`;
     delete out.dataset.state;
   } catch (err) {
     out.textContent = "Couldn't reach Solana right now. Check the vault address on Solscan instead.";

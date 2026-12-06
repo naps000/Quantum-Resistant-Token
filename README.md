@@ -1,14 +1,14 @@
 # Quantum Resistant Token
 
-A Falcon-512 post-quantum vault for a token deployer's allocation on Solana, built on Blueshift's [Vector](https://github.com/blueshift-gg/vector) program.[^vector]
+A Pump.fun launch on Solana whose **creator is a Falcon-512 post-quantum vault**, built on Blueshift's [Vector](https://github.com/blueshift-gg/vector) program.[^vector] No dev bag: the deployer holds no tokens.
 
 ## TL;DR
 
-- **The idea:** the deployer (dev) locks their own token allocation in a vault that only a **Falcon-512** signature can open. Falcon-512 is a NIST post-quantum signature scheme.[^nist][^falcon]
-- **Why it matters to holders:** a dev wallet is usually the biggest single bag. If a future quantum computer cracks it, the attacker can dump that bag on everyone. A Falcon vault takes that risk off the table, and **anyone can verify it on-chain**.
-- **Who is protected:** the **deployer's tokens inside the vault**. Holders' own wallets are normal Solana wallets and are **not** made quantum-resistant by this repo.
-- **How fees work:** the deployer's normal wallet (Phantom, Solana CLI) pays every fee. It cannot move vault tokens, because the Falcon signature covers the whole transaction.
-- **What's in the repo:** the `qrt` CLI (`keygen`, `inspect`, `init`, `deposit`, `claim`), scripts to build and deploy Vector under your own program ID, and offline tests.
+- **The idea:** the coin's on-chain creator is a vault that only answers to a **Falcon-512** signature, a NIST post-quantum signature scheme.[^nist][^falcon] The deployer holds **no tokens**.
+- **What that protects:** the **creator role**. On Pump.fun the creator collects the creator fees from every trade and controls fee sharing, and collecting needs the creator's signature.[^pumpdocs] With a Falcon vault as creator, a leaked wallet, a Pump.fun breach or a future quantum computer can't hijack it.
+- **How fees work:** a normal Solana wallet (Phantom, Solana CLI) pays for the launch and every transaction. It holds no tokens and has no creator rights.
+- **Who is not protected:** holders' own wallets and the Pump.fun bonding curve and pools stay on Ed25519 until Solana's own post-quantum upgrade, targeted for mainnet by March 2027.[^solana-pq]
+- **What's in the repo:** the `qrt` CLI (`keygen`, `inspect`, `init`, `deposit`, `claim`), scripts to build and deploy Vector under your own program ID, offline tests, and the token homepage in `site/`. `qrt launch` and `qrt collect-fees` are next.
 - **Status:** experimental and **unaudited**. Vector's own README says the program is undeployed.[^vector] Use devnet and small amounts only.
 
 ## Why a normal wallet is at risk (plain English)
@@ -19,83 +19,79 @@ Falcon-512 is a different kind of lock. It is built on lattice math, and no quan
 
 ```mermaid
 flowchart LR
-    subgraph today["Normal wallet: Ed25519"]
-        A["Address = public key<br/>visible to everyone"] --> B["Quantum computer<br/>runs Shor's algorithm"]
-        B --> C["Rebuilds the private key"]
-        C --> D["Drains the wallet"]
+    subgraph today["Normal deployer: Ed25519"]
+        A["Creator address = public key<br/>visible to everyone"] --> B["Quantum computer<br/>runs Shor's algorithm"]
+        B --> C["Rebuilds the creator's private key"]
+        C --> D["Attacker acts as the creator:<br/>claims and reroutes the fees"]
     end
-    subgraph vault["Falcon-512 vault"]
-        E["Vault address = a PDA<br/>it has no private key at all"] --> F["Only a Falcon-512 signature<br/>can move its tokens"]
+    subgraph vault["Falcon creator vault"]
+        E["Creator = a PDA<br/>it has no private key at all"] --> F["Only a Falcon-512 signature<br/>can act as the creator"]
         F --> G["No known quantum attack<br/>on lattice signatures"]
-        G --> H["Tokens stay put"]
+        G --> H["Nobody else can act as the creator"]
     end
 ```
 
 The vault address is a **PDA** (program derived address). A PDA has no private key, so there is nothing for a quantum computer to crack. Jump Crypto calls PDAs inherently quantum safe for this reason.[^jump] The Vector program controls the PDA, and it only obeys a valid Falcon-512 signature.[^vector]
 
-## Why the deployer's bag is the one to protect
+## Why put the creator in a vault
+
+The deployer doesn't hold a bag, so there is no allocation to lock. What a deployer does keep is the creator role. Pump.fun stores the creator's address on the coin, pays creator fees into a vault derived from it, and releases them only when the creator signs `collect_creator_fee`.[^pumpdocs]
 
 ```mermaid
 flowchart TD
-    Q["Quantum computer arrives"]
-    Q --> N["Dev bag in a normal wallet"]
-    Q --> F["Dev bag in a Falcon vault"]
-    N --> N1["Attacker rebuilds the dev's private key"]
-    N1 --> N2["Attacker dumps the dev bag"]
-    N2 --> N3["Price crashes for every holder"]
-    F --> F1["Nothing to crack:<br/>the vault is a PDA, the lock is Falcon-512"]
-    F1 --> F2["Dev bag cannot be stolen or dumped by an attacker"]
-    F2 --> F3["Holders are spared the biggest single dump risk"]
+    Q["Attack on the creator:<br/>quantum computer, leaked key or phishing"]
+    Q --> N["Creator = normal wallet"]
+    Q --> F["Creator = Falcon vault"]
+    N --> N1["Attacker signs as the creator"]
+    N1 --> N2["Creator fees collected or rerouted by the attacker"]
+    F --> F1["Nothing to crack or phish:<br/>the vault is a PDA, the lock is Falcon-512"]
+    F1 --> F2["Creator role stays with the Falcon key holder"]
 ```
-
-This is a commitment the deployer makes, not a feature of the token. Holders' own wallets stay exposed exactly as they are today. Solana plans native post-quantum signatures for everyone, targeted for mainnet by March 2027.[^solana-pq]
 
 ## Independent of Pump.fun
 
-The vault does not run on Pump.fun. It is a PDA of the Vector program and opens only for a Falcon-512 signature, so a compromise of Pump.fun's programs, keys or servers gives an attacker no way into it.
+The vault does not run on Pump.fun. It is a PDA of the Vector program and answers only to a Falcon-512 signature, so a compromise of Pump.fun's programs, keys or servers gives an attacker no way to sign as the creator.
 
 ```mermaid
 flowchart LR
     H["Attacker takes over Pump.fun"] --> C["Bonding curve and pools:<br/>reachable, price and liquidity hurt"]
-    H -.->|"no path"| V["Dev vault:<br/>Vector PDA, Falcon-512 only"]
+    H -.->|"no path"| V["Creator vault:<br/>Vector PDA, Falcon-512 only"]
     H -.->|"no path"| M["Mint:<br/>mint authority is none"]
 ```
 
-This protects the deployer's bag, not the market. A Pump.fun breach would still affect liquidity and price for every holder.
+This protects the creator role, not the market. A Pump.fun breach would still affect liquidity and price for every holder.
 
 ## From the deployer's wallet to Pump.fun: the whole flow
 
 ```mermaid
 flowchart TD
-    W["1. Traditional wallet<br/>Phantom or Solana CLI, Ed25519<br/>pays every fee"]
+    W["1. Traditional wallet<br/>Phantom or Solana CLI, Ed25519<br/>pays fees, holds no tokens"]
     K["2. Falcon-512 keypair<br/>qrt keygen, made on the deployer's device<br/>falcon.key stays secret, falcon.pub is published"]
     P["3. PDA vault<br/>address from seeds: vector, 4, sha256 of falcon.pub<br/>qrt init registers it with Vector"]
-    L["4. Launch on Pump.fun<br/>from the traditional wallet, with a dev buy<br/>mint and freeze authority: none"]
-    D["5. Move the dev bag into the vault<br/>qrt deposit"]
-    V["6. Anyone verifies<br/>qrt inspect with the published falcon.pub"]
+    L["4. Launch on Pump.fun<br/>qrt launch: create_v2 with creator = vault<br/>no dev buy, mint and freeze authority none"]
+    C["5. Creator locked<br/>creator fees accrue to the vault<br/>collecting them needs a Falcon signature"]
+    V["6. Anyone verifies<br/>coin creator = published vault address"]
 
     W -->|"generate"| K
     K -->|"derive + register"| P
-    W -->|"create coin + dev buy"| L
-    L -->|"dev tokens"| D
-    P -->|"owns the token account"| D
-    D --> V
+    W -->|"pays for the launch"| L
+    P -->|"set as creator"| L
+    L --> C
+    C --> V
 ```
 
 | Step | What you run | What happens | Quantum-resistant? |
 | --- | --- | --- | --- |
-| 1. Traditional wallet | Phantom or `solana-keygen new` | The deployer's fee wallet | No; keep only SOL for fees in it |
+| 1. Traditional wallet | Phantom or `solana-keygen new` | The deployer's fee wallet; holds no tokens | No; keep only SOL for fees in it |
 | 2. Falcon keypair | `qrt keygen` | 897-byte public key, 1,281-byte secret key | Yes |
 | 3. PDA vault | `qrt init --key keys/falcon.pub` | Vector stores the Falcon public key; the PDA becomes the vault | Yes, a PDA has no private key |
-| 4. Pump.fun launch | Pump.fun website | Creates the mint; Pump.fun sets mint and freeze authority to none[^pumpfun] | The mint, yes; the bonding curve, no |
-| 5. Deposit the dev bag | `qrt deposit --key ... --mint ... --amount ...` | Dev tokens move into the vault | Yes, from here on |
-| 6. Publish and verify | Share `falcon.pub` and the vault address | Anyone can derive and check the vault | Not applicable |
+| 4. Pump.fun launch | `qrt launch` (planned) | `create_v2` with `user` = fee wallet, `creator` = vault; Pump.fun sets mint and freeze authority to none[^pumpdocs][^pumpfun] | The mint and creator role, yes; the bonding curve, no |
+| 5. Creator locked | `qrt collect-fees` (planned) | Creator fees sit in Pump.fun's creator vault for the PDA until a Falcon-signed collect | Yes |
+| 6. Publish and verify | Share `falcon.pub` and the vault address | Anyone checks the coin's creator against the vault | Not applicable |
 
-Between steps 4 and 5 the dev tokens sit briefly in the normal wallet. Deposit them right after launch.
+## How a creator action works
 
-## How a claim works
-
-The deployer can still move tokens out later, for example to fund liquidity or a treasury. Every claim is public on-chain.
+Collecting creator fees, or any other creator action, is one Falcon-signed transaction. Every action is public on-chain.
 
 ```mermaid
 sequenceDiagram
@@ -103,30 +99,29 @@ sequenceDiagram
     participant H as Deployer's device<br/>Falcon secret key
     participant W as Traditional wallet<br/>pays fees
     participant V as Vector program
-    participant T as Token program
-    W->>H: Vault nonce + claim details<br/>recipient, amount, expiry
+    participant P as Pump.fun program
+    W->>H: Vault nonce + action details<br/>e.g. collect creator fees, expiry
     H->>H: Sign the transaction digest with Falcon-512
     H->>W: Falcon signature, 666 bytes
     W->>V: Send the transaction, fee paid by the wallet
     V->>V: Verify the Falcon signature<br/>check expiry, move the nonce
-    V->>T: Passthrough, the vault PDA signs TransferChecked
-    T-->>W: Tokens arrive at the recipient
-    Note over W,V: Changing the recipient or amount breaks the signature.<br/>Resending an old claim fails because the nonce moved.
+    V->>P: Passthrough, the vault PDA signs as the creator
+    P-->>V: Creator fees paid to the vault
+    Note over W,V: Changing the action breaks the signature.<br/>Resending an old one fails because the nonce moved.
 ```
 
 The technical details:
 
 1. A Falcon-512 public key (897 bytes) is registered with Vector. Its vault is the PDA `["vector", 4, sha256(pubkey)]`, where `4` is Falcon-512's scheme byte.[^vector]
-2. The vault PDA owns an ordinary associated token account for the mint. Anyone can deposit into it.
-3. To claim, the deployer signs `"vector:" || digest` with the Falcon key. The digest covers every instruction, the fee payer, the vault's nonce and an expiry slot.[^vector]
-4. The fee wallet submits `[create recipient token account, Advance, Passthrough(TransferChecked)]` as a V1 transaction.[^v1] Vector checks the signature with Blueshift's `solana-falcon512` verifier (about 170K compute units), moves the nonce so the claim cannot be replayed, and signs the transfer as the vault.[^vector][^falcon512-crate]
+2. The deployer signs `"vector:" || digest` with the Falcon key. The digest covers every instruction, the fee payer, the vault's nonce and an expiry slot.[^vector]
+3. The fee wallet submits `[Advance, Passthrough(...)]` as a V1 transaction.[^v1] Vector checks the signature with Blueshift's `solana-falcon512` verifier (about 170K compute units), moves the nonce so the action cannot be replayed, and signs the inner instruction as the vault.[^vector][^falcon512-crate]
 
 ## What is and is not protected
 
 ```mermaid
 flowchart LR
     subgraph safe["Quantum-resistant"]
-        S1["Deployer's tokens inside the Falcon vault"]
+        S1["Creator role: fees and fee-sharing controls"]
         S2["The mint, with mint and freeze authority revoked"]
         S3["Vector program, once made immutable"]
     end
@@ -140,19 +135,19 @@ flowchart LR
 
 | Part | Signature | Quantum-resistant? |
 | --- | --- | --- |
-| Deployer's tokens inside the vault | Falcon-512 | Yes |
-| Deployer's fee wallet | Ed25519 | No, but it should hold only SOL for fees |
+| Creator role (fees, fee sharing) | Falcon-512 via the vault | Yes |
+| Deployer's fee wallet | Ed25519 | No, but it holds no tokens and no creator rights |
 | Mint with mint and freeze authority revoked | None | Yes, there is no key |
 | Holders' wallets | Ed25519 | No |
 | Vector program while upgradeable | Upgrade authority (Ed25519) | No: make it immutable (see Deploy) |
 
-**Solana closes the rest of the gap.** The Solana Foundation is targeting mainnet for native post-quantum signatures by March 2027; they have run on a test cluster since October 2026.[^solana-pq] That upgrade brings the same kind of protection to everything in the exposed list, holders' wallets included, and lets programs such as Pump.fun move their keys over. The dev vault gets there first.
+**Solana closes the rest of the gap.** The Solana Foundation is targeting mainnet for native post-quantum signatures by March 2027; they have run on a test cluster since October 2026.[^solana-pq] That upgrade brings the same kind of protection to everything in the exposed list, holders' wallets included, and lets programs such as Pump.fun move their keys over. This coin's creator gets there first.
 
-**Honest wording for launch posts:** "The dev allocation is locked in a Falcon-512 post-quantum vault, verifiable on-chain. No mint or freeze authority." Do not call the token itself quantum-resistant.
+**Honest wording for launch posts:** "No dev bag. The creator is a Falcon-512 post-quantum vault, verifiable on-chain. No mint or freeze authority." Do not call the token itself quantum-resistant.
 
 ## Website
 
-`site/` is the token's homepage: a static page (no build step) that explains the vault and lists the values anyone can verify. Fill in `CONFIG` at the top of [`site/app.js`](site/app.js) at launch: ticker, mint, vault, key fingerprint, program ID and links. With a mint and vault set, the page reads the vault's balance live from Solana. Deploy it on Vercel with `site` as the root directory.
+`site/` is the token's homepage, plus `/learn`, an explainer on quantum computing and Falcon keys. It is static (no build step). Fill in `CONFIG` at the top of [`site/app.js`](site/app.js) at launch: ticker, mint, vault, key fingerprint, program ID and links. With a vault set, the homepage reads the vault's SOL balance live from Solana. Deploy it on Vercel with `site` as the root directory.
 
 ## Repository layout
 
@@ -164,7 +159,7 @@ src/
   token.ts      SPL Token / Token-2022 helpers (TransferChecked, ATA)
   vector.ts     what we use from the Vector SDK
 test/           offline tests (no validator needed)
-site/           token homepage (static, deploys to Vercel)
+site/           token homepage and /learn (static, deploys to Vercel)
 scripts/        set-program-id, build-program, deploy, local-validator
 vendor/vector   Blueshift Vector, git submodule pinned to 4b31a5d
 ```
@@ -180,7 +175,7 @@ vendor/vector   Blueshift Vector, git submodule pinned to 4b31a5d
 git clone --recurse-submodules https://github.com/naps000/Quantum-Resistant-Token
 cd Quantum-Resistant-Token
 npm install
-npm test          # offline: keys, vault address, claim signature checks
+npm test          # offline: keys, vault address, signature checks
 ```
 
 Already cloned without submodules? Run `git submodule update --init`.
@@ -213,44 +208,14 @@ Check the ID the CLI uses with `npm run qrt -- program-id`.
 
 ## Launch the token on Pump.fun
 
-1. Run `qrt keygen` and `qrt init` first, so the vault exists before launch.
-2. Create the coin on Pump.fun from the deployer's normal wallet, with a dev buy if you want one.
-3. On Solscan or Orb, confirm the mint shows mint authority **none** and freeze authority **none**. Pump.fun sets both.[^pumpfun]
-4. Deposit the dev tokens into the vault right away with `qrt deposit`. Token and Token-2022 mints both work. Token-2022 mints with a transfer hook are not supported yet.
-5. Publish `falcon.pub` and the vault address so anyone can verify them.
+Pump.fun's website always makes the connected wallet the creator, so the launch is built by `qrt launch` (planned) instead:
 
-## Next: put the deployer inside the vault (planned)
+1. Run `qrt keygen` and `qrt init`, so the vault exists before launch.
+2. `qrt launch` sends Pump.fun's `create_v2` with `user` = your fee wallet (it signs and pays) and `creator` = the vault address, and no dev buy.[^pumpdocs]
+3. On Solscan or Orb, confirm the mint shows mint authority **none** and freeze authority **none**, and that the coin's creator is the vault.[^pumpfun]
+4. Publish `falcon.pub` and the vault address so anyone can verify them.
 
-The flow above still launches from a normal wallet, so the dev buy sits in an Ed25519 wallet for a moment before the deposit. Pump.fun's `create_v2` separates the account that pays (`user`, a signer) from the coin's `creator`, which is just an address argument. Pump.fun also documents calling its program from another program (CPI).[^pumpdocs] Vector gives every vault a second address, its **system PDA**, which holds SOL and can sign through a Falcon-authorized Passthrough.[^vector]
-
-Together, these let the vault itself be the deployer:
-
-```mermaid
-flowchart TD
-    F["Traditional wallet<br/>pays only the network fee"]
-    S["Falcon-512 signature<br/>covers the whole transaction"]
-    subgraph tx["One V1 transaction"]
-        A["Vector Advance<br/>verifies the Falcon signature"]
-        P["Vector Passthrough<br/>signs as the vault's system PDA"]
-        C["Pump.fun create_v2<br/>user = creator = vault system PDA"]
-        B["Pump.fun buy_v2<br/>dev buy lands in a token account the vault owns"]
-    end
-    F --> A
-    S --> A
-    A --> P
-    P --> C
-    P --> B
-    C --> R["Creator = a PDA with no private key<br/>creator fees are claimable only with Falcon"]
-    B --> R2["Dev bag is never in an Ed25519 wallet"]
-```
-
-What this would change:
-
-- **Creator identity:** the coin's on-chain creator is the vault's system PDA, not an Ed25519 wallet.
-- **Dev buy:** goes straight into an account only the Falcon key controls.
-- **Creator fees:** Pump.fun pays them to a creator vault derived from the creator address, so collecting them should also need the Falcon signature. This needs confirming on devnet.
-
-Open questions before building it: the transaction must fit in 4,096 bytes and 1.4M compute units with Falcon verification (about 170K) plus `create_v2` and `buy_v2`, and Pump.fun must accept a PDA as `user` through CPI. Pump.fun runs the same program on devnet, so this can be tested there first.[^pumpdocs]
+Pump.fun runs the same program on devnet, so the whole launch can be rehearsed there first.[^pumpdocs] Open questions to settle on devnet: that collecting creator fees as a Vector PDA through Passthrough works, and which of the vault's two addresses (the Vector PDA or its system PDA) is the better creator for receiving SOL.
 
 ## CLI reference
 
@@ -263,43 +228,41 @@ npm run qrt -- keygen
 # Register the vault (the fee wallet pays rent)
 npm run qrt -- init --key keys/falcon.pub
 
-# Deposit tokens from the fee wallet's token account
-npm run qrt -- deposit --key keys/falcon.pub --mint <MINT> --amount 1000000
-
-# Check a vault: address, fingerprint, nonce, balance
+# Check the vault: address, fingerprint, nonce, token balance
 npm run qrt -- inspect --key keys/falcon.pub --mint <MINT>
 
-# Claim to any wallet (asks you to type "claim"; --yes skips the prompt)
+# Tokens the vault ever receives: deposit and Falcon-signed claim
+npm run qrt -- deposit --key keys/falcon.pub --mint <MINT> --amount 1000000
 npm run qrt -- claim --secret keys/falcon.key --mint <MINT> --to <WALLET> --amount 250000
 ```
 
 A claim expires after `--valid-slots` slots (default 300, about two minutes). If it does not land in time, sign a new one.
 
-## Verify the deployer's vault (for anyone)
+## Verify the creator (for anyone)
 
 Holders don't need to trust the deployer. With the published `falcon.pub`:
 
-1. **The program:** on an explorer, the Vector program's upgrade authority shows **none**, so its code cannot change.
-2. **The address:** `qrt inspect --key falcon.pub --mint <MINT>` derives the vault from the public key alone. It must match the published vault address.
-3. **The owner:** the dev tokens sit in a token account whose owner is that vault address, not a normal wallet.
-4. **The history:** every claim out of the vault is a public transaction on the vault address.
+1. **The creator:** on Pump.fun or Solscan, the coin's creator address is the published vault address.
+2. **The address:** `qrt inspect --key falcon.pub` derives the vault from the public key alone. It must match.
+3. **The mint:** mint authority and freeze authority read none.
+4. **The program:** the Vector program's upgrade authority reads none, so its code cannot change.
 
 `inspect` only ever needs the **public** key. It refuses a secret key file and says so.
 
 ## Security notes
 
-- **Unaudited.** Neither this repo nor Vector lists an audit.[^vector] Do not hold meaningful value until both are audited.
-- **Lost Falcon key = lost tokens.** There is no recovery. Back up `falcon.key` offline.
-- **Keep the secret key off networked machines where you can.** Today `claim` signs and sends on one machine. Splitting signing onto an offline device is a planned improvement.
-- **Make the program immutable** after testing. While it is upgradeable, the upgrade key can drain every vault.
-- **Claimed tokens lose protection.** Once in a normal wallet, they are back under Ed25519.
+- **Unaudited.** Neither this repo nor Vector lists an audit.[^vector] Test everything on devnet first.
+- **Lost Falcon key = lost creator role.** There is no recovery. Back up `falcon.key` offline.
+- **Keep the secret key off networked machines where you can.** Today the CLI signs and sends on one machine. Splitting signing onto an offline device is a planned improvement.
+- **Make the program immutable** after testing. While it is upgradeable, the upgrade key controls every vault.
+- **Fees paid out to a normal wallet lose protection.** Once SOL lands in an Ed25519 wallet, it is exposed like any other.
 
 ## Roadmap
 
 - [ ] Deploy and test end to end on devnet
-- [ ] `qrt launch`: create the Pump.fun coin and dev buy from the vault's system PDA (see "Next: put the deployer inside the vault")
-- [ ] Offline signing: export an unsigned claim, sign on an air-gapped device, submit from the fee wallet
-- [ ] "Verify the vault" web page (public key in, address and balance out)
+- [ ] `qrt launch`: Pump.fun `create_v2` with the vault as creator, paid by the fee wallet
+- [ ] `qrt collect-fees`: sweep and collect creator fees through a Falcon-signed Passthrough
+- [ ] Offline signing: export an unsigned transaction, sign on an air-gapped device, submit from the fee wallet
 - [ ] Audit
 - [ ] Follow Solana's native post-quantum signatures, targeted for mainnet by March 2027[^solana-pq]
 
