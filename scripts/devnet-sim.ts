@@ -198,6 +198,8 @@ function report() {
   const md = [
     `## Devnet simulation: ${passed}/${rows.length} steps passed`,
     "",
+    `Ran on: **${process.env.SIM_MODE ?? RPC}**`,
+    "",
     ...notes.map((n) => `- ${n}`),
     "",
     "| Step | Result | Detail |",

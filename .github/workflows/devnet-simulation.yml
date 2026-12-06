@@ -89,28 +89,34 @@ jobs:
       - name: Build Vector
         run: scripts/build-program.sh
 
-      - name: Fund the fee wallet if needed
+      - name: Fund the fee wallet, or fall back to a devnet fork
+        id: fund
         run: |
-          SO_BYTES=$(stat -c %s vendor/vector/target/deploy/vector.so)
-          NEED=$(solana rent $((SO_BYTES * 2)) --lamports | awk '/Rent-exempt minimum/ {print $3}')
-          echo "Program size: $SO_BYTES bytes"
           PROGRAM_ID=$(solana-keygen pubkey keys/program-keypair.json)
-          if solana program show "$PROGRAM_ID" >/dev/null 2>&1; then NEED=0; fi
-          NEED_SOL=$(awk -v n="$NEED" 'BEGIN { printf "%.2f", n / 1e9 + 0.5 }')
-          echo "Needed: about $NEED_SOL SOL"
-          for i in 1 2 3 4 5 6; do
-            BAL=$(solana balance --lamports | awk '{print $1}')
-            awk -v b="$BAL" -v n="$NEED_SOL" 'BEGIN { exit !(b / 1e9 >= n) }' && break
+          SO_BYTES=$(stat -c %s vendor/vector/target/deploy/vector.so)
+          if solana program show "$PROGRAM_ID" >/dev/null 2>&1; then
+            NEED_SOL=0.3
+          else
+            # program data account + temporary deploy buffer, at 6,960 lamports per byte, plus fees
+            NEED_SOL=$(awk -v b="$SO_BYTES" 'BEGIN { printf "%.2f", 2 * (b + 300) * 6960 / 1e9 + 0.5 }')
+          fi
+          echo "Program size: $SO_BYTES bytes. Needed on devnet: about $NEED_SOL SOL"
+          enough() { awk -v b="$(solana balance --lamports | awk '{print $1}')" -v n="$NEED_SOL" 'BEGIN { exit !(b / 1e9 >= n) }'; }
+          for i in 1 2 3; do
+            enough && break
             echo "Balance $(solana balance); requesting airdrop ($i)"
-            solana airdrop 2 || sleep 15
+            solana airdrop 2 || sleep 10
           done
-          echo "Balance: $(solana balance)"
-          awk -v b="$(solana balance --lamports | awk '{print $1}')" -v n="$NEED_SOL" 'BEGIN { exit !(b / 1e9 >= n) }' || {
-            echo "::error::The fee wallet needs about $NEED_SOL devnet SOL. Fund $(solana address) at https://faucet.solana.com, or add the DEVNET_FEE_WALLET secret."
-            exit 1
-          }
+          if enough; then
+            echo "mode=devnet" >> "$GITHUB_OUTPUT"
+            echo "Running on devnet. Balance: $(solana balance)"
+          else
+            echo "mode=fork" >> "$GITHUB_OUTPUT"
+            echo "::warning::Fee wallet $(solana address) has $(solana balance), needs about $NEED_SOL SOL for devnet. Running on a local fork of devnet instead. Add the DEVNET_FEE_WALLET secret to run on devnet itself."
+          fi
 
       - name: Deploy Vector to devnet (skipped if already deployed)
+        if: steps.fund.outputs.mode == 'devnet'
         run: |
           PROGRAM_ID=$(solana-keygen pubkey keys/program-keypair.json)
           if solana program show "$PROGRAM_ID" >/dev/null 2>&1; then
@@ -119,5 +125,27 @@ jobs:
             FEE_WALLET=keys/fee-wallet.json scripts/deploy.sh devnet keys/program-keypair.json
           fi
 
+      - name: Start a local fork of devnet (Pump.fun cloned from devnet, Vector loaded)
+        if: steps.fund.outputs.mode == 'fork'
+        run: |
+          PROGRAM_ID=$(solana-keygen pubkey keys/program-keypair.json)
+          CLONES=$(npx tsx scripts/pump-clone-args.ts)
+          echo "Cloning from devnet: $CLONES"
+          solana-test-validator --reset --quiet --ledger /tmp/ledger --url devnet --clone-feature-set \
+            --bpf-program "$PROGRAM_ID" vendor/vector/target/deploy/vector.so $CLONES > /tmp/validator.log 2>&1 &
+          for i in $(seq 1 90); do
+            solana cluster-version -u http://127.0.0.1:8899 >/dev/null 2>&1 && break
+            sleep 2
+          done
+          solana cluster-version -u http://127.0.0.1:8899 || { tail -50 /tmp/validator.log; exit 1; }
+          solana airdrop 50 -u http://127.0.0.1:8899 --keypair keys/fee-wallet.json
+          echo "RPC_URL=http://127.0.0.1:8899" >> "$GITHUB_ENV"
+
       - name: Run the simulation
+        env:
+          SIM_MODE: ${{ steps.fund.outputs.mode == 'devnet' && 'Solana devnet' || 'Local fork of devnet (Pump.fun programs and accounts cloned from devnet)' }}
         run: npx tsx scripts/devnet-sim.ts
+
+      - name: Validator log (fork mode, on failure)
+        if: failure() && steps.fund.outputs.mode == 'fork'
+        run: tail -100 /tmp/validator.log
