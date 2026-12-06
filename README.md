@@ -2,6 +2,8 @@
 
 A project exploring quantum-resistant cryptography for blockchain tokens and digital assets.
 
+**Live site:** [https://qubitsol.io](https://qubitsol.io)
+
 ## Overview
 
 This repository is dedicated to researching and developing quantum-resistant token standards and implementations. As quantum computing advances, traditional cryptographic schemes like ECDSA used in Bitcoin and Ethereum become vulnerable to Shor's algorithm. This project focuses on post-quantum cryptographic approaches such as:
@@ -29,4 +31,4 @@ Early research and planning phase. Contributions and ideas welcome.
 
 ---
 
-*Created as a public research repository.*
+*Created as a public research repository. Site deployed on Vercel.*
