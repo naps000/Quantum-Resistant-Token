@@ -8,7 +8,7 @@ const CONFIG = {
   rpc: "https://api.mainnet-beta.solana.com",
   links: {
     "Pump.fun": "https://pump.fun/coin/6Von6Y1qKPPZArAvghADiW95vfZ2SvVZtbp3utWJ1qse",  // https://pump.fun/coin/<mint>
-    X: "",
+    X: "https://x.com/naps000",
     Telegram: "",
     GitHub: "https://github.com/naps000/Quantum-Resistant-Token",
   },
