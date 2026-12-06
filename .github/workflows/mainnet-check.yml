@@ -15,4 +15,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm install --no-save --no-package-lock @solana/web3.js@1
       - run: node scripts/check-mainnet.mjs
