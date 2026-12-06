@@ -131,7 +131,7 @@ for (const [label, href] of Object.entries(CONFIG.links)) {
       supply.appendChild(a);
       delete supply.dataset.pending;
     }
-    if (live) live.textContent = t("Couldn't reach Solana right now. Check the mint under 'Details' on Solscan instead.");
+    if (live) live.textContent = t("Couldn't reach Solana right now. Check the mint on Solscan instead.");
   }
 })();
 
