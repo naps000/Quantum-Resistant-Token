@@ -1,269 +1,253 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Qubit Cat ($QC): a token no one can control</title>
-  <meta name="description" content="Qubit Cat ($QC), the pioneering quantum-resistant launch on Pump.fun. No mint authority, no freeze authority, no dev bag. The creator is a Falcon-512 post-quantum vault on Solana with no private key. Verify it on-chain.">
-  <meta property="og:title" content="Qubit Cat ($QC): a token no one can control">
-  <meta property="og:description" content="No mint authority, no freeze authority, no dev bag. The creator is a Falcon-512 post-quantum vault on Solana with no private key. Verify it on-chain.">
-  <meta name="theme-color" content="#EEF2F5">
-  <link rel="canonical" href="https://qubitsol.io/">
-  <meta property="og:url" content="https://qubitsol.io/">
-  <link rel="icon" href="/assets/icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/icon.png">
-  <meta property="og:image" content="https://qubitsol.io/assets/og.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://qubitsol.io/assets/og.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="home.title">Qubit Cat ($QC): a token no one can control</title>
+<meta content="Qubit Cat ($QC), the pioneering quantum-resistant launch on Pump.fun. No mint authority, no freeze authority, no dev bag. The creator is a Falcon-512 post-quantum vault on Solana with no private key. Verify it on-chain." name="description"/>
+<meta content="Qubit Cat ($QC): a token no one can control" property="og:title"/>
+<meta content="No mint authority, no freeze authority, no dev bag. The creator is a Falcon-512 post-quantum vault on Solana with no private key. Verify it on-chain." property="og:description"/>
+<meta content="#EEF2F5" name="theme-color"/>
+<link href="https://qubitsol.io/" rel="canonical"/>
+<meta content="https://qubitsol.io/" property="og:url"/>
+<link href="/assets/icon.png" rel="icon" type="image/png"/>
+<link href="/assets/icon.png" rel="apple-touch-icon"/>
+<meta content="https://qubitsol.io/assets/og.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://qubitsol.io/assets/og.jpg" name="twitter:image"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/styles.css" rel="stylesheet"/>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="top">
-    <a class="wordmark" href="/" data-config="ticker">Qubit Cat ($QC)</a>
-    <nav aria-label="Sections">
-      <a href="#why">Why</a>
-      <a href="#pda">PDA</a>
-      <a href="#how">How it works</a>
-      <a href="/devnet">Devnet</a>
-      <a href="/learn">Learn</a>
-      <a href="#verify">Verify</a>
-      <a href="https://github.com/naps000/Quantum-Resistant-Token" rel="noopener">GitHub</a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-cat" src="/assets/qubit-cat.jpg" srcset="/assets/qubit-cat-480.jpg 480w, /assets/qubit-cat.jpg 1320w" sizes="(max-width: 760px) 18rem, 34rem" width="1320" height="1267" alt="Qubit Cat, a glowing wireframe cat built from lattice lines">
-      <div class="hero-copy">
-        <h1 id="hero-title">A token no one can control. Not even a quantum computer.</h1>
-        <p class="lede">Meet Qubit Cat ($QC), the pioneering quantum-resistant launch on Pump.fun. No mint authority. No freeze authority. No dev bag. The one role left, the coin's creator, belongs to a vault with no private key that only answers to a <strong>Falcon-512</strong> signature, the post-quantum scheme Solana's core teams picked for the network's own upgrade. There's no key to steal, phish or crack.</p>
-        <p class="timeline-note"><strong>Quantum-resistant today:</strong> the program this token was deployed with. <strong>Everyone else:</strong> after Solana's post-quantum upgrade, targeted for March 2027.</p>
-        <div class="actions">
-          <a class="button primary" href="#verify">Verify it yourself</a>
-          <a class="button" href="/devnet">See it live on devnet</a>
-        </div>
-        <div class="ca">
-          <span class="ca-label">Contract</span>
-          <code class="ca-value" data-config="mint">Announced at launch</code>
-          <button class="copy" type="button" data-copy="mint" hidden>Copy</button>
-        </div>
-      </div>
-    </section>
-
-    <figure class="banner">
-      <img src="/assets/qubit-cat-banner.jpg" width="2172" height="724" loading="lazy" alt="Qubit Cat in a field of lattice waves">
-      <figcaption><strong>Qubit Cat ($QC)</strong> pioneers quantum-resistant launches on Pump.fun: its creator is a Falcon-512 vault with no private key, and nobody holds mint or freeze power.</figcaption>
-    </figure>
-
-    <section id="why" class="band" aria-labelledby="why-title">
-      <h2 id="why-title">Why a normal token won't survive a quantum computer</h2>
-      <p class="intro">A normal coin is controlled by wallet keys, and on Solana every wallet's address is its public key. Today nobody can work backwards from a public key to the private key. A large quantum computer running Shor's algorithm could.</p>
-
-      <div class="compare">
-        <article class="lane exposed" aria-labelledby="lane-a">
-          <h3 id="lane-a">Normal token <span>Ed25519 keys</span></h3>
-          <ol class="chain">
-            <li>Its mint, freeze and creator roles sit in ordinary wallets</li>
-            <li>A quantum computer runs Shor's algorithm on their public keys</li>
-            <li>It rebuilds the private keys</li>
-            <li class="end">The attacker controls the token: prints supply, freezes holders, takes over the creator</li>
-          </ol>
-        </article>
-        <article class="lane protected" aria-labelledby="lane-b">
-          <h3 id="lane-b">This token <span>no keys + Falcon-512</span></h3>
-          <ol class="chain">
-            <li>Mint and freeze authority are revoked: no key exists</li>
-            <li>The creator is a PDA vault: it has no private key at all</li>
-            <li>Only a Falcon-512 signature speaks for the vault, and lattice math has no known quantum shortcut</li>
-            <li class="end">Nothing to crack, so nobody can take control</li>
-          </ol>
-        </article>
-      </div>
-
-      <div class="why-bag">
-        <h3>What a normal coin has, and this one doesn't</h3>
-        <dl class="nokeys">
-          <div><dt>Mint authority</dt><dd>None. Supply can never grow.</dd></div>
-          <div><dt>Freeze authority</dt><dd>None. No holder can ever be frozen.</dd></div>
-          <div><dt>Creator wallet</dt><dd>None. The creator is a Falcon vault with no private key.</dd></div>
-          <div><dt>Dev bag</dt><dd>None. The deployer holds zero tokens.</dd></div>
-        </dl>
-        <p class="note"><a href="/learn">New to this? Read how quantum computers threaten normal tokens.</a></p>
-      </div>
-    </section>
-
-    <section id="pda" class="band" aria-labelledby="pda-title">
-      <h2 id="pda-title">Not every PDA is quantum-safe. This one is.</h2>
-      <p class="intro">A PDA (program derived address) has no private key, so there's nothing on it to crack. But every PDA is guarded by its program, and most programs open it when an ordinary wallet signs. That wallet's key is the weak point. This vault's program opens it only for a Falcon-512 signature.</p>
-
-      <div class="tri">
-        <article class="tri-col exposed" aria-labelledby="tri-a">
-          <h3 id="tri-a">Normal wallet</h3>
-          <dl>
-            <div><dt>Private key</dt><dd>Yes, Ed25519</dd></div>
-            <div><dt>Who can move funds</dt><dd>Whoever holds the private key</dd></div>
-            <div><dt>What a quantum computer cracks</dt><dd>The wallet's own key, from its public address</dd></div>
-            <div><dt>Result</dt><dd class="bad">Drained</dd></div>
-          </dl>
-        </article>
-        <article class="tri-col exposed" aria-labelledby="tri-b">
-          <h3 id="tri-b">Normal PDA</h3>
-          <dl>
-            <div><dt>Private key</dt><dd>None</dd></div>
-            <div><dt>Who can move funds</dt><dd>Its program, when an owner wallet signs with Ed25519</dd></div>
-            <div><dt>What a quantum computer cracks</dt><dd>The owner wallet's key: the PDA is safe, its gatekeeper isn't</dd></div>
-            <div><dt>Result</dt><dd class="bad">Drained through its owner</dd></div>
-          </dl>
-        </article>
-        <article class="tri-col protected" aria-labelledby="tri-c">
-          <h3 id="tri-c">Falcon vault PDA</h3>
-          <dl>
-            <div><dt>Private key</dt><dd>None</dd></div>
-            <div><dt>Who can move funds</dt><dd>The Vector program, only with a valid Falcon-512 signature checked on-chain</dd></div>
-            <div><dt>What a quantum computer cracks</dt><dd>Nothing usable: Falcon is lattice math with no known quantum shortcut</dd></div>
-            <div><dt>Result</dt><dd class="good">Stays put</dd></div>
-          </dl>
-        </article>
-      </div>
-
-      <div class="why-bag">
-        <h3>What a Falcon key is</h3>
-        <p>A Falcon-512 key pair is a post-quantum signing key, built on lattices instead of elliptic curves. The public key (897 bytes) is stored inside the vault. The secret key stays offline on the deployer's device and signs each action; the signature is 666 bytes, and the vault program checks it on-chain before doing anything. Solana's own validator teams chose Falcon for the network's upgrade. <a href="/learn#falcon">More on Falcon keys</a>, or see <a href="/devnet#solscan">which field is which on Solscan</a>.</p>
-        <p class="note">One condition applies to every PDA, this one included: the program guarding it must be immutable. While an upgrade key exists, that key can change the rules. This project's checklist ends with locking the program for good.</p>
-      </div>
-    </section>
-
-    <section id="how" class="band" aria-labelledby="how-title">
-      <h2 id="how-title">How it's deployed, step by step</h2>
-      <ol class="steps">
-        <li>
-          <h3>Traditional wallet</h3>
-          <p>A normal Solana wallet pays the launch fees. It holds no tokens and gets no rights over the coin.</p>
-        </li>
-        <li>
-          <h3>Falcon keypair</h3>
-          <p>A post-quantum key is generated offline. The secret half never leaves the deployer's device.</p>
-          <code>qrt keygen</code>
-        </li>
-        <li>
-          <h3>PDA vault</h3>
-          <p>Vector, an open-source Solana program, turns the Falcon public key into a vault address with no private key.</p>
-          <code>qrt init</code>
-        </li>
-        <li>
-          <h3>Pump.fun launch</h3>
-          <p>The coin launches with the vault as its creator. No dev buy, no mint authority, no freeze authority.</p>
-          <code>qrt launch</code>
-        </li>
-        <li>
-          <h3>Locked for good</h3>
-          <p>No key controls the coin. Anything done as its creator needs a Falcon signature, checked on-chain.</p>
-        </li>
-      </ol>
-      <p class="aside">The whole flow runs as a public <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/devnet-simulation.yml" rel="noopener">devnet simulation</a>, and a real coin has already launched this way on <a href="/devnet">devnet</a>.</p>
-    </section>
-
-    <section id="independent" class="band" aria-label="Independent of Pump.fun">
-      <p class="intro">The creator vault isn't on Pump.fun. It's a PDA on Vector, a separate open-source program, and it only answers to a Falcon-512 signature. Pump.fun's code, keys and servers have zero path into it.</p>
-      <div class="split">
-        <div>
-          <h3 class="tag protected">What they can't do</h3>
-          <ul>
-            <li>Print more supply. Mint authority is gone, so there's no key to steal.</li>
-            <li>Freeze anyone. Freeze authority is gone too.</li>
-            <li>Sign as the creator vault. That needs the Falcon key, which never goes near Pump.fun.</li>
-          </ul>
-        </div>
-      </div>
-      <p class="aside">Quantum computer? Leaked deployer wallet? Pump.fun hack? Same answer: there's no key that controls this token. It protects the token's control, not the market, so if Pump.fun gets drained the chart still bleeds.</p>
-    </section>
-
-    <section id="protected" class="band" aria-labelledby="protected-title">
-      <h2 id="protected-title">What this protects, and what it doesn't</h2>
-      <div class="split">
-        <div>
-          <h3 class="tag protected">Protected</h3>
-          <ul>
-            <li>Supply: mint authority is revoked, so there is no key to steal</li>
-            <li>Holders' balances from freezing: freeze authority is revoked</li>
-            <li>The creator role: a Falcon vault with no private key</li>
-            <li>The vault program, once it is made immutable</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="tag exposed">Covered after Solana's upgrade (March 2027 target)</h3>
-          <ul>
-            <li>Holders' own wallets</li>
-            <li>SOL in the deployer's fee wallet</li>
-            <li>The Pump.fun bonding curve and DEX pools</li>
-          </ul>
-        </div>
-      </div>
-      <aside class="upgrade" aria-labelledby="upgrade-title">
-        <h3 id="upgrade-title">The program is quantum-resistant now. The rest of Solana follows by March 2027.</h3>
-        <p>The program this token was deployed with only answers to Falcon-512 signatures, so it is quantum-resistant today. Full protection for everything else, holders' wallets included, comes with Solana's own post-quantum upgrade: the Solana Foundation is targeting mainnet by March 2027 and has run it on a test cluster since October 2026. That upgrade also lets programs like Pump.fun move their own keys over.</p>
-        <a href="https://solana.com/news/solana-is-going-post-quantum" rel="noopener">Read the Solana Foundation's plan</a>
-      </aside>
-    </section>
-
-    <section id="verify" class="band" aria-labelledby="verify-title">
-      <h2 id="verify-title">Verify it yourself</h2>
-      <p class="intro">Don't take our word for it. Every value below can be checked on a block explorer.</p>
-
-      <dl class="facts">
-        <div>
-          <dt>Token mint</dt>
-          <dd><code data-config="mint">Announced at launch</code> <a data-explorer="mint" hidden>Solscan</a> <button class="copy" type="button" data-copy="mint" hidden>Copy</button></dd>
-        </div>
-        <div>
-          <dt>Creator vault (PDA)</dt>
-          <dd><code data-config="vault">Announced at launch</code> <a data-explorer="vault" hidden>Solscan</a> <button class="copy" type="button" data-copy="vault" hidden>Copy</button></dd>
-        </div>
-        <div>
-          <dt>Falcon public key fingerprint</dt>
-          <dd><code data-config="fingerprint">Announced at launch</code></dd>
-        </div>
-        <div>
-          <dt>Vault program (Vector)</dt>
-          <dd><code data-config="programId">Announced at launch</code> <a data-explorer="programId" hidden>Solscan</a></dd>
-        </div>
-      </dl>
-
-      <h3 class="checks-title">Four checks anyone can run</h3>
-      <ol class="checks">
-        <li><strong>The mint has no authorities.</strong> On Solscan, mint authority and freeze authority both read none.</li>
-        <li><strong>The creator is the vault.</strong> On Pump.fun or Solscan, the coin's creator address matches the creator vault above.</li>
-        <li><strong>The vault matches the key.</strong> Run <code>qrt inspect --key falcon.pub</code> with the published public key. It must print the vault address above.</li>
-        <li><strong>The program can't change.</strong> The Vector program's upgrade authority reads none.</li>
-      </ol>
-      <p class="aside">The Falcon verifier's math is machine-checked: its <a href="https://github.com/blueshift-gg/solana-falcon512/tree/0ee114f669c08bbaa37a607eb596db0214bd762f/formal_verification" rel="noopener">Lean 4 proofs</a> are rebuilt on every push by this project's <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/lean-proofs.yml" rel="noopener">Lean proofs check</a>. <a href="/learn#lean">What the proofs cover</a>.</p>
-    </section>
-
-    <section id="credits" class="band" aria-labelledby="credits-title">
-      <h2 id="credits-title">Built on open source</h2>
-      <ul class="credits">
-        <li><a href="https://github.com/blueshift-gg/vector" rel="noopener">Vector</a> by Blueshift: the Solana program that lets a Falcon key control a vault. Built by Leonardo Donatacci, Dean Little and contributors.</li>
-        <li><a href="https://github.com/blueshift-gg/solana-falcon512" rel="noopener">solana-falcon512</a> by Blueshift: the on-chain Falcon-512 verifier, by Abishek, Dean Little and contributors. Its Lean 4 proofs are by <a href="https://github.com/abishekk92" rel="noopener">Abishek</a>, with fixes by <a href="https://github.com/deanmlittle" rel="noopener">Dean Little</a>.</li>
-        <li><a href="https://lean-lang.org/" rel="noopener">Lean 4</a>: the theorem prover that checks the verifier's math.</li>
-        <li><a href="https://github.com/paulmillr/noble-post-quantum" rel="noopener">noble-post-quantum</a> by Paul Miller: Falcon key generation and signing.</li>
-        <li><a href="https://github.com/pump-fun/pump-public-docs" rel="noopener">Pump.fun public docs</a>: the creator and creator-fee instructions this launch uses.</li>
-        <li><a href="https://solana.com/news/solana-is-going-post-quantum" rel="noopener">Solana Foundation</a>, Anza and Firedancer: Solana's post-quantum roadmap and the choice of Falcon.</li>
-        <li><a href="https://falcon-sign.info/" rel="noopener">Falcon</a>: the signature scheme, selected by NIST for standardization.</li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <p class="credit">Concept and launch by <a href="https://github.com/naps000" rel="noopener">Naps000</a>.</p>
-    <p>Experimental and unaudited. Nothing here is financial advice. No key controls the token; holders' own wallets are not covered. The deployer holds no tokens.</p>
-    <p class="links" data-links></p>
-  </footer>
-
-  <script src="/app.js" defer></script>
+<a class="skip" data-i18n="chrome.skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="wordmark" data-config="ticker" href="/">Qubit Cat ($QC)</a>
+<nav aria-label="Sections">
+<a data-i18n="nav.why" href="#why">Why</a>
+<a data-i18n="nav.pda" href="#pda">PDA</a>
+<a data-i18n="nav.how-it-works" href="#how">How it works</a>
+<a data-i18n="nav.devnet" href="/devnet">Devnet</a>
+<a data-i18n="nav.learn" href="/learn">Learn</a>
+<a data-i18n="nav.verify" href="#verify">Verify</a>
+<a data-i18n="nav.github" href="https://github.com/naps000/Quantum-Resistant-Token" rel="noopener">GitHub</a>
+</nav>
+</header>
+<main id="main">
+<section aria-labelledby="hero-title" class="hero">
+<img alt="Qubit Cat, a glowing wireframe cat built from lattice lines" class="hero-cat" height="1267" sizes="(max-width: 760px) 18rem, 34rem" src="/assets/qubit-cat.jpg" srcset="/assets/qubit-cat-480.jpg 480w, /assets/qubit-cat.jpg 1320w" width="1320"/>
+<div class="hero-copy">
+<h1 data-i18n="home.001" id="hero-title">A token no one can control. Not even a quantum computer.</h1>
+<p class="lede" data-i18n="home.002">Meet Qubit Cat ($QC), the pioneering quantum-resistant launch on Pump.fun. No mint authority. No freeze authority. No dev bag. The one role left, the coin's creator, belongs to a vault with no private key that only answers to a <strong>Falcon-512</strong> signature, the post-quantum scheme Solana's core teams picked for the network's own upgrade. There's no key to steal, phish or crack.</p>
+<p class="timeline-note" data-i18n="home.003"><strong>Quantum-resistant today:</strong> the program this token was deployed with. <strong>Everyone else:</strong> after Solana's post-quantum upgrade, targeted for March 2027.</p>
+<div class="actions">
+<a class="button primary" data-i18n="home.004" href="#verify">Verify it yourself</a>
+<a class="button" data-i18n="home.005" href="/devnet">See it live on devnet</a>
+</div>
+<div class="ca">
+<span class="ca-label" data-i18n="home.006">Contract</span>
+<code class="ca-value" data-config="mint">Announced at launch</code>
+<button class="copy" data-copy="mint" hidden="" type="button">Copy</button>
+</div>
+</div>
+</section>
+<figure class="banner">
+<img alt="Qubit Cat in a field of lattice waves" height="724" loading="lazy" src="/assets/qubit-cat-banner.jpg" width="2172"/>
+<figcaption data-i18n="home.007"><strong>Qubit Cat ($QC)</strong> pioneers quantum-resistant launches on Pump.fun: its creator is a Falcon-512 vault with no private key, and nobody holds mint or freeze power.</figcaption>
+</figure>
+<section aria-labelledby="why-title" class="band" id="why">
+<h2 data-i18n="home.008" id="why-title">Why a normal token won't survive a quantum computer</h2>
+<p class="intro" data-i18n="home.009">A normal coin is controlled by wallet keys, and on Solana every wallet's address is its public key. Today nobody can work backwards from a public key to the private key. A large quantum computer running Shor's algorithm could.</p>
+<div class="compare">
+<article aria-labelledby="lane-a" class="lane exposed">
+<h3 data-i18n="home.010" id="lane-a">Normal token <span>Ed25519 keys</span></h3>
+<ol class="chain">
+<li data-i18n="home.011">Its mint, freeze and creator roles sit in ordinary wallets</li>
+<li data-i18n="home.012">A quantum computer runs Shor's algorithm on their public keys</li>
+<li data-i18n="home.013">It rebuilds the private keys</li>
+<li class="end" data-i18n="home.014">The attacker controls the token: prints supply, freezes holders, takes over the creator</li>
+</ol>
+</article>
+<article aria-labelledby="lane-b" class="lane protected">
+<h3 data-i18n="home.015" id="lane-b">This token <span>no keys + Falcon-512</span></h3>
+<ol class="chain">
+<li data-i18n="home.016">Mint and freeze authority are revoked: no key exists</li>
+<li data-i18n="home.017">The creator is a PDA vault: it has no private key at all</li>
+<li data-i18n="home.018">Only a Falcon-512 signature speaks for the vault, and lattice math has no known quantum shortcut</li>
+<li class="end" data-i18n="home.019">Nothing to crack, so nobody can take control</li>
+</ol>
+</article>
+</div>
+<div class="why-bag">
+<h3 data-i18n="home.020">What a normal coin has, and this one doesn't</h3>
+<dl class="nokeys">
+<div><dt data-i18n="home.021">Mint authority</dt><dd data-i18n="home.022">None. Supply can never grow.</dd></div>
+<div><dt data-i18n="home.023">Freeze authority</dt><dd data-i18n="home.024">None. No holder can ever be frozen.</dd></div>
+<div><dt data-i18n="home.025">Creator wallet</dt><dd data-i18n="home.026">None. The creator is a Falcon vault with no private key.</dd></div>
+<div><dt data-i18n="home.027">Dev bag</dt><dd data-i18n="home.028">None. The deployer holds zero tokens.</dd></div>
+</dl>
+<p class="note" data-i18n="home.029"><a href="/learn">New to this? Read how quantum computers threaten normal tokens.</a></p>
+</div>
+</section>
+<section aria-labelledby="pda-title" class="band" id="pda">
+<h2 data-i18n="home.030" id="pda-title">Not every PDA is quantum-safe. This one is.</h2>
+<p class="intro" data-i18n="home.031">A PDA (program derived address) has no private key, so there's nothing on it to crack. But every PDA is guarded by its program, and most programs open it when an ordinary wallet signs. That wallet's key is the weak point. This vault's program opens it only for a Falcon-512 signature.</p>
+<div class="tri">
+<article aria-labelledby="tri-a" class="tri-col exposed">
+<h3 data-i18n="home.032" id="tri-a">Normal wallet</h3>
+<dl>
+<div><dt data-i18n="home.033">Private key</dt><dd data-i18n="home.034">Yes, Ed25519</dd></div>
+<div><dt data-i18n="home.035">Who can move funds</dt><dd data-i18n="home.036">Whoever holds the private key</dd></div>
+<div><dt data-i18n="home.037">What a quantum computer cracks</dt><dd data-i18n="home.038">The wallet's own key, from its public address</dd></div>
+<div><dt data-i18n="home.039">Result</dt><dd class="bad" data-i18n="home.040">Drained</dd></div>
+</dl>
+</article>
+<article aria-labelledby="tri-b" class="tri-col exposed">
+<h3 data-i18n="home.041" id="tri-b">Normal PDA</h3>
+<dl>
+<div><dt data-i18n="home.042">Private key</dt><dd data-i18n="home.043">None</dd></div>
+<div><dt data-i18n="home.044">Who can move funds</dt><dd data-i18n="home.045">Its program, when an owner wallet signs with Ed25519</dd></div>
+<div><dt data-i18n="home.046">What a quantum computer cracks</dt><dd data-i18n="home.047">The owner wallet's key: the PDA is safe, its gatekeeper isn't</dd></div>
+<div><dt data-i18n="home.048">Result</dt><dd class="bad" data-i18n="home.049">Drained through its owner</dd></div>
+</dl>
+</article>
+<article aria-labelledby="tri-c" class="tri-col protected">
+<h3 data-i18n="home.050" id="tri-c">Falcon vault PDA</h3>
+<dl>
+<div><dt data-i18n="home.051">Private key</dt><dd data-i18n="home.052">None</dd></div>
+<div><dt data-i18n="home.053">Who can move funds</dt><dd data-i18n="home.054">The Vector program, only with a valid Falcon-512 signature checked on-chain</dd></div>
+<div><dt data-i18n="home.055">What a quantum computer cracks</dt><dd data-i18n="home.056">Nothing usable: Falcon is lattice math with no known quantum shortcut</dd></div>
+<div><dt data-i18n="home.057">Result</dt><dd class="good" data-i18n="home.058">Stays put</dd></div>
+</dl>
+</article>
+</div>
+<div class="why-bag">
+<h3 data-i18n="home.059">What a Falcon key is</h3>
+<p data-i18n="home.060">A Falcon-512 key pair is a post-quantum signing key, built on lattices instead of elliptic curves. The public key (897 bytes) is stored inside the vault. The secret key stays offline on the deployer's device and signs each action; the signature is 666 bytes, and the vault program checks it on-chain before doing anything. Solana's own validator teams chose Falcon for the network's upgrade. <a href="/learn#falcon">More on Falcon keys</a>, or see <a href="/devnet#solscan">which field is which on Solscan</a>.</p>
+<p class="note" data-i18n="home.061">One condition applies to every PDA, this one included: the program guarding it must be immutable. While an upgrade key exists, that key can change the rules. This project's checklist ends with locking the program for good.</p>
+</div>
+</section>
+<section aria-labelledby="how-title" class="band" id="how">
+<h2 data-i18n="home.062" id="how-title">How it's deployed, step by step</h2>
+<ol class="steps">
+<li>
+<h3 data-i18n="home.063">Traditional wallet</h3>
+<p data-i18n="home.064">A normal Solana wallet pays the launch fees. It holds no tokens and gets no rights over the coin.</p>
+</li>
+<li>
+<h3 data-i18n="home.065">Falcon keypair</h3>
+<p data-i18n="home.066">A post-quantum key is generated offline. The secret half never leaves the deployer's device.</p>
+<code>qrt keygen</code>
+</li>
+<li>
+<h3 data-i18n="home.067">PDA vault</h3>
+<p data-i18n="home.068">Vector, an open-source Solana program, turns the Falcon public key into a vault address with no private key.</p>
+<code>qrt init</code>
+</li>
+<li>
+<h3 data-i18n="home.069">Pump.fun launch</h3>
+<p data-i18n="home.070">The coin launches with the vault as its creator. No dev buy, no mint authority, no freeze authority.</p>
+<code>qrt launch</code>
+</li>
+<li>
+<h3 data-i18n="home.071">Locked for good</h3>
+<p data-i18n="home.072">No key controls the coin. Anything done as its creator needs a Falcon signature, checked on-chain.</p>
+</li>
+</ol>
+<p class="aside" data-i18n="home.073">The whole flow runs as a public <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/devnet-simulation.yml" rel="noopener">devnet simulation</a>, and a real coin has already launched this way on <a href="/devnet">devnet</a>.</p>
+</section>
+<section aria-label="Independent of Pump.fun" class="band" id="independent">
+<p class="intro" data-i18n="home.074">The creator vault isn't on Pump.fun. It's a PDA on Vector, a separate open-source program, and it only answers to a Falcon-512 signature. Pump.fun's code, keys and servers have zero path into it.</p>
+<div class="split">
+<div>
+<h3 class="tag protected" data-i18n="home.075">What they can't do</h3>
+<ul>
+<li data-i18n="home.076">Print more supply. Mint authority is gone, so there's no key to steal.</li>
+<li data-i18n="home.077">Freeze anyone. Freeze authority is gone too.</li>
+<li data-i18n="home.078">Sign as the creator vault. That needs the Falcon key, which never goes near Pump.fun.</li>
+</ul>
+</div>
+</div>
+<p class="aside" data-i18n="home.079">Quantum computer? Leaked deployer wallet? Pump.fun hack? Same answer: there's no key that controls this token. It protects the token's control, not the market, so if Pump.fun gets drained the chart still bleeds.</p>
+</section>
+<section aria-labelledby="protected-title" class="band" id="protected">
+<h2 data-i18n="home.080" id="protected-title">What this protects, and what it doesn't</h2>
+<div class="split">
+<div>
+<h3 class="tag protected" data-i18n="home.081">Protected</h3>
+<ul>
+<li data-i18n="home.082">Supply: mint authority is revoked, so there is no key to steal</li>
+<li data-i18n="home.083">Holders' balances from freezing: freeze authority is revoked</li>
+<li data-i18n="home.084">The creator role: a Falcon vault with no private key</li>
+<li data-i18n="home.085">The vault program, once it is made immutable</li>
+</ul>
+</div>
+<div>
+<h3 class="tag exposed" data-i18n="home.086">Covered after Solana's upgrade (March 2027 target)</h3>
+<ul>
+<li data-i18n="home.087">Holders' own wallets</li>
+<li data-i18n="home.088">SOL in the deployer's fee wallet</li>
+<li data-i18n="home.089">The Pump.fun bonding curve and DEX pools</li>
+</ul>
+</div>
+</div>
+<aside aria-labelledby="upgrade-title" class="upgrade">
+<h3 data-i18n="home.090" id="upgrade-title">The program is quantum-resistant now. The rest of Solana follows by March 2027.</h3>
+<p data-i18n="home.091">The program this token was deployed with only answers to Falcon-512 signatures, so it is quantum-resistant today. Full protection for everything else, holders' wallets included, comes with Solana's own post-quantum upgrade: the Solana Foundation is targeting mainnet by March 2027 and has run it on a test cluster since October 2026. That upgrade also lets programs like Pump.fun move their own keys over.</p>
+<a href="https://solana.com/news/solana-is-going-post-quantum" rel="noopener">Read the Solana Foundation's plan</a>
+</aside>
+</section>
+<section aria-labelledby="verify-title" class="band" id="verify">
+<h2 data-i18n="home.092" id="verify-title">Verify it yourself</h2>
+<p class="intro" data-i18n="home.093">Don't take our word for it. Every value below can be checked on a block explorer.</p>
+<dl class="facts">
+<div>
+<dt data-i18n="home.094">Token mint</dt>
+<dd><code data-config="mint">Announced at launch</code> <a data-explorer="mint" hidden="">Solscan</a> <button class="copy" data-copy="mint" hidden="" type="button">Copy</button></dd>
+</div>
+<div>
+<dt data-i18n="home.095">Creator vault (PDA)</dt>
+<dd><code data-config="vault">Announced at launch</code> <a data-explorer="vault" hidden="">Solscan</a> <button class="copy" data-copy="vault" hidden="" type="button">Copy</button></dd>
+</div>
+<div>
+<dt data-i18n="home.096">Falcon public key fingerprint</dt>
+<dd><code data-config="fingerprint">Announced at launch</code></dd>
+</div>
+<div>
+<dt data-i18n="home.097">Vault program (Vector)</dt>
+<dd><code data-config="programId">Announced at launch</code> <a data-explorer="programId" hidden="">Solscan</a></dd>
+</div>
+</dl>
+<h3 class="checks-title" data-i18n="home.098">Four checks anyone can run</h3>
+<ol class="checks">
+<li data-i18n="home.099"><strong>The mint has no authorities.</strong> On Solscan, mint authority and freeze authority both read none.</li>
+<li data-i18n="home.100"><strong>The creator is the vault.</strong> On Pump.fun or Solscan, the coin's creator address matches the creator vault above.</li>
+<li data-i18n="home.101"><strong>The vault matches the key.</strong> Run <code>qrt inspect --key falcon.pub</code> with the published public key. It must print the vault address above.</li>
+<li data-i18n="home.102"><strong>The program can't change.</strong> The Vector program's upgrade authority reads none.</li>
+</ol>
+<p class="aside" data-i18n="home.103">The Falcon verifier's math is machine-checked: its <a href="https://github.com/blueshift-gg/solana-falcon512/tree/0ee114f669c08bbaa37a607eb596db0214bd762f/formal_verification" rel="noopener">Lean 4 proofs</a> are rebuilt on every push by this project's <a href="https://github.com/naps000/Quantum-Resistant-Token/actions/workflows/lean-proofs.yml" rel="noopener">Lean proofs check</a>. <a href="/learn#lean">What the proofs cover</a>.</p>
+</section>
+<section aria-labelledby="credits-title" class="band" id="credits">
+<h2 data-i18n="home.104" id="credits-title">Built on open source</h2>
+<ul class="credits">
+<li data-i18n="home.105"><a href="https://github.com/blueshift-gg/vector" rel="noopener">Vector</a> by Blueshift: the Solana program that lets a Falcon key control a vault. Built by Leonardo Donatacci, Dean Little and contributors.</li>
+<li data-i18n="home.106"><a href="https://github.com/blueshift-gg/solana-falcon512" rel="noopener">solana-falcon512</a> by Blueshift: the on-chain Falcon-512 verifier, by Abishek, Dean Little and contributors. Its Lean 4 proofs are by <a href="https://github.com/abishekk92" rel="noopener">Abishek</a>, with fixes by <a href="https://github.com/deanmlittle" rel="noopener">Dean Little</a>.</li>
+<li data-i18n="home.107"><a href="https://lean-lang.org/" rel="noopener">Lean 4</a>: the theorem prover that checks the verifier's math.</li>
+<li data-i18n="home.108"><a href="https://github.com/paulmillr/noble-post-quantum" rel="noopener">noble-post-quantum</a> by Paul Miller: Falcon key generation and signing.</li>
+<li data-i18n="home.109"><a href="https://github.com/pump-fun/pump-public-docs" rel="noopener">Pump.fun public docs</a>: the creator and creator-fee instructions this launch uses.</li>
+<li data-i18n="home.110"><a href="https://solana.com/news/solana-is-going-post-quantum" rel="noopener">Solana Foundation</a>, Anza and Firedancer: Solana's post-quantum roadmap and the choice of Falcon.</li>
+<li data-i18n="home.111"><a href="https://falcon-sign.info/" rel="noopener">Falcon</a>: the signature scheme, selected by NIST for standardization.</li>
+</ul>
+</section>
+</main>
+<footer class="foot">
+<p class="credit" data-i18n="foot.credit">Concept and launch by <a href="https://github.com/naps000" rel="noopener">Naps000</a>.</p>
+<p data-i18n="foot.disclaimer">Experimental and unaudited. Nothing here is financial advice. No key controls the token; holders' own wallets are not covered. The deployer holds no tokens.</p>
+<p class="links" data-links=""></p>
+</footer>
+<script defer="" src="/app.js"></script>
+<script defer="" src="/i18n.js"></script>
 </body>
 </html>
