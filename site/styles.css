@@ -406,3 +406,10 @@ h1, h2, h3 { font-family: var(--display); margin: 0; }
 .nokeys dt { font-weight: 600; }
 .nokeys dd { margin: 0; }
 @media (max-width: 760px) { .nokeys div { grid-template-columns: 1fr; } }
+
+.timeline-note {
+  max-width: var(--measure); margin: 1rem 0 0; padding: 0.75rem 1rem;
+  border-left: 3px solid var(--indigo); border-radius: 0;
+  background: var(--indigo-soft); font-size: 1.02rem;
+}
+.timeline-note strong { color: #23238F; }
